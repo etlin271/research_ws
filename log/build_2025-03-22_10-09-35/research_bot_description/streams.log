@@ -1,0 +1,38 @@
+[0.024s] Invoking command in '/home/ethan/research_ws/build/research_bot_description': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/ethan/research_ws/install/research_bot_teleop:/opt/ros/humble /usr/bin/cmake --build /home/ethan/research_ws/build/research_bot_description -- -j2 -l2
+[0.284s] Invoked command in '/home/ethan/research_ws/build/research_bot_description' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/ethan/research_ws/install/research_bot_teleop:/opt/ros/humble /usr/bin/cmake --build /home/ethan/research_ws/build/research_bot_description -- -j2 -l2
+[0.297s] Invoking command in '/home/ethan/research_ws/build/research_bot_description': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/ethan/research_ws/install/research_bot_teleop:/opt/ros/humble /usr/bin/cmake --install /home/ethan/research_ws/build/research_bot_description
+[0.307s] -- Install configuration: ""
+[0.308s] -- Up-to-date: /home/ethan/research_ws/install/research_bot_description/share/research_bot_description/urdf
+[0.308s] -- Up-to-date: /home/ethan/research_ws/install/research_bot_description/share/research_bot_description/urdf/research_bot_base.xacro
+[0.308s] -- Installing: /home/ethan/research_ws/install/research_bot_description/share/research_bot_description/urdf/lidar.xacro
+[0.308s] -- Up-to-date: /home/ethan/research_ws/install/research_bot_description/share/research_bot_description/urdf/research_project.urdf.xacro
+[0.308s] -- Installing: /home/ethan/research_ws/install/research_bot_description/share/research_bot_description/urdf/research_bot_base_gazebo.xacro
+[0.308s] -- Up-to-date: /home/ethan/research_ws/install/research_bot_description/share/research_bot_description/urdf/common_properties.xacro
+[0.308s] -- Up-to-date: /home/ethan/research_ws/install/research_bot_description/share/research_bot_description/launch
+[0.309s] -- Up-to-date: /home/ethan/research_ws/install/research_bot_description/share/research_bot_description/launch/display.launch.xml
+[0.309s] -- Up-to-date: /home/ethan/research_ws/install/research_bot_description/share/research_bot_description/rviz
+[0.310s] -- Up-to-date: /home/ethan/research_ws/install/research_bot_description/share/research_bot_description/rviz/urdf_config.rviz
+[0.310s] -- Up-to-date: /home/ethan/research_ws/install/research_bot_description/share/research_bot_description/meshes
+[0.310s] -- Up-to-date: /home/ethan/research_ws/install/research_bot_description/share/research_bot_description/meshes/bottom_plate.dae
+[0.311s] -- Up-to-date: /home/ethan/research_ws/install/research_bot_description/share/research_bot_description/meshes/top_plate.stl
+[0.311s] -- Up-to-date: /home/ethan/research_ws/install/research_bot_description/share/research_bot_description/meshes/top_plate.dae
+[0.311s] -- Up-to-date: /home/ethan/research_ws/install/research_bot_description/share/research_bot_description/meshes/bottom_plate.stl
+[0.311s] -- Up-to-date: /home/ethan/research_ws/install/research_bot_description/share/research_bot_description/meshes/wheel.stl
+[0.312s] -- Up-to-date: /home/ethan/research_ws/install/research_bot_description/share/research_bot_description/meshes/middle_plate.stl
+[0.312s] -- Up-to-date: /home/ethan/research_ws/install/research_bot_description/share/research_bot_description/meshes/middle_plate.dae
+[0.312s] -- Up-to-date: /home/ethan/research_ws/install/research_bot_description/share/ament_index/resource_index/package_run_dependencies/research_bot_description
+[0.314s] -- Up-to-date: /home/ethan/research_ws/install/research_bot_description/share/ament_index/resource_index/parent_prefix_path/research_bot_description
+[0.316s] -- Up-to-date: /home/ethan/research_ws/install/research_bot_description/share/research_bot_description/environment/ament_prefix_path.sh
+[0.316s] -- Up-to-date: /home/ethan/research_ws/install/research_bot_description/share/research_bot_description/environment/ament_prefix_path.dsv
+[0.316s] -- Up-to-date: /home/ethan/research_ws/install/research_bot_description/share/research_bot_description/environment/path.sh
+[0.316s] -- Up-to-date: /home/ethan/research_ws/install/research_bot_description/share/research_bot_description/environment/path.dsv
+[0.316s] -- Up-to-date: /home/ethan/research_ws/install/research_bot_description/share/research_bot_description/local_setup.bash
+[0.316s] -- Up-to-date: /home/ethan/research_ws/install/research_bot_description/share/research_bot_description/local_setup.sh
+[0.316s] -- Up-to-date: /home/ethan/research_ws/install/research_bot_description/share/research_bot_description/local_setup.zsh
+[0.316s] -- Up-to-date: /home/ethan/research_ws/install/research_bot_description/share/research_bot_description/local_setup.dsv
+[0.316s] -- Installing: /home/ethan/research_ws/install/research_bot_description/share/research_bot_description/package.dsv
+[0.318s] -- Up-to-date: /home/ethan/research_ws/install/research_bot_description/share/ament_index/resource_index/packages/research_bot_description
+[0.318s] -- Up-to-date: /home/ethan/research_ws/install/research_bot_description/share/research_bot_description/cmake/research_bot_descriptionConfig.cmake
+[0.318s] -- Up-to-date: /home/ethan/research_ws/install/research_bot_description/share/research_bot_description/cmake/research_bot_descriptionConfig-version.cmake
+[0.318s] -- Up-to-date: /home/ethan/research_ws/install/research_bot_description/share/research_bot_description/package.xml
+[0.320s] Invoked command in '/home/ethan/research_ws/build/research_bot_description' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/ethan/research_ws/install/research_bot_teleop:/opt/ros/humble /usr/bin/cmake --install /home/ethan/research_ws/build/research_bot_description

@@ -1,0 +1,10 @@
+<?xml version="1.0"?>
+<robot name="research_project" xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+    <xacro:include filename="common_properties.xacro" />
+    <xacro:include filename="research_bot_base.xacro" />
+    <xacro:include filename="research_bot_base_gazebo.xacro" />
+
+    <xacro:include filename="lidar.xacro" />
+
+</robot>

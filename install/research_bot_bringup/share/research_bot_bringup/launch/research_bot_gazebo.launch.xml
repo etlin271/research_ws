@@ -1,0 +1,51 @@
+<launch>
+    <let name="urdf_path" 
+        value="$(find-pkg-share research_bot_description)/urdf/research_project.urdf.xacro" />
+
+    <let name="rviz_config_path"
+        value="$(find-pkg-share my_robot_bringup)/rviz/urdf_config.rviz" />
+
+    <node pkg="robot_state_publisher" exec="robot_state_publisher">
+        <param name="robot_description" value="$(command 'xacro $(var urdf_path)')" />
+    </node>
+
+    <include file="$(find-pkg-share gazebo_ros)/launch/gazebo.launch.py">
+        <arg name="world" value="$(find-pkg-share research_bot_bringup)/worlds/obstacles.world" />
+    </include>
+
+    <node pkg="gazebo_ros" exec="spawn_entity.py"
+        args="-topic robot_description -entity research_project" />
+
+    <node pkg="rviz2" exec="rviz2" output="screen" 
+            args="$(var rviz_config_path)" />
+</launch>
+
+
+<!-- <launch>
+    <let name="urdf_path" 
+        value="$(find-pkg-share research_bot_description)/urdf/research_project.urdf.xacro" />
+
+    <let name="rviz_config_path"
+        value="$(find-pkg-share my_robot_bringup)/rviz/urdf_config.rviz" />
+
+    <param name="use_sim_time" value="true" />
+
+    <node pkg="robot_state_publisher" exec="robot_state_publisher">
+        <param name="robot_description" value="$(command 'xacro $(var urdf_path)')" />
+        <param name="use_sim_time" value="true" />
+    </node>
+
+    <include file="$(find-pkg-share gazebo_ros)/launch/gazebo.launch.py">
+        <arg name="world" value="$(find-pkg-share research_bot_bringup)/worlds/obstacles.world" />
+    </include>
+
+    <node pkg="gazebo_ros" exec="spawn_entity.py"
+        args="-topic robot_description -entity research_project">
+        <param name="use_sim_time" value="true" />
+    </node>
+
+    <node pkg="rviz2" exec="rviz2" output="screen" 
+        args="-d $(var rviz_config_path)">
+        <param name="use_sim_time" value="true" />
+    </node>
+</launch> -->

@@ -1,0 +1,4 @@
+Invoking command in '/home/ethan/research_ws/build/research_bot_bringup': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/humble /usr/bin/cmake --build /home/ethan/research_ws/build/research_bot_bringup -- -j2 -l2
+Invoked command in '/home/ethan/research_ws/build/research_bot_bringup' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/humble /usr/bin/cmake --build /home/ethan/research_ws/build/research_bot_bringup -- -j2 -l2
+Invoking command in '/home/ethan/research_ws/build/research_bot_bringup': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/humble /usr/bin/cmake --install /home/ethan/research_ws/build/research_bot_bringup
+Invoked command in '/home/ethan/research_ws/build/research_bot_bringup' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/humble /usr/bin/cmake --install /home/ethan/research_ws/build/research_bot_bringup
