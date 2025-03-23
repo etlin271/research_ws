@@ -29,6 +29,14 @@ def generate_launch_description():
         ]
     )
 
+    # joint_state_publisher_node = Node(
+    #     package='joint_state_publisher',
+    #     executable='joint_state_publisher',
+    #     parameters=[
+    #         {'use_sim_time': True}
+    #     ]
+    # )
+
     # Include Gazebo Sim launch file
     gz_sim_launch = IncludeLaunchDescription(
         PythonLaunchDescriptionSource([gz_sim_launch_path]),
@@ -65,6 +73,7 @@ def generate_launch_description():
     # Return the launch description
     return LaunchDescription([
         robot_state_publisher_node,
+        # joint_state_publisher_node,
         gz_sim_launch,
         gazebo_spawn_node,
         rviz_node,
