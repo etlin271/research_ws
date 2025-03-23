@@ -10,7 +10,9 @@ def generate_launch_description():
     # Get package share directories
     research_bot_description_dir = get_package_share_directory('research_bot_description')
     research_bot_bringup_dir = get_package_share_directory('research_bot_bringup')
+    config_dir = get_package_share_directory('config')
     ros_gz_sim_dir = get_package_share_directory('ros_gz_sim')
+
     # Define paths using os.path.join
     urdf_path = LaunchConfiguration('urdf_path', default=os.path.join(research_bot_description_dir, 'urdf', 'research_project.urdf.xacro'))
     rviz_config_path = LaunchConfiguration('rviz_config_path', default=os.path.join(research_bot_bringup_dir, 'rviz', 'urdf_config.rviz'))
@@ -40,11 +42,11 @@ def generate_launch_description():
         arguments=['-topic', 'robot_description']
     )
     
-    bridge_params = os.path.join(get_package_share_directory("config"), 'bridge_params.yaml')
+    bridge_params = os.path.join(config_dir, 'gz_bridge', 'gz_bridge.yaml')
     ros_gz_bridge = Node(
         package="ros_gz_bridge",
         executable="parameter_bridge",
-        paramters=[
+        parameters=[
             '--ros-args',
             '-p',
             f'config_file:={bridge_params}',
