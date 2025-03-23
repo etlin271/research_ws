@@ -11,7 +11,6 @@ def generate_launch_description():
     research_bot_description_dir = get_package_share_directory('research_bot_description')
     research_bot_bringup_dir = get_package_share_directory('research_bot_bringup')
     ros_gz_sim_dir = get_package_share_directory('ros_gz_sim')
-
     # Define paths using os.path.join
     urdf_path = LaunchConfiguration('urdf_path', default=os.path.join(research_bot_description_dir, 'urdf', 'research_project.urdf.xacro'))
     rviz_config_path = LaunchConfiguration('rviz_config_path', default=os.path.join(research_bot_bringup_dir, 'rviz', 'urdf_config.rviz'))
