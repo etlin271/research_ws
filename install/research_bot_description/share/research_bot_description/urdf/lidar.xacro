@@ -27,11 +27,11 @@
     <gazebo reference="laser_frame">
         <material>Gazebo/Red</material>
 
-        <sensor name="laser" type="ray">
+        <sensor name="laser" type="gpu_lidar">
             <pose> 0 0 0 0 0 0 </pose>
-            <visualize>true</visualize>
+            <visualize>false</visualize>
             <update_rate>10</update_rate>
-            <ray>
+            <lidar>
                 <scan>
                     <horizontal>
                         <samples>360</samples>
@@ -43,79 +43,12 @@
                     <min>0.3</min>
                     <max>12</max>
                 </range>
-            </ray>
-            <plugin name="laser_controller" filename="libgazebo_ros_ray_sensor.so">
-                <ros>
-                    <!-- <remap from="/laser_controller/out" to="/scan" /> -->
-                    <!-- <remap from="~/out" to="/scan" /> -->
-                    <argument>/scan</argument>
-                </ros>
-                <output_type>sensor_msgs/LaserScan</output_type>
-                <frame_name>laser_frame</frame_name>
-            </plugin>
+            </lidar>
+            
+            <topic>scan</topic>
+            <gz_frame_id>laser_frame</gz_frame_id>
+
         </sensor>
     </gazebo>
 
 </robot>
-
-<!-- <?xml version="1.0"?>
-<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
-
-    <link name="base_scan">
-
-        <visual>
-            <geometry>
-                <cylinder radius="0.035" length="0.03" />
-            </geometry>
-            <origin xyz="0 0 0" rpy="0 0 0" />
-            <material name="grey" /> 
-        </visual>
-
-        <collision>
-            <geometry>
-                <cylinder radius="0.035" length="0.03" />
-            </geometry>
-            <origin xyz="0 0 0" rpy="0 0 0" />
-        </collision>
-
-        <xacro:cylinder_inertia m="0.155" r="0.035" h="0.03" xyz="0 0 0" rpy="0 0 0" />
-
-    </link>
-
-    <joint name="top_base_scan_join" type="fixed">
-        <parent link="top_plate_link" />
-        <child link="base_scan" />
-        <origin xyz="0 -0.048275 0.017075" rpy="0 0 0" />
-    </joint>
-
-    <gazebo reference="base_scan">
-        <material>Gazebo/Red</material>
-
-        <sensor name="laser" type="ray">
-            <pose> 0 0 0 0 0 0 </pose>
-            <visualize>true</visualize>
-            <update_rate>10</update_rate>
-            <ray>
-                <scan>
-                    <horizontal>
-                        <samples>360</samples>
-                        <min_angle>-3.14</min_angle>
-                        <max_angle>3.14</max_angle>
-                    </horizontal>
-                </scan>
-                <range>
-                    <min>0.3</min>
-                    <max>12</max>
-                </range>
-            </ray>
-            <plugin name="laser_controller" filename="libgazebo_ros_ray_sensor.so">
-                <ros>
-                    <remap from="~/out" to="/scan" />
-                </ros>
-                <output_type>sensor_msgs/LaserScan</output_type>
-                <frame_name>base_scan</frame_name>
-            </plugin>
-        </sensor>
-    </gazebo>
-
-</robot> -->

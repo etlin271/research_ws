@@ -1,0 +1,21 @@
+[0.455s] Invoking command in '/home/benny/research_ws/src/research_bot_teleop': DEBUGINFOD_URLS=https://debuginfod.ubuntu.com PYTHONPATH=/home/benny/research_ws/build/research_bot_teleop/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/benny/research_ws/install/research_bot_teleop/lib/python3.12/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py egg_info --egg-base ../../build/research_bot_teleop build --build-base /home/benny/research_ws/build/research_bot_teleop/build install --record /home/benny/research_ws/build/research_bot_teleop/install.log --single-version-externally-managed install_data
+[0.578s] running egg_info
+[0.586s] writing ../../build/research_bot_teleop/research_bot_teleop.egg-info/PKG-INFO
+[0.586s] writing dependency_links to ../../build/research_bot_teleop/research_bot_teleop.egg-info/dependency_links.txt
+[0.587s] writing entry points to ../../build/research_bot_teleop/research_bot_teleop.egg-info/entry_points.txt
+[0.587s] writing requirements to ../../build/research_bot_teleop/research_bot_teleop.egg-info/requires.txt
+[0.587s] writing top-level names to ../../build/research_bot_teleop/research_bot_teleop.egg-info/top_level.txt
+[0.609s] reading manifest file '../../build/research_bot_teleop/research_bot_teleop.egg-info/SOURCES.txt'
+[0.609s] writing manifest file '../../build/research_bot_teleop/research_bot_teleop.egg-info/SOURCES.txt'
+[0.609s] running build
+[0.609s] running build_py
+[0.610s] running install
+[0.614s] running install_lib
+[0.623s] running install_data
+[0.623s] running install_egg_info
+[0.633s] removing '/home/benny/research_ws/install/research_bot_teleop/lib/python3.12/site-packages/research_bot_teleop-0.0.0-py3.12.egg-info' (and everything under it)
+[0.634s] Copying ../../build/research_bot_teleop/research_bot_teleop.egg-info to /home/benny/research_ws/install/research_bot_teleop/lib/python3.12/site-packages/research_bot_teleop-0.0.0-py3.12.egg-info
+[0.635s] running install_scripts
+[0.694s] Installing research_bot_teleop script to /home/benny/research_ws/install/research_bot_teleop/lib/research_bot_teleop
+[0.695s] writing list of installed files to '/home/benny/research_ws/build/research_bot_teleop/install.log'
+[0.712s] Invoked command in '/home/benny/research_ws/src/research_bot_teleop' returned '0': DEBUGINFOD_URLS=https://debuginfod.ubuntu.com PYTHONPATH=/home/benny/research_ws/build/research_bot_teleop/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/benny/research_ws/install/research_bot_teleop/lib/python3.12/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py egg_info --egg-base ../../build/research_bot_teleop build --build-base /home/benny/research_ws/build/research_bot_teleop/build install --record /home/benny/research_ws/build/research_bot_teleop/install.log --single-version-externally-managed install_data

@@ -39,10 +39,6 @@
         <material>Gazebo/Grey</material>
     </gazebo>
 
-    <!-- <gazebo reference="base_scan">
-        <material>Gazebo/Grey</material>
-    </gazebo> -->
-
     <gazebo>
         <plugin name="diff_drive_controller" filename="libgazebo_ros_diff_drive.so">
             <!-- Update rate in Hz -->
