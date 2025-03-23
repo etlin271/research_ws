@@ -16,7 +16,6 @@
         <param name="config_file"
                value="$(var gazebo_config_path)" />
         <param name="use_sim_time" value="true" />
-        <param name="log_level" value="debug" />
     </node>
 
     <include file="$(find-pkg-share ros_gz_sim)/launch/gz_sim.launch.py">

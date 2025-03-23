@@ -94,6 +94,10 @@
             <child_frame_id>base_footprint_link</child_frame_id>
             <wheel_separation>0.194</wheel_separation>
             <wheel_radius>0.03375</wheel_radius>
+            <topic>cmd_vel</topic>
+            <odom_topic>odom</odom_topic>
+            <tf_topic>tf</tf_topic>
+            <pose>0 0 0 0 0 0</pose>
         </plugin>
 
         <plugin filename="gz-sim-joint-state-publisher-system"

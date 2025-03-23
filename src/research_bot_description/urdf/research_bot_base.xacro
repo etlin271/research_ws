@@ -12,7 +12,7 @@
     <joint name="base_joint" type="fixed">
         <parent link="base_footprint_link" />
         <child link="base_link" />
-        <origin xyz="0 0 0.068" rpy="0 0 0"/>
+        <origin xyz="0 0 0.068" rpy="0 0 -${pi / 2.0}"/>
     </joint>
 
     <link name="base_link">
