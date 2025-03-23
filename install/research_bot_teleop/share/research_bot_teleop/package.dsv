@@ -1,6 +1,0 @@
-source;share/research_bot_teleop/hook/pythonpath.ps1
-source;share/research_bot_teleop/hook/pythonpath.dsv
-source;share/research_bot_teleop/hook/pythonpath.sh
-source;share/research_bot_teleop/hook/ament_prefix_path.ps1
-source;share/research_bot_teleop/hook/ament_prefix_path.dsv
-source;share/research_bot_teleop/hook/ament_prefix_path.sh
