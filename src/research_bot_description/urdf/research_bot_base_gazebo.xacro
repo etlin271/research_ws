@@ -31,8 +31,8 @@
 
     <gazebo reference="caster_wheel_link">
         <material>Gazebo/Grey</material>
-        <mu1 value="0.1" />
-        <mu2 value="0.1" />
+        <mu1 value="0.01" />
+        <mu2 value="0.01" />
     </gazebo>
 
     <gazebo reference="battery_link">
@@ -91,7 +91,7 @@
             <left_joint>base_left_wheel_joint</left_joint>
             <right_joint>base_right_wheel_joint</right_joint>
             <frame_id>odom</frame_id>
-            <child_frame_id>base_footprint_link</child_frame_id>
+            <child_frame_id>base_footprint</child_frame_id>
             <wheel_separation>0.194</wheel_separation>
             <wheel_radius>0.03375</wheel_radius>
             <topic>cmd_vel</topic>

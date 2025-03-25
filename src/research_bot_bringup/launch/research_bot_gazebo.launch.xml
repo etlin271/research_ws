@@ -31,6 +31,7 @@
     <!-- Spawn the robot -->
     <node pkg="ros_gz_sim" exec="create" args="-topic robot_description">
         <param name="use_sim_time" value="true" />
+        <param name="delay" value="5.0" />
     </node>
 
     <!-- RViz -->

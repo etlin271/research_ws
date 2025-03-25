@@ -1,0 +1,7 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro"  name="robot">
+
+    <xacro:include filename="slam_test_research_bot_base.xacro" />
+    <xacro:include filename="slam_test_lidar.xacro" />
+
+</robot>

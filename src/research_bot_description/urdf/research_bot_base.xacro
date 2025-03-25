@@ -7,10 +7,10 @@
     <xacro:property name="wheel_radius" value="0.03375" />
     <xacro:property name="wheel_height" value="0.0265" />
 
-    <link name="base_footprint_link" />
+    <link name="base_footprint" />
 
     <joint name="base_joint" type="fixed">
-        <parent link="base_footprint_link" />
+        <parent link="base_footprint" />
         <child link="base_link" />
         <origin xyz="0 0 0.068" rpy="0 0 -${pi / 2.0}"/>
     </joint>
@@ -182,7 +182,6 @@
             </geometry>
             <origin xyz="0 0 0" rpy="0 0 0" />
         </collision>
-
 
         <xacro:box_inertia m="0.01034" l="0.039" w="0.032" h="0.030" xyz="0 0 0" rpy="0 0 0" />
 
