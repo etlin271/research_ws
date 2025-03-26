@@ -14,8 +14,8 @@ class TeleopSimpleNode(Node):
         self.publisher_ = self.create_publisher(Twist, '/cmd_vel', 10)
         self.timer = self.create_timer(0.1, self.timer_callback)
         self.twist = Twist()
-        self.speed_linear = 0.25  # 0.5 m/s
-        self.speed_angular = 0.5  # 0.5 rad/s
+        self.speed_linear = 0.5  # 0.5 m/s
+        self.speed_angular = 1.0  # 0.5 rad/s
         self.key_pressed = set()
         self.should_exit = False
 
