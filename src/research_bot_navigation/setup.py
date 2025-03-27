@@ -21,6 +21,7 @@ setup(
     entry_points={
         'console_scripts': [
             'research_bot_navigation_node = research_bot_navigation.research_bot_navigation_node:main',
+            'research_bot_navigation_with_astar_node = research_bot_navigation.research_bot_navigation_with_astar_node:main',
         ],
     },
 )
