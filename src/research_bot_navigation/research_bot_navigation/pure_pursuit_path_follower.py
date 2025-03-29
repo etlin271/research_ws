@@ -27,8 +27,8 @@ class PurePursuitFollowerNode(Node):
         
         self.current_pose = None
         self.path = []
-        self.lookahead_distance = 0.5
-        self.linear_speed = 0.3
+        self.lookahead_distance = 0.25
+        self.linear_speed = 0.4
         self.max_angular_speed = 1.0
         
         self.timer = self.create_timer(0.1, self.pure_pursuit_callback)
@@ -109,7 +109,7 @@ class PurePursuitFollowerNode(Node):
 
         cmd_vel = Twist()
         cmd_vel.linear.x = self.linear_speed
-        cmd_vel.angular.z = min(self.max_angular_speed, max(-self.max_angular_speed, angle_error * 3.0))
+        cmd_vel.angular.z = min(self.max_angular_speed, max(-self.max_angular_speed, angle_error * 4.0))
 
         goal_dist = math.sqrt((curr_x - self.path[-1][0])**2 + (curr_y - self.path[-1][1])**2)
         if goal_dist < 0.1:

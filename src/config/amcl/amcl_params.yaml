@@ -18,3 +18,4 @@ amcl:
     odom_alpha3: 0.2          # Translation from translation
     odom_alpha4: 0.5          # Translation from rotation
     odom_model_type: "diff"
+    tf_broadcast: true
