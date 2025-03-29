@@ -5,9 +5,9 @@ from rclpy.node import Node
 from geometry_msgs.msg import PoseWithCovarianceStamped, PoseStamped
 from rclpy.qos import QoSProfile, QoSReliabilityPolicy, QoSHistoryPolicy, QoSDurabilityPolicy
 
-class ResearchBotNavigationNode(Node):
+class ResearchBotNavigationTestNode(Node):
     def __init__(self):
-        super().__init__('research_bot_navigation')
+        super().__init__('research_bot_navigation_test')
         
         # QoS profile for AMCL (/amcl_pose) - TRANSIENT_LOCAL
         amcl_qos = QoSProfile(
@@ -75,7 +75,7 @@ class ResearchBotNavigationNode(Node):
 def main(args=None):
     rclpy.init(args=args)
     
-    node = ResearchBotNavigationNode()
+    node = ResearchBotNavigationTestNode()
     
     try:
         rclpy.spin(node)

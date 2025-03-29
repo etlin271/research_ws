@@ -8,9 +8,9 @@ from rclpy.qos import QoSProfile, QoSReliabilityPolicy, QoSHistoryPolicy, QoSDur
 import heapq
 import math
 
-class ResearchBotNavigationNode(Node):
+class AstarInflatedPathPlanner(Node):
     def __init__(self):
-        super().__init__('research_bot_navigation')
+        super().__init__('AstarInflatedPathPlanner')
         
         # QoS profiles
         amcl_qos = QoSProfile(
@@ -86,9 +86,9 @@ class ResearchBotNavigationNode(Node):
         self.map_resolution = 0.0
         self.map_origin = None
         
-        self.inflation_radius = 4
+        self.inflation_radius = 7
         
-        self.get_logger().info('Research Bot Navigation Node has started')
+        self.get_logger().info('A* inflated path planner node has started')
 
     def map_callback(self, msg):
         """Callback for map updates with obstacle inflation"""
@@ -282,7 +282,7 @@ class ResearchBotNavigationNode(Node):
 def main(args=None):
     rclpy.init(args=args)
     
-    node = ResearchBotNavigationNode()
+    node = AstarInflatedPathPlanner()
     
     try:
         rclpy.spin(node)

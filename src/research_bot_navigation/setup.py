@@ -21,8 +21,9 @@ setup(
     entry_points={
         'console_scripts': [
             'research_bot_navigation_node = research_bot_navigation.research_bot_navigation_node:main',
-            'research_bot_navigation_with_astar_node = research_bot_navigation.research_bot_navigation_with_astar_node:main',
-            'research_bot_navigation_with_inflation_node = research_bot_navigation.research_bot_navigation_with_inflation_node:main',
+            'astar_path_planner = research_bot_navigation.astar_path_planner:main',
+            'astar_inflated_path_planner = research_bot_navigation.astar_inflated_path_planner:main',
+            'pure_pursuit_path_follower = research_bot_navigation.pure_pursuit_path_follower:main',
         ],
     },
 )
