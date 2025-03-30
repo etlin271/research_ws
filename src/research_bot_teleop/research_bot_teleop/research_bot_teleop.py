@@ -11,7 +11,13 @@ import termios
 class TeleopSimpleNode(Node):
     def __init__(self):
         super().__init__('teleop_simple_node')
-        self.publisher_ = self.create_publisher(Twist, '/cmd_vel', 10)
+
+        # Declare parameter for the cmd_vel topic with default '/cmd_vel'
+        self.declare_parameter('cmd_vel_topic', '/cmd_vel')
+        cmd_vel_topic = self.get_parameter('cmd_vel_topic').get_parameter_value().string_value
+
+        # Create publisher with the remappable topic
+        self.publisher_ = self.create_publisher(Twist, cmd_vel_topic, 10)
         self.timer = self.create_timer(0.1, self.timer_callback)
         self.twist = Twist()
         self.speed_linear = 0.5  # 0.5 m/s
@@ -32,7 +38,7 @@ class TeleopSimpleNode(Node):
         self.old_settings = termios.tcgetattr(sys.stdin)
         tty.setcbreak(sys.stdin.fileno())
 
-        self.get_logger().info('Simple Teleop: Use W to move forward, S to move backward, A to turn left, D to turn right, X to stop. ESC to quit.')
+        self.get_logger().info(f'Simple Teleop: Publishing to {cmd_vel_topic}. Use W to move forward, S to move backward, A to turn left, D to turn right, X to stop. ESC to quit.')
 
     def read_key(self):
         if sys.stdin in select.select([sys.stdin], [], [], 0)[0]:
