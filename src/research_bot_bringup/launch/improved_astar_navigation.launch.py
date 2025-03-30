@@ -15,8 +15,9 @@ def generate_launch_description():
     # A* Path Planner
     astar_planner_node = Node(
         package='research_bot_navigation',
-        executable='astar_inflated_path_planner',
+        # executable='astar_inflated_path_planner',
         # executable='astar_inflated_smoothed_path_planner',
+        executable='astar_inflated_distance_heuristic_path_planner',
         parameters=[{'use_sim_time': True}]
     )
 

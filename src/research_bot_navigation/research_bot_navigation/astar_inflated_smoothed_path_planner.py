@@ -7,6 +7,7 @@ from nav_msgs.msg import OccupancyGrid, Path
 from rclpy.qos import QoSProfile, QoSReliabilityPolicy, QoSHistoryPolicy, QoSDurabilityPolicy
 import heapq
 import math
+import numpy as np
 
 class AstarInflatedSmoothedPathPlanner(Node):
     def __init__(self):
@@ -70,18 +71,17 @@ class AstarInflatedSmoothedPathPlanner(Node):
             path_qos)
         self.get_logger().info('Publishing planned path to /planned_path')
         
-        self.inflated_map_pub = self.create_publisher(
-            OccupancyGrid,
-            '/inflated_map',
-            map_qos)
-        self.get_logger().info('Publishing inflated map to /inflated_map')
-        
-        # Smoothed path publisher
         self.smoothed_path_pub = self.create_publisher(
             Path,
             '/smoothed_path',
             path_qos)
         self.get_logger().info('Publishing smoothed path to /smoothed_path')
+        
+        self.inflated_map_pub = self.create_publisher(
+            OccupancyGrid,
+            '/inflated_map',
+            map_qos)
+        self.get_logger().info('Publishing inflated map to /inflated_map')
         
         # Store current position, goal, and map
         self.current_pose = None
@@ -95,7 +95,7 @@ class AstarInflatedSmoothedPathPlanner(Node):
         
         self.inflation_radius = 7
         
-        self.get_logger().info('A* inflated and smoothed path planner node has started')
+        self.get_logger().info('A* inflated path planner node has started')
 
     def map_callback(self, msg):
         """Callback for map updates with obstacle inflation"""
@@ -194,17 +194,14 @@ class AstarInflatedSmoothedPathPlanner(Node):
         path = self.a_star(start, goal)
         
         if path:
-            # Smooth the path with Bézier curves
-            smoothed_path = self.smooth_path_with_bezier(path)
-            
-            # Convert smoothed path back to world coordinates
-            world_path = [self.map_to_world(x, y) for x, y in smoothed_path]
-            
-            self.get_logger().info('Smoothed path found: ' + ' -> '.join([f'({x:.2f}, {y:.2f})' for x, y in world_path]))
+            world_path = [self.map_to_world(x, y) for x, y in path]
+            self.get_logger().info('Path found: ' + ' -> '.join([f'({x:.2f}, {y:.2f})' for x, y in world_path]))
             self.publish_path(world_path)
             
-            # Publish the smoothed path to the /smoothed_path topic
-            self.publish_smoothed_path(world_path)
+            # Smooth the path and publish it
+            smoothed_path = self.smooth_path(world_path)
+            self.get_logger().info('Smoothed path generated: ' + ' -> '.join([f'({x:.2f}, {y:.2f})' for x, y in smoothed_path]))
+            self.publish_smoothed_path(smoothed_path)
         else:
             self.get_logger().warn('No path found to goal')
 
@@ -274,61 +271,87 @@ class AstarInflatedSmoothedPathPlanner(Node):
                     f_score[neighbor] = tentative_g_score + self.heuristic(neighbor, goal)
                     heapq.heappush(open_set, (f_score[neighbor], neighbor[0], neighbor[1]))
 
-        return None  # No path found
+        return None
 
-    def bezier_curve(self, control_points, t):
-        """Compute a point on a cubic Bézier curve for control points [P0, P1, P2, P3]"""
-        p0, p1, p2, p3 = control_points
-        x = (1 - t)**3 * p0[0] + 3 * (1 - t)**2 * t * p1[0] + 3 * (1 - t) * t**2 * p2[0] + t**3 * p3[0]
-        y = (1 - t)**3 * p0[1] + 3 * (1 - t)**2 * t * p1[1] + 3 * (1 - t) * t**2 * p2[1] + t**3 * p3[1]
+    def cubic_bezier(self, p0, p1, p2, p3, t):
+        """Compute a point on a cubic Bézier curve at parameter t (0 to 1)"""
+        t2 = t * t
+        t3 = t2 * t
+        mt = 1 - t
+        mt2 = mt * mt
+        mt3 = mt2 * mt
+        
+        x = mt3 * p0[0] + 3 * mt2 * t * p1[0] + 3 * mt * t2 * p2[0] + t3 * p3[0]
+        y = mt3 * p0[1] + 3 * mt2 * t * p1[1] + 3 * mt * t2 * p2[1] + t3 * p3[1]
         return (x, y)
 
-    def smooth_path_with_bezier(self, path, num_points=100):
-        """Smooth the path using cubic Bézier curves between each set of 4 consecutive points"""
+    def smooth_path(self, world_path):
+        """Smooth the path using cubic Bézier curves, excluding original control points"""
+        if len(world_path) < 4:
+            self.get_logger().info('Path too short for smoothing (< 4 points), returning original path')
+            return world_path
+        
         smoothed_path = []
-
-        for i in range(len(path) - 3):
-            control_points = [path[i], path[i + 1], path[i + 2], path[i + 3]]
-            for t in range(num_points):
-                t = t / num_points
-                smoothed_point = self.bezier_curve(control_points, t)
-                smoothed_path.append(smoothed_point)
-
-        smoothed_path.append(path[-2])
-        smoothed_path.append(path[-1])
-
+        step_size = 0.05  # Adjust for desired smoothness
+        
+        for i in range(0, len(world_path) - 3, 1):  # Overlap segments for continuity
+            p0 = world_path[i]
+            p1 = world_path[i + 1]
+            p2 = world_path[i + 2]
+            p3 = world_path[i + 3]
+            
+            # Start t slightly above 0 and end slightly below 1 to avoid control points
+            for t in np.arange(step_size, 1.0, step_size):
+                point = self.cubic_bezier(p0, p1, p2, p3, t)
+                grid_x, grid_y = self.world_to_map(point[0], point[1])
+                if (0 <= grid_x < self.map_width and 0 <= grid_y < self.map_height and
+                    self.inflated_map[grid_y][grid_x] == 0):
+                    smoothed_path.append(point)
+                else:
+                    self.get_logger().warn(f'Smoothed point ({point[0]:.2f}, {point[1]:.2f}) intersects obstacle, skipping')
+        
+        # If smoothed_path is empty due to all points being in obstacles, fall back to original path
+        if not smoothed_path:
+            self.get_logger().warn('No valid smoothed points found, returning original path')
+            return world_path
+        
         return smoothed_path
 
-    def publish_path(self, path):
-        """Publish the raw path"""
+    def publish_path(self, world_path):
+        """Publish the planned path as a nav_msgs/Path message"""
         path_msg = Path()
         path_msg.header.stamp = self.get_clock().now().to_msg()
         path_msg.header.frame_id = 'map'
         
-        for point in path:
+        for x, y in world_path:
             pose = PoseStamped()
             pose.header = path_msg.header
-            pose.pose.position.x = point[0]
-            pose.pose.position.y = point[1]
+            pose.pose.position.x = x
+            pose.pose.position.y = y
+            pose.pose.position.z = 0.0
+            pose.pose.orientation.w = 1.0
             path_msg.poses.append(pose)
         
         self.path_pub.publish(path_msg)
+        self.get_logger().info('Published path to /planned_path')
 
-    def publish_smoothed_path(self, path):
-        """Publish the smoothed path"""
-        smoothed_path_msg = Path()
-        smoothed_path_msg.header.stamp = self.get_clock().now().to_msg()
-        smoothed_path_msg.header.frame_id = 'map'
+    def publish_smoothed_path(self, smoothed_path):
+        """Publish the smoothed path as a nav_msgs/Path message"""
+        path_msg = Path()
+        path_msg.header.stamp = self.get_clock().now().to_msg()
+        path_msg.header.frame_id = 'map'
         
-        for point in path:
+        for x, y in smoothed_path:
             pose = PoseStamped()
-            pose.header = smoothed_path_msg.header
-            pose.pose.position.x = point[0]
-            pose.pose.position.y = point[1]
-            smoothed_path_msg.poses.append(pose)
+            pose.header = path_msg.header
+            pose.pose.position.x = x
+            pose.pose.position.y = y
+            pose.pose.position.z = 0.0
+            pose.pose.orientation.w = 1.0
+            path_msg.poses.append(pose)
         
-        self.smoothed_path_pub.publish(smoothed_path_msg)
-
+        self.smoothed_path_pub.publish(path_msg)
+        self.get_logger().info('Published smoothed path to /smoothed_path')
 
 def main(args=None):
     rclpy.init(args=args)

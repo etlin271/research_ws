@@ -12,7 +12,8 @@ class PurePursuitFollowerNode(Node):
     def __init__(self):
         super().__init__('pure_pursuit_follower')
         
-        self.declare_parameter('path_topic', '/planned_path')  # Default to inflated path
+        # self.declare_parameter('path_topic', '/planned_path')  # Default to inflated path
+        self.declare_parameter('path_topic', 'smoothed_path')
         path_topic = self.get_parameter('path_topic').get_parameter_value().string_value
         
         amcl_qos = QoSProfile(reliability=QoSReliabilityPolicy.RELIABLE, history=QoSHistoryPolicy.KEEP_LAST, depth=10, durability=QoSDurabilityPolicy.TRANSIENT_LOCAL)
