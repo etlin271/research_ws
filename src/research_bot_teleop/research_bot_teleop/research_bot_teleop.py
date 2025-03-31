@@ -22,7 +22,7 @@ class TeleopSimpleNode(Node):
         self.timer = self.create_timer(0.1, self.timer_callback)
         self.twist_stamped = TwistStamped()
         self.speed_linear = 0.25  # 0.5 m/s
-        self.speed_angular = 2.0  # 1.0 rad/s (increased from 0.5 for better responsiveness)
+        self.speed_angular = 1.0  # 1.0 rad/s (increased from 0.5 for better responsiveness)
         self.key_pressed = set()
         self.should_exit = False
 
