@@ -5,6 +5,7 @@
     <xacro:include filename="research_bot_base.xacro" />
     <xacro:include filename="research_bot_base_gazebo.xacro" />
 
+    <xacro:include filename="ros2_control.xacro" />
     <xacro:include filename="lidar.xacro" />
 
 </robot>

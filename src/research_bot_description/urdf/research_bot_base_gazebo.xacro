@@ -86,7 +86,7 @@
         </plugin>
     </gazebo> -->
 
-    <gazebo>
+    <!-- <gazebo>
         <plugin filename="gz-sim-diff-drive-system" name="gz::sim::systems::DiffDrive">
             <left_joint>base_left_wheel_joint</left_joint>
             <right_joint>base_right_wheel_joint</right_joint>
@@ -109,6 +109,6 @@
             <joint_name>base_right_wheel_joint</joint_name>
         </plugin>
 
-    </gazebo>
+    </gazebo> -->
 
 </robot>

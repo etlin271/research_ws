@@ -1,7 +1,8 @@
 import os
+import yaml
 from ament_index_python.packages import get_package_share_directory
 from launch import LaunchDescription
-from launch.actions import IncludeLaunchDescription, DeclareLaunchArgument, TimerAction
+from launch.actions import IncludeLaunchDescription, DeclareLaunchArgument, TimerAction, LogInfo
 from launch.launch_description_sources import PythonLaunchDescriptionSource
 from launch.substitutions import Command, LaunchConfiguration
 from launch.actions import RegisterEventHandler
@@ -13,9 +14,12 @@ def generate_launch_description():
     config_dir = get_package_share_directory('config')
 
     urdf_path = LaunchConfiguration('urdf_path', 
-                                  default=os.path.join(research_bot_description_dir, 'urdf', 'research_project.urdf.xacro'))
+                                    default=os.path.join(research_bot_description_dir, 'urdf', 'research_project.urdf.xacro'))
     controller_config_path = LaunchConfiguration('controller_config_path', 
-                                               default=os.path.join(config_dir, 'controllers', 'my_controllers.yaml'))
+                                    default=os.path.join(config_dir, 'controllers', 'my_controllers.yaml'))
+    
+    # Debugging log for config path
+    log_config_path = LogInfo(msg=[f'Using controller config file: ', controller_config_path])
 
     # Robot State Publisher
     robot_state_publisher_node = Node(
@@ -28,18 +32,19 @@ def generate_launch_description():
         ]
     )
 
-    # Robot description with delay
-    robot_description = Command(['ros2 param get --hide-type /robot_state_publisher robot_description'])
-
     # Controller Manager and dependent nodes wrapped in TimerAction
     delayed_actions = TimerAction(
-        period=3.0,  # 3 second delay after robot_state_publisher starts
+        period=3.0,  # 3-second delay after robot_state_publisher starts
         actions=[
             Node(
-                package="controller_manager",
-                executable="ros2_control_node",
-                parameters=[{'robot_description': robot_description},
-                           controller_config_path]
+                package='controller_manager',
+                executable='ros2_control_node',
+                parameters=[
+                    {'robot_description': Command(['xacro ', urdf_path])},
+                    controller_config_path,
+                    {'diff_cont.use_stamped_vel': False}
+                ],
+                output='screen'
             )
         ]
     )
@@ -49,9 +54,9 @@ def generate_launch_description():
 
     # Diff Drive Controller Spawner
     diff_drive_spawner = Node(
-        package="controller_manager",
-        executable="spawner.py",
-        arguments=["diff_cont"],
+        package='controller_manager',
+        executable='spawner',
+        arguments=['diff_cont'],
     )
 
     delayed_diff_drive_spawner = RegisterEventHandler(
@@ -63,9 +68,9 @@ def generate_launch_description():
 
     # Joint Broadcaster Spawner
     joint_broad_spawner = Node(
-        package="controller_manager",
-        executable="spawner.py",
-        arguments=["joint_broad"],
+        package='controller_manager',
+        executable='spawner',
+        arguments=['joint_broad'],
     )
 
     delayed_joint_broad_spawner = RegisterEventHandler(
@@ -76,6 +81,7 @@ def generate_launch_description():
     )
 
     return LaunchDescription([
+        log_config_path,
         DeclareLaunchArgument(
             'urdf_path',
             default_value=urdf_path,
@@ -83,7 +89,7 @@ def generate_launch_description():
         ),
         DeclareLaunchArgument(
             'controller_config_path',
-            default_value=controller_config_path,
+            default_value=os.path.join(config_dir, 'controllers', 'my_controllers.yaml'),
             description='Path to controller configuration file'
         ),
         robot_state_publisher_node,

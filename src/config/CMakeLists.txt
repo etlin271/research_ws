@@ -9,7 +9,7 @@ endif()
 find_package(ament_cmake REQUIRED)
 
 install(
-  DIRECTORY gz_bridge slam amcl
+  DIRECTORY gz_bridge slam amcl controllers
   DESTINATION share/${PROJECT_NAME}
 )
 
