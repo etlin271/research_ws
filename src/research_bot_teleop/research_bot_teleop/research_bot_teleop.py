@@ -30,8 +30,8 @@ class TeleopSimpleNode(Node):
         self.bindings = {
             'w': (1.0, 0.0),   # Forward at 0.5 m/s
             's': (-1.0, 0.0),  # Backward at 0.5 m/s
-            'a': (0.0, 1.0),   # Turn left at 1.0 rad/s
-            'd': (0.0, -1.0),  # Turn right at 1.0 rad/s
+            'a': (0.0, -1.0),   # Turn left at 1.0 rad/s
+            'd': (0.0, 1.0),  # Turn right at 1.0 rad/s
             'x': (0.0, 0.0),   # Stop
         }
 
