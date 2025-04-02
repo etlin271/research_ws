@@ -17,7 +17,7 @@ def generate_launch_description():
         package='research_bot_navigation',
         # executable='astar_inflated_path_planner',
         # executable='astar_inflated_smoothed_path_planner',
-        executable='astar_inflated_distance_heuristic_path_planner',
+        executable='improved_astar_with_metrics_path_planner',
         parameters=[
             {'use_sim_time': False}
         ]
