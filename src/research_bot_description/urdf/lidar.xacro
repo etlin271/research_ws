@@ -4,7 +4,7 @@
     <joint name="laser_joint" type="fixed">
         <parent link="top_plate_link" />
         <child link="laser_frame" />
-        <origin xyz="0 -0.048275 ${0.017075 + 0.01}" rpy="0 0 0" />
+        <origin xyz="0 -0.048275 ${0.017075 + 0.01}" rpy="0 0 ${pi/2.0}" />
     </joint>
 
     <link name="laser_frame">
@@ -22,7 +22,7 @@
         <xacro:cylinder_inertia m="0.155" r="0.035" h="0.03" xyz="0 0 0" rpy="0 0 0" />
     </link>
 
-    <gazebo reference="laser_frame">
+    <!-- <gazebo reference="laser_frame">
         <material>Gazebo/Red</material>
 
         <sensor name="laser" type="gpu_lidar">
@@ -48,6 +48,6 @@
 
         </sensor>
 
-    </gazebo>
+    </gazebo> -->
 
 </robot>

@@ -1,6 +1,5 @@
 controller_manager:
   ros__parameters:
-    use_stamped_vel: false
     update_rate: 30
     use_sim_time: false
 
@@ -12,10 +11,9 @@ controller_manager:
 
 diff_cont:
   ros__parameters:
-    use_stamped_vel: false
     publish_rate: 50.0
     base_frame_id: base_footprint
-    left_wheel_names: ['base_left_wheel_joint']
-    right_wheel_names: ['base_right_wheel_joint']
+    left_wheel_names: ['base_right_wheel_joint']
+    right_wheel_names: ['base_left_wheel_joint']
     wheel_separation: 0.194
     wheel_radius: 0.03375

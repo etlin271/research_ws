@@ -2,7 +2,7 @@
 
 import rclpy
 from rclpy.node import Node
-from geometry_msgs.msg import PoseWithCovarianceStamped, Twist, Point
+from geometry_msgs.msg import PoseWithCovarianceStamped, TwistStamped, Point
 from nav_msgs.msg import Path
 from visualization_msgs.msg import Marker
 from rclpy.qos import QoSProfile, QoSReliabilityPolicy, QoSHistoryPolicy, QoSDurabilityPolicy
@@ -12,35 +12,58 @@ class PurePursuitFollowerNode(Node):
     def __init__(self):
         super().__init__('pure_pursuit_follower')
         
-        # self.declare_parameter('path_topic', '/planned_path')  # Default to inflated path
+        # Declare parameter for path topic
         self.declare_parameter('path_topic', 'smoothed_path')
         path_topic = self.get_parameter('path_topic').get_parameter_value().string_value
         
-        amcl_qos = QoSProfile(reliability=QoSReliabilityPolicy.RELIABLE, history=QoSHistoryPolicy.KEEP_LAST, depth=10, durability=QoSDurabilityPolicy.TRANSIENT_LOCAL)
-        path_qos = QoSProfile(reliability=QoSReliabilityPolicy.RELIABLE, history=QoSHistoryPolicy.KEEP_LAST, depth=10, durability=QoSDurabilityPolicy.VOLATILE)
+        # Declare parameter for cmd_vel topic (default is '/cmd_vel')
+        self.declare_parameter('cmd_vel_topic', '/cmd_vel')
+        cmd_vel_topic = self.get_parameter('cmd_vel_topic').get_parameter_value().string_value
         
-        self.amcl_sub = self.create_subscription(PoseWithCovarianceStamped, '/amcl_pose', self.amcl_callback, amcl_qos)
-        self.path_sub = self.create_subscription(Path, path_topic, self.path_callback, path_qos)
-        self.cmd_vel_pub = self.create_publisher(Twist, '/cmd_vel', 10)
+        # QoS profiles
+        amcl_qos = QoSProfile(
+            reliability=QoSReliabilityPolicy.RELIABLE,
+            history=QoSHistoryPolicy.KEEP_LAST,
+            depth=10,
+            durability=QoSDurabilityPolicy.TRANSIENT_LOCAL
+        )
+        path_qos = QoSProfile(
+            reliability=QoSReliabilityPolicy.RELIABLE,
+            history=QoSHistoryPolicy.KEEP_LAST,
+            depth=10,
+            durability=QoSDurabilityPolicy.VOLATILE
+        )
+        
+        # Subscriptions
+        self.amcl_sub = self.create_subscription(
+            PoseWithCovarianceStamped, '/amcl_pose', self.amcl_callback, amcl_qos
+        )
+        self.path_sub = self.create_subscription(
+            Path, path_topic, self.path_callback, path_qos
+        )
+        
+        # Publisher for cmd_vel using TwistStamped and the remappable topic
+        self.cmd_vel_pub = self.create_publisher(TwistStamped, cmd_vel_topic, 10)
         
         # Publisher for look-ahead point marker
         self.lookahead_marker_pub = self.create_publisher(Marker, '/lookahead_point', 10)
         
+        # Initialize variables
         self.current_pose = None
         self.path = []
-        self.lookahead_distance = 0.25
-        self.linear_speed = 0.4
+        self.lookahead_distance = 0.5
+        self.linear_speed = 0.25
         self.max_angular_speed = 1.0
         
         self.timer = self.create_timer(0.1, self.pure_pursuit_callback)
-        self.get_logger().info(f'Pure Pursuit Follower Node started, following {path_topic}')
+        self.get_logger().info(f'Pure Pursuit Follower Node started, following {path_topic}, publishing to {cmd_vel_topic}')
 
     def amcl_callback(self, msg):
         self.current_pose = msg.pose.pose
 
     def path_callback(self, msg):
         self.path = [(pose.pose.position.x, pose.pose.position.y) for pose in msg.poses]
-        self.get_logger().info(f'Received new path with {len(self.path)} waypoints')
+        self.get_logger().info(f'Re Wceived new path with {len(self.path)} waypoints')
 
     def publish_lookahead_marker(self, lookahead_point):
         marker = Marker()
@@ -108,14 +131,17 @@ class PurePursuitFollowerNode(Node):
         current_angle = 2 * math.atan2(qz, qw)
         angle_error = math.atan2(math.sin(target_angle - current_angle), math.cos(target_angle - current_angle))
 
-        cmd_vel = Twist()
-        cmd_vel.linear.x = self.linear_speed
-        cmd_vel.angular.z = min(self.max_angular_speed, max(-self.max_angular_speed, angle_error * 4.0))
+        # Create TwistStamped message
+        cmd_vel = TwistStamped()
+        cmd_vel.header.stamp = self.get_clock().now().to_msg()
+        cmd_vel.header.frame_id = "base_link"  # Assuming the twist is in the robot's base frame
+        cmd_vel.twist.linear.x = self.linear_speed
+        cmd_vel.twist.angular.z = min(self.max_angular_speed, max(-self.max_angular_speed, angle_error * 2.0))
 
         goal_dist = math.sqrt((curr_x - self.path[-1][0])**2 + (curr_y - self.path[-1][1])**2)
         if goal_dist < 0.1:
-            cmd_vel.linear.x = 0.0
-            cmd_vel.angular.z = 0.0
+            cmd_vel.twist.linear.x = 0.0
+            cmd_vel.twist.angular.z = 0.0
             self.path = []
             self.get_logger().info('Goal reached!')
 

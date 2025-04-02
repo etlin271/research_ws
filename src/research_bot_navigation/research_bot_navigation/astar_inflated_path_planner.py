@@ -86,7 +86,7 @@ class AstarInflatedPathPlanner(Node):
         self.map_resolution = 0.0
         self.map_origin = None
         
-        self.inflation_radius = 7
+        self.inflation_radius = 4
         
         self.get_logger().info('A* inflated path planner node has started')
 
