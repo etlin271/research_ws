@@ -35,16 +35,16 @@ def generate_launch_description():
     )
 
     # RViz2
-    # rviz_node = Node(
-    #     package='rviz2',
-    #     executable='rviz2',
-    #     arguments=['-d', rviz_config_path],
-    #     parameters=[{'use_sim_time': True}]
-    # )
+    rviz_node = Node(
+        package='rviz2',
+        executable='rviz2',
+        arguments=['-d', rviz_config_path],
+        parameters=[{'use_sim_time': False}]
+    )
 
     return LaunchDescription([
         DeclareLaunchArgument('rviz_config_path', default_value=rviz_config_path),
         astar_planner_node,
         pure_pursuit_node,
-        # rviz_node
+        rviz_node
     ])

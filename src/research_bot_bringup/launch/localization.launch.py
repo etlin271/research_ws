@@ -3,14 +3,25 @@ from launch import LaunchDescription
 from launch.actions import DeclareLaunchArgument
 from launch.substitutions import LaunchConfiguration
 from launch_ros.actions import Node
+from ament_index_python.packages import get_package_share_directory
 
 def generate_launch_description():
     # Replace this with your actual absolute path to the map
-    absolute_map_path = "/home/ethan-lin/research_ws/src/maps/my_map_save.yaml"  
-    absolute_amcl_params_path = "/home/ethan-lin/research_ws/src/config/amcl/amcl_params.yaml"
+    config_dir = get_package_share_directory('config')
 
-    map_path = LaunchConfiguration('map_path', default=absolute_map_path)
-    amcl_params_path = LaunchConfiguration('amcl_params_path', default=absolute_amcl_params_path)
+    #absolute_map_path = "/home/pi/robot_ws/src/maps/my_house_map_save.yaml" #for when on the pi 
+    #absolute_amcl_params_path = "/home/pi/robot_ws/src/config/amcl/amcl_params.yaml" #for when on the pi
+
+    # absolute_map_path = "/home/ethan-lin/research_ws/src/maps/my_house_map_save.yaml" #for when on the dev machine
+    # absolute_amcl_params_path = "/home/ethan-lin/research_ws/src/config/amcl/amcl_params.yaml" #for when on the dev machine
+
+    map_path = LaunchConfiguration('map_path', 
+                                    default=os.path.join(config_dir, 'maps', 'my_house_map_save.yaml'))
+    amcl_params_path = LaunchConfiguration('amcl_path', 
+                                    default=os.path.join(config_dir, 'amcl', 'amcl_params.yaml'))
+
+    map_path = LaunchConfiguration('map_path', default=map_path)
+    amcl_params_path = LaunchConfiguration('amcl_params_path', default=amcl_params_path)
     use_sim_time = LaunchConfiguration('use_sim_time', default='true')
 
     # Nav2 Map Server
