@@ -187,10 +187,12 @@ class ResearchBotNavigationNode(Node):
         return length
 
     def calculate_avg_dist_to_obstacles(self, path):
+        """Calculate the average minimum distance to obstacles for all points in the path."""
         total_dist = 0.0
+        max_search_dist = math.sqrt(50) * self.map_resolution  # Max distance in 5-cell radius
         for x, y in path:
             min_dist = float('inf')
-            for dy in range(-5, 6):  # Check within 5 cells for a reasonable estimate
+            for dy in range(-5, 6):  # Check within 5 cells
                 for dx in range(-5, 6):
                     check_x = x + dx
                     check_y = y + dy
@@ -199,7 +201,7 @@ class ResearchBotNavigationNode(Node):
                         self.map_data[check_y][check_x] == 1):
                         dist = math.sqrt(dx**2 + dy**2) * self.map_resolution
                         min_dist = min(min_dist, dist)
-            total_dist += min_dist if min_dist != float('inf') else 5.0  # Cap at 5m if no obstacle
+            total_dist += min_dist if min_dist != float('inf') else max_search_dist
         return total_dist / len(path) if path else 0.0
 
     def a_star(self, start, goal):

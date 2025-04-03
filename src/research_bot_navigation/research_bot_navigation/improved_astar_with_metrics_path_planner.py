@@ -265,10 +265,21 @@ class AstarInflatedDistanceHeuristicPathPlanner(Node):
         return length
 
     def calculate_avg_dist_to_obstacles(self, path):
+        """Calculate the average minimum distance to hard obstacles in the original map."""
         total_dist = 0.0
+        max_search_dist = math.sqrt(50) * self.map_resolution  # Max distance in 5-cell radius
         for x, y in path:
-            dist = self.distance_transform[y][x] * self.map_resolution
-            total_dist += dist
+            min_dist = float('inf')
+            for dy in range(-5, 6):  # Check within 5 cells
+                for dx in range(-5, 6):
+                    check_x = x + dx
+                    check_y = y + dy
+                    if (0 <= check_x < self.map_width and 
+                        0 <= check_y < self.map_height and 
+                        self.map_data[check_y][check_x] == 1):  # Use original map_data
+                        dist = math.sqrt(dx**2 + dy**2) * self.map_resolution
+                        min_dist = min(min_dist, dist)
+            total_dist += min_dist if min_dist != float('inf') else max_search_dist
         return total_dist / len(path) if path else 0.0
 
     def a_star(self, start, goal):
