@@ -15,7 +15,7 @@ def generate_launch_description():
     # absolute_amcl_params_path = "/home/ethan-lin/research_ws/src/config/amcl/amcl_params.yaml" #for when on the dev machine
 
     map_path = LaunchConfiguration('map_path', 
-                                    default=os.path.join(config_dir, 'maps', 'trial_three_map_save.yaml'))
+                                    default=os.path.join(config_dir, 'maps', 'trial_five_please_work_save.yaml'))
     amcl_params_path = LaunchConfiguration('amcl_path', 
                                     default=os.path.join(config_dir, 'amcl', 'amcl_params.yaml'))
 
