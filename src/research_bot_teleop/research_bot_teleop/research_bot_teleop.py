@@ -2,8 +2,7 @@
 
 import rclpy
 from rclpy.node import Node
-from geometry_msgs.msg import TwistStamped  # Changed from Twist
-from std_msgs.msg import Header
+from geometry_msgs.msg import Twist  # Changed from TwistStamped
 import sys
 import select
 import tty
@@ -17,12 +16,12 @@ class TeleopSimpleNode(Node):
         self.declare_parameter('cmd_vel_topic', '/cmd_vel')
         cmd_vel_topic = self.get_parameter('cmd_vel_topic').get_parameter_value().string_value
 
-        # Create publisher with TwistStamped instead of Twist
-        self.publisher_ = self.create_publisher(TwistStamped, cmd_vel_topic, 10)
+        # Create publisher with Twist instead of TwistStamped
+        self.publisher_ = self.create_publisher(Twist, cmd_vel_topic, 10)
         self.timer = self.create_timer(0.1, self.timer_callback)
-        self.twist_stamped = TwistStamped()
-        self.speed_linear = 0.25  # 0.5 m/s
-        self.speed_angular = 1.0  # 1.0 rad/s (increased from 0.5 for better responsiveness)
+        self.twist = Twist()  # Changed from twist_stamped
+        self.speed_linear = 0.5  # 0.5 m/s
+        self.speed_angular = 2.0  # 1.0 rad/s (increased from 0.5 for better responsiveness)
         self.key_pressed = set()
         self.should_exit = False
 
@@ -31,7 +30,7 @@ class TeleopSimpleNode(Node):
             'w': (1.0, 0.0),   # Forward at 0.5 m/s
             's': (-1.0, 0.0),  # Backward at 0.5 m/s
             'a': (0.0, -1.0),   # Turn left at 1.0 rad/s
-            'd': (0.0, 1.0),  # Turn right at 1.0 rad/s
+            'd': (0.0, 1.0),   # Turn right at 1.0 rad/s
             'x': (0.0, 0.0),   # Stop
         }
 
@@ -80,14 +79,11 @@ class TeleopSimpleNode(Node):
         if abs(angular) > 1.0:
             angular = 1.0 if angular > 0 else -1.0
 
-        # Populate TwistStamped message
-        self.twist_stamped.header = Header()
-        self.twist_stamped.header.stamp = self.get_clock().now().to_msg()
-        self.twist_stamped.header.frame_id = 'base_footprint'  # Matches your base_frame_id
-        self.twist_stamped.twist.linear.x = linear * self.speed_linear
-        self.twist_stamped.twist.angular.z = angular * self.speed_angular
-        self.publisher_.publish(self.twist_stamped)
-        self.get_logger().info(f'Published: linear.x={self.twist_stamped.twist.linear.x:.2f}, angular.z={self.twist_stamped.twist.angular.z:.2f}')
+        # Populate Twist message (no header needed)
+        self.twist.linear.x = linear * self.speed_linear
+        self.twist.angular.z = angular * self.speed_angular
+        self.publisher_.publish(self.twist)
+        self.get_logger().info(f'Published: linear.x={self.twist.linear.x:.2f}, angular.z={self.twist.angular.z:.2f}')
 
     def destroy_node(self):
         termios.tcsetattr(sys.stdin, termios.TCSADRAIN, self.old_settings)

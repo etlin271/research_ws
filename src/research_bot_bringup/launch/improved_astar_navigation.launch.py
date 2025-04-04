@@ -18,6 +18,7 @@ def generate_launch_description():
         # executable='astar_inflated_path_planner',
         # executable='astar_inflated_smoothed_path_planner',
         executable='astar_inflated_distance_heuristic_path_planner',
+        # executable='improved_astar_with_metrics',
         parameters=[{'use_sim_time': True}]
     )
 
@@ -25,7 +26,9 @@ def generate_launch_description():
     pure_pursuit_node = Node(
         package='research_bot_navigation',
         executable='pure_pursuit_path_follower',
-        parameters=[{'use_sim_time': True}]
+        parameters=[
+            {'use_sim_time': True}
+        ]
     )
 
     # RViz2

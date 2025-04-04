@@ -26,6 +26,8 @@ setup(
             'astar_inflated_smoothed_path_planner = research_bot_navigation.astar_inflated_smoothed_path_planner:main',
             'astar_inflated_distance_heuristic_path_planner = research_bot_navigation.astar_inflated_distance_heuristic_path_planner:main',
             'pure_pursuit_path_follower = research_bot_navigation.pure_pursuit_path_follower:main',
+            'improved_astar_with_metrics = research_bot_navigation.improved_astar_with_metrics:main',
+            'astar_with_metrics = research_bot_navigation.astar_with_metrics:main',
         ],
     },
 )

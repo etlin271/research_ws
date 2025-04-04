@@ -16,6 +16,7 @@ def generate_launch_description():
     astar_planner_node = Node(
         package='research_bot_navigation',
         executable='astar_path_planner',
+        # executable='astar_with_metrics',
         parameters=[{'use_sim_time': True}]
     )
 

@@ -7,6 +7,7 @@ from nav_msgs.msg import OccupancyGrid, Path
 from rclpy.qos import QoSProfile, QoSReliabilityPolicy, QoSHistoryPolicy, QoSDurabilityPolicy
 import heapq
 import math
+import time  # Added for computation time
 
 class AstarInflatedDistanceHeuristicPathPlanner(Node):
     def __init__(self):
@@ -81,14 +82,14 @@ class AstarInflatedDistanceHeuristicPathPlanner(Node):
         self.latest_goal = None
         self.map_data = None
         self.inflated_map = None
-        self.distance_transform = None  # New grid for distance to obstacles
+        self.distance_transform = None
         self.map_width = 0
         self.map_height = 0
         self.map_resolution = 0.0
         self.map_origin = None
         
         self.inflation_radius = 7
-        self.obstacle_penalty_factor = 2.0  # Adjustable penalty for proximity to obstacles
+        self.obstacle_penalty_factor = 2.0
         
         self.get_logger().info('A* inflated path planner node has started')
 
@@ -203,11 +204,24 @@ class AstarInflatedDistanceHeuristicPathPlanner(Node):
         start = self.world_to_map(self.current_pose.position.x, self.current_pose.position.y)
         goal = self.world_to_map(self.latest_goal.position.x, self.latest_goal.position.y)
         
-        path = self.a_star(start, goal)
+        path, nodes_explored = self.a_star(start, goal)
         
         if path:
             world_path = [self.map_to_world(x, y) for x, y in path]
             self.get_logger().info('Path found: ' + ' -> '.join([f'({x:.2f}, {y:.2f})' for x, y in world_path]))
+            
+            # Calculate and log metrics
+            nodes_near_obstacles = self.count_nodes_near_obstacles(path)
+            path_length = self.calculate_path_length(path)
+            total_nodes = len(path)
+            avg_dist_to_obstacles = self.calculate_avg_dist_to_obstacles(path)
+            self.get_logger().info(f'Path Metrics: '
+                                 f'Nodes near obstacles: {nodes_near_obstacles}, '
+                                 f'Path length: {path_length:.2f}m, '
+                                 f'Total nodes: {total_nodes}, '
+                                 f'Avg distance to obstacles: {avg_dist_to_obstacles:.2f}m, '
+                                 f'Nodes explored: {nodes_explored}')
+            
             self.publish_path(world_path)
         else:
             self.get_logger().warn('No path found to goal')
@@ -232,19 +246,64 @@ class AstarInflatedDistanceHeuristicPathPlanner(Node):
         """Calculate Euclidean distance between two points"""
         return math.sqrt((a[0] - b[0]) ** 2 + (a[1] - b[1]) ** 2)
 
+    def count_nodes_near_obstacles(self, path):
+        """Count how many nodes in the path are near obstacles (within 2 cells)."""
+        count = 0
+        for x, y in path:
+            for dy in range(-2, 3):
+                for dx in range(-2, 3):
+                    check_x = x + dx
+                    check_y = y + dy
+                    if (0 <= check_x < self.map_width and 
+                        0 <= check_y < self.map_height and 
+                        self.map_data[check_y][check_x] == 1):
+                        count += 1
+                        break
+        return count
+
+    def calculate_path_length(self, path):
+        """Calculate the total length of the path in meters."""
+        length = 0.0
+        for i in range(1, len(path)):
+            x1, y1 = self.map_to_world(path[i-1][0], path[i-1][1])
+            x2, y2 = self.map_to_world(path[i][0], path[i][1])
+            length += math.sqrt((x2 - x1)**2 + (y2 - y1)**2)
+        return length
+
+    def calculate_avg_dist_to_obstacles(self, path):
+        """Calculate the average minimum distance to hard obstacles in the original map."""
+        total_dist = 0.0
+        max_search_dist = math.sqrt(50) * self.map_resolution  # Max distance in 5-cell radius
+        for x, y in path:
+            min_dist = float('inf')
+            for dy in range(-5, 6):  # Check within 5 cells
+                for dx in range(-5, 6):
+                    check_x = x + dx
+                    check_y = y + dy
+                    if (0 <= check_x < self.map_width and 
+                        0 <= check_y < self.map_height and 
+                        self.map_data[check_y][check_x] == 1):  # Use original map_data
+                        dist = math.sqrt(dx**2 + dy**2) * self.map_resolution
+                        min_dist = min(min_dist, dist)
+            total_dist += min_dist if min_dist != float('inf') else max_search_dist
+        return total_dist / len(path) if path else 0.0
+
     def a_star(self, start, goal):
         """A* path planning algorithm with preference for open spaces using distance transform."""
+        start_time = time.time()  # Track computation time
+        
         if not (0 <= start[0] < self.map_width and 0 <= start[1] < self.map_height) or \
            not (0 <= goal[0] < self.map_width and 0 <= goal[1] < self.map_height):
             self.get_logger().warn('Start or goal position out of map bounds')
-            return None
+            return None, 0
 
         if self.inflated_map[start[1]][start[0]] == 1 or self.inflated_map[goal[1]][goal[0]] == 1:
             self.get_logger().warn('Start or goal position is in an inflated obstacle zone')
-            return None
+            return None, 0
 
         open_set = [(0, start[0], start[1])]
         heapq.heapify(open_set)
+        nodes_explored = 0  # Track nodes explored
         
         came_from = {}
         g_score = {start: 0}
@@ -253,6 +312,7 @@ class AstarInflatedDistanceHeuristicPathPlanner(Node):
         while open_set:
             current_f, current_x, current_y = heapq.heappop(open_set)
             current = (current_x, current_y)
+            nodes_explored += 1  # Increment nodes explored
 
             if current == goal:
                 path = []
@@ -260,7 +320,10 @@ class AstarInflatedDistanceHeuristicPathPlanner(Node):
                     path.append(current)
                     current = came_from[current]
                 path.append(start)
-                return path[::-1]
+                path = path[::-1]
+                comp_time = time.time() - start_time
+                self.get_logger().info(f'A* Computation time: {comp_time:.4f}s')
+                return path, nodes_explored
 
             for dx, dy in [(0, 1), (0, -1), (1, 0), (-1, 0)]:
                 neighbor = (current_x + dx, current_y + dy)
@@ -270,11 +333,9 @@ class AstarInflatedDistanceHeuristicPathPlanner(Node):
                 if self.inflated_map[neighbor[1]][neighbor[0]] == 1:
                     continue
 
-                # Base movement cost
                 base_cost = 1
-                # Add penalty based on distance to nearest obstacle
                 dist_to_obstacle = self.distance_transform[neighbor[1]][neighbor[0]]
-                obstacle_penalty = self.obstacle_penalty_factor * (1.0 / (dist_to_obstacle + 1))  # Avoid division by zero
+                obstacle_penalty = self.obstacle_penalty_factor * (1.0 / (dist_to_obstacle + 1))
                 tentative_g_score = g_score[current] + base_cost + obstacle_penalty
 
                 if neighbor not in g_score or tentative_g_score < g_score[neighbor]:
@@ -283,7 +344,10 @@ class AstarInflatedDistanceHeuristicPathPlanner(Node):
                     f_score[neighbor] = tentative_g_score + self.heuristic(neighbor, goal)
                     heapq.heappush(open_set, (f_score[neighbor], neighbor[0], neighbor[1]))
 
-        return None
+        comp_time = time.time() - start_time
+        self.get_logger().info(f'A* Computation time (no path found): {comp_time:.4f}s')
+        self.get_logger().info(f'Nodes explored (no path): {nodes_explored}')
+        return None, nodes_explored
 
     def publish_path(self, world_path):
         """Publish the planned path as a nav_msgs/Path message"""

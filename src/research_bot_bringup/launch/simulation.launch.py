@@ -16,7 +16,7 @@ def generate_launch_description():
     # Define paths using LaunchConfiguration
     urdf_path = LaunchConfiguration('urdf_path', default=os.path.join(robot_pkg_dir, 'urdf', 'research_project.urdf.xacro'))
     gazebo_config_path = LaunchConfiguration('gazebo_config_path', default=os.path.join(config_dir, 'gz_bridge', 'gz_bridge.yaml'))
-    world_path = LaunchConfiguration('world_path', default=os.path.join(robot_bringup_dir, 'worlds', 'obstacles.world'))
+    world_path = LaunchConfiguration('world_path', default=os.path.join(robot_bringup_dir, 'worlds', 'bigger_obstacles_world.sdf'))
 
     # Robot State Publisher
     robot_state_publisher_node = Node(
