@@ -1,0 +1,28 @@
+[1.213s] Invoking command in '/home/ethan-lin/research_ws/src/research_bot_navigation': DEBUGINFOD_URLS=https://debuginfod.ubuntu.com PYTHONPATH=/home/ethan-lin/research_ws/build/research_bot_navigation/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/ethan-lin/research_ws/install/research_bot_navigation/lib/python3.12/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py egg_info --egg-base ../../build/research_bot_navigation build --build-base /home/ethan-lin/research_ws/build/research_bot_navigation/build install --record /home/ethan-lin/research_ws/build/research_bot_navigation/install.log --single-version-externally-managed install_data
+[1.541s] running egg_info
+[1.568s] writing ../../build/research_bot_navigation/research_bot_navigation.egg-info/PKG-INFO
+[1.568s] writing dependency_links to ../../build/research_bot_navigation/research_bot_navigation.egg-info/dependency_links.txt
+[1.569s] writing entry points to ../../build/research_bot_navigation/research_bot_navigation.egg-info/entry_points.txt
+[1.569s] writing requirements to ../../build/research_bot_navigation/research_bot_navigation.egg-info/requires.txt
+[1.570s] writing top-level names to ../../build/research_bot_navigation/research_bot_navigation.egg-info/top_level.txt
+[1.619s] reading manifest file '../../build/research_bot_navigation/research_bot_navigation.egg-info/SOURCES.txt'
+[1.621s] writing manifest file '../../build/research_bot_navigation/research_bot_navigation.egg-info/SOURCES.txt'
+[1.621s] running build
+[1.621s] running build_py
+[1.622s] running install
+[1.630s] running install_lib
+[1.650s] running install_data
+[1.650s] running install_egg_info
+[1.680s] removing '/home/ethan-lin/research_ws/install/research_bot_navigation/lib/python3.12/site-packages/research_bot_navigation-0.0.0-py3.12.egg-info' (and everything under it)
+[1.683s] Copying ../../build/research_bot_navigation/research_bot_navigation.egg-info to /home/ethan-lin/research_ws/install/research_bot_navigation/lib/python3.12/site-packages/research_bot_navigation-0.0.0-py3.12.egg-info
+[1.683s] running install_scripts
+[1.843s] Installing astar_inflated_distance_heuristic_path_planner script to /home/ethan-lin/research_ws/install/research_bot_navigation/lib/research_bot_navigation
+[1.844s] Installing astar_inflated_path_planner script to /home/ethan-lin/research_ws/install/research_bot_navigation/lib/research_bot_navigation
+[1.844s] Installing astar_inflated_smoothed_path_planner script to /home/ethan-lin/research_ws/install/research_bot_navigation/lib/research_bot_navigation
+[1.845s] Installing astar_path_planner script to /home/ethan-lin/research_ws/install/research_bot_navigation/lib/research_bot_navigation
+[1.845s] Installing astar_with_metrics_path_planner script to /home/ethan-lin/research_ws/install/research_bot_navigation/lib/research_bot_navigation
+[1.846s] Installing improved_astar_with_metrics_path_planner script to /home/ethan-lin/research_ws/install/research_bot_navigation/lib/research_bot_navigation
+[1.846s] Installing pure_pursuit_path_follower script to /home/ethan-lin/research_ws/install/research_bot_navigation/lib/research_bot_navigation
+[1.846s] Installing research_bot_navigation_node script to /home/ethan-lin/research_ws/install/research_bot_navigation/lib/research_bot_navigation
+[1.846s] writing list of installed files to '/home/ethan-lin/research_ws/build/research_bot_navigation/install.log'
+[1.879s] Invoked command in '/home/ethan-lin/research_ws/src/research_bot_navigation' returned '0': DEBUGINFOD_URLS=https://debuginfod.ubuntu.com PYTHONPATH=/home/ethan-lin/research_ws/build/research_bot_navigation/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/ethan-lin/research_ws/install/research_bot_navigation/lib/python3.12/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py egg_info --egg-base ../../build/research_bot_navigation build --build-base /home/ethan-lin/research_ws/build/research_bot_navigation/build install --record /home/ethan-lin/research_ws/build/research_bot_navigation/install.log --single-version-externally-managed install_data

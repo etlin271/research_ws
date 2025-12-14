@@ -1,0 +1,54 @@
+[0.116s] Invoking command in '/home/ethan-lin/research_ws/build/diffdrive_teensy': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/ethan-lin/research_ws/install/robot_hardware_communication:/home/ethan-lin/research_ws/install/research_bot_teleop:/home/ethan-lin/research_ws/install/research_bot_navigation:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake --build /home/ethan-lin/research_ws/build/diffdrive_teensy -- -j4 -l4
+[0.878s] [ 50%] [32mBuilding CXX object CMakeFiles/diffdrive_teensy.dir/hardware/diffbot_system.cpp.o[0m
+[12.179s] [100%] [32m[1mLinking CXX shared library libdiffdrive_teensy.so[0m
+[12.755s] [100%] Built target diffdrive_teensy
+[12.778s] Invoked command in '/home/ethan-lin/research_ws/build/diffdrive_teensy' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/ethan-lin/research_ws/install/robot_hardware_communication:/home/ethan-lin/research_ws/install/research_bot_teleop:/home/ethan-lin/research_ws/install/research_bot_navigation:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake --build /home/ethan-lin/research_ws/build/diffdrive_teensy -- -j4 -l4
+[12.795s] Invoking command in '/home/ethan-lin/research_ws/build/diffdrive_teensy': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/ethan-lin/research_ws/install/robot_hardware_communication:/home/ethan-lin/research_ws/install/research_bot_teleop:/home/ethan-lin/research_ws/install/research_bot_navigation:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake --install /home/ethan-lin/research_ws/build/diffdrive_teensy
+[12.815s] -- Install configuration: ""
+[12.815s] -- Up-to-date: /home/ethan-lin/research_ws/install/diffdrive_teensy/share/diffdrive_teensy/diffdrive_teensy.xml
+[12.815s] -- Up-to-date: /home/ethan-lin/research_ws/install/diffdrive_teensy/include/diffdrive_teensy
+[12.816s] -- Up-to-date: /home/ethan-lin/research_ws/install/diffdrive_teensy/include/diffdrive_teensy/diffdrive_teensy
+[12.816s] -- Up-to-date: /home/ethan-lin/research_ws/install/diffdrive_teensy/include/diffdrive_teensy/diffdrive_teensy/diffbot_system.hpp
+[12.816s] -- Up-to-date: /home/ethan-lin/research_ws/install/diffdrive_teensy/include/diffdrive_teensy/diffdrive_teensy/wheel.hpp
+[12.819s] -- Up-to-date: /home/ethan-lin/research_ws/install/diffdrive_teensy/include/diffdrive_teensy/diffdrive_teensy/teensy_comms.hpp
+[12.819s] -- Up-to-date: /home/ethan-lin/research_ws/install/diffdrive_teensy/include/diffdrive_teensy/diffdrive_teensy/visibility_control.h
+[12.819s] -- Up-to-date: /home/ethan-lin/research_ws/install/diffdrive_teensy/share/diffdrive_teensy/launch
+[12.819s] -- Up-to-date: /home/ethan-lin/research_ws/install/diffdrive_teensy/share/diffdrive_teensy/launch/view_robot.launch.py
+[12.819s] -- Up-to-date: /home/ethan-lin/research_ws/install/diffdrive_teensy/share/diffdrive_teensy/ros2_control
+[12.819s] -- Up-to-date: /home/ethan-lin/research_ws/install/diffdrive_teensy/share/diffdrive_teensy/ros2_control/diffbot.ros2_control.xacro
+[12.819s] -- Up-to-date: /home/ethan-lin/research_ws/install/diffdrive_teensy/share/diffdrive_teensy/urdf
+[12.819s] -- Up-to-date: /home/ethan-lin/research_ws/install/diffdrive_teensy/share/diffdrive_teensy/urdf/diffbot_description.urdf.xacro
+[12.820s] -- Up-to-date: /home/ethan-lin/research_ws/install/diffdrive_teensy/share/diffdrive_teensy/urdf/diffbot.urdf.xacro
+[12.820s] -- Up-to-date: /home/ethan-lin/research_ws/install/diffdrive_teensy/share/diffdrive_teensy/urdf/diffbot.materials.xacro
+[12.820s] -- Up-to-date: /home/ethan-lin/research_ws/install/diffdrive_teensy/share/diffdrive_teensy/rviz
+[12.820s] -- Up-to-date: /home/ethan-lin/research_ws/install/diffdrive_teensy/share/diffdrive_teensy/rviz/diffbot.rviz
+[12.820s] -- Up-to-date: /home/ethan-lin/research_ws/install/diffdrive_teensy/share/diffdrive_teensy/rviz/diffbot_view.rviz
+[12.820s] -- Up-to-date: /home/ethan-lin/research_ws/install/diffdrive_teensy/share/diffdrive_teensy/launch
+[12.820s] -- Up-to-date: /home/ethan-lin/research_ws/install/diffdrive_teensy/share/diffdrive_teensy/launch/diffbot.launch.py
+[12.820s] -- Up-to-date: /home/ethan-lin/research_ws/install/diffdrive_teensy/share/diffdrive_teensy/config
+[12.820s] -- Up-to-date: /home/ethan-lin/research_ws/install/diffdrive_teensy/share/diffdrive_teensy/config/diffbot_controllers.yaml
+[12.823s] -- Installing: /home/ethan-lin/research_ws/install/diffdrive_teensy/lib/libdiffdrive_teensy.so
+[12.823s] -- Set non-toolchain portion of runtime path of "/home/ethan-lin/research_ws/install/diffdrive_teensy/lib/libdiffdrive_teensy.so" to ""
+[12.824s] -- Up-to-date: /home/ethan-lin/research_ws/install/diffdrive_teensy/share/diffdrive_teensy/environment/library_path.sh
+[12.824s] -- Up-to-date: /home/ethan-lin/research_ws/install/diffdrive_teensy/share/diffdrive_teensy/environment/library_path.dsv
+[12.824s] -- Up-to-date: /home/ethan-lin/research_ws/install/diffdrive_teensy/share/ament_index/resource_index/package_run_dependencies/diffdrive_teensy
+[12.824s] -- Up-to-date: /home/ethan-lin/research_ws/install/diffdrive_teensy/share/ament_index/resource_index/parent_prefix_path/diffdrive_teensy
+[12.824s] -- Up-to-date: /home/ethan-lin/research_ws/install/diffdrive_teensy/share/diffdrive_teensy/environment/ament_prefix_path.sh
+[12.825s] -- Up-to-date: /home/ethan-lin/research_ws/install/diffdrive_teensy/share/diffdrive_teensy/environment/ament_prefix_path.dsv
+[12.825s] -- Up-to-date: /home/ethan-lin/research_ws/install/diffdrive_teensy/share/diffdrive_teensy/environment/path.sh
+[12.825s] -- Up-to-date: /home/ethan-lin/research_ws/install/diffdrive_teensy/share/diffdrive_teensy/environment/path.dsv
+[12.825s] -- Up-to-date: /home/ethan-lin/research_ws/install/diffdrive_teensy/share/diffdrive_teensy/local_setup.bash
+[12.825s] -- Up-to-date: /home/ethan-lin/research_ws/install/diffdrive_teensy/share/diffdrive_teensy/local_setup.sh
+[12.825s] -- Up-to-date: /home/ethan-lin/research_ws/install/diffdrive_teensy/share/diffdrive_teensy/local_setup.zsh
+[12.825s] -- Up-to-date: /home/ethan-lin/research_ws/install/diffdrive_teensy/share/diffdrive_teensy/local_setup.dsv
+[12.826s] -- Installing: /home/ethan-lin/research_ws/install/diffdrive_teensy/share/diffdrive_teensy/package.dsv
+[12.830s] -- Up-to-date: /home/ethan-lin/research_ws/install/diffdrive_teensy/share/ament_index/resource_index/packages/diffdrive_teensy
+[12.830s] -- Up-to-date: /home/ethan-lin/research_ws/install/diffdrive_teensy/share/ament_index/resource_index/hardware_interface__pluginlib__plugin/diffdrive_teensy
+[12.830s] -- Up-to-date: /home/ethan-lin/research_ws/install/diffdrive_teensy/share/diffdrive_teensy/cmake/export_diffdrive_teensyExport.cmake
+[12.830s] -- Up-to-date: /home/ethan-lin/research_ws/install/diffdrive_teensy/share/diffdrive_teensy/cmake/export_diffdrive_teensyExport-noconfig.cmake
+[12.830s] -- Up-to-date: /home/ethan-lin/research_ws/install/diffdrive_teensy/share/diffdrive_teensy/cmake/ament_cmake_export_targets-extras.cmake
+[12.830s] -- Up-to-date: /home/ethan-lin/research_ws/install/diffdrive_teensy/share/diffdrive_teensy/cmake/ament_cmake_export_dependencies-extras.cmake
+[12.830s] -- Up-to-date: /home/ethan-lin/research_ws/install/diffdrive_teensy/share/diffdrive_teensy/cmake/diffdrive_teensyConfig.cmake
+[12.831s] -- Up-to-date: /home/ethan-lin/research_ws/install/diffdrive_teensy/share/diffdrive_teensy/cmake/diffdrive_teensyConfig-version.cmake
+[12.831s] -- Up-to-date: /home/ethan-lin/research_ws/install/diffdrive_teensy/share/diffdrive_teensy/package.xml
+[12.836s] Invoked command in '/home/ethan-lin/research_ws/build/diffdrive_teensy' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/ethan-lin/research_ws/install/robot_hardware_communication:/home/ethan-lin/research_ws/install/research_bot_teleop:/home/ethan-lin/research_ws/install/research_bot_navigation:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake --install /home/ethan-lin/research_ws/build/diffdrive_teensy

@@ -1,0 +1,64 @@
+[0.000000] (-) TimerEvent: {}
+[0.000216] (-) JobUnselected: {'identifier': 'config'}
+[0.000341] (-) JobUnselected: {'identifier': 'diffdrive_teensy'}
+[0.000375] (-) JobUnselected: {'identifier': 'research_bot_bringup'}
+[0.000390] (-) JobUnselected: {'identifier': 'research_bot_description'}
+[0.000419] (-) JobUnselected: {'identifier': 'research_bot_navigation'}
+[0.000448] (-) JobUnselected: {'identifier': 'robot_hardware_communication'}
+[0.000481] (research_bot_teleop) JobQueued: {'identifier': 'research_bot_teleop', 'dependencies': OrderedDict()}
+[0.000514] (research_bot_teleop) JobStarted: {'identifier': 'research_bot_teleop'}
+[0.099229] (-) TimerEvent: {}
+[0.199818] (-) TimerEvent: {}
+[0.301471] (-) TimerEvent: {}
+[0.403720] (-) TimerEvent: {}
+[0.506010] (-) TimerEvent: {}
+[0.608013] (-) TimerEvent: {}
+[0.709373] (-) TimerEvent: {}
+[0.812803] (-) TimerEvent: {}
+[0.913781] (-) TimerEvent: {}
+[1.016878] (-) TimerEvent: {}
+[1.118757] (-) TimerEvent: {}
+[1.220985] (-) TimerEvent: {}
+[1.323078] (-) TimerEvent: {}
+[1.425344] (-) TimerEvent: {}
+[1.527534] (-) TimerEvent: {}
+[1.629355] (-) TimerEvent: {}
+[1.731288] (-) TimerEvent: {}
+[1.833948] (-) TimerEvent: {}
+[1.934585] (-) TimerEvent: {}
+[2.036411] (-) TimerEvent: {}
+[2.138741] (-) TimerEvent: {}
+[2.223700] (research_bot_teleop) Command: {'cmd': ['/usr/bin/python3', '-W', 'ignore:setup.py install is deprecated', '-W', 'ignore:easy_install command is deprecated', 'setup.py', 'egg_info', '--egg-base', '../../build/research_bot_teleop', 'build', '--build-base', '/home/ethan-lin/research_ws/build/research_bot_teleop/build', 'install', '--record', '/home/ethan-lin/research_ws/build/research_bot_teleop/install.log', '--single-version-externally-managed', 'install_data'], 'cwd': '/home/ethan-lin/research_ws/src/research_bot_teleop', 'env': {'GJS_DEBUG_TOPICS': 'JS ERROR;JS LOG', 'XDG_ACTIVATION_TOKEN': 'gnome-shell/Terminator/1955-13-ro2-jazzy-vm_TIME44175008', 'LESSOPEN': '| /usr/bin/lesspipe %s', 'USER': 'ethan-lin', 'GZ_CONFIG_PATH': '/opt/ros/jazzy/opt/gz_sim_vendor/share/gz:/opt/ros/jazzy/opt/sdformat_vendor/share/gz:/opt/ros/jazzy/opt/gz_gui_vendor/share/gz:/opt/ros/jazzy/opt/gz_transport_vendor/share/gz:/opt/ros/jazzy/opt/gz_rendering_vendor/share/gz:/opt/ros/jazzy/opt/gz_plugin_vendor/share/gz:/opt/ros/jazzy/opt/gz_fuel_tools_vendor/share/gz:/opt/ros/jazzy/opt/gz_msgs_vendor/share/gz:/opt/ros/jazzy/opt/gz_common_vendor/share/gz', 'XDG_SESSION_TYPE': 'wayland', 'CLUTTER_DISABLE_MIPMAPPED_TEXT': '1', 'SHLVL': '1', 'LIBGL_ALWAYS_SOFTWARE': '1', 'LD_LIBRARY_PATH': '/home/ethan-lin/research_ws/install/diffdrive_teensy/lib:/opt/ros/jazzy/opt/gz_sim_vendor/lib:/opt/ros/jazzy/opt/gz_sensors_vendor/lib:/opt/ros/jazzy/opt/gz_physics_vendor/lib:/opt/ros/jazzy/opt/sdformat_vendor/lib:/opt/ros/jazzy/opt/rviz_ogre_vendor/lib:/opt/ros/jazzy/lib/x86_64-linux-gnu:/opt/ros/jazzy/opt/gz_gui_vendor/lib:/opt/ros/jazzy/opt/gz_transport_vendor/lib:/opt/ros/jazzy/opt/gz_rendering_vendor/lib:/opt/ros/jazzy/opt/gz_plugin_vendor/lib:/opt/ros/jazzy/opt/gz_fuel_tools_vendor/lib:/opt/ros/jazzy/opt/gz_msgs_vendor/lib:/opt/ros/jazzy/opt/gz_common_vendor/lib:/opt/ros/jazzy/opt/gz_math_vendor/lib:/opt/ros/jazzy/opt/gz_utils_vendor/lib:/opt/ros/jazzy/opt/gz_tools_vendor/lib:/opt/ros/jazzy/opt/gz_ogre_next_vendor/lib:/opt/ros/jazzy/opt/gz_dartsim_vendor/lib:/opt/ros/jazzy/opt/gz_cmake_vendor/lib:/opt/ros/jazzy/lib', 'HOME': '/home/ethan-lin', 'OLDPWD': '/home/ethan-lin', 'DESKTOP_SESSION': 'ubuntu', 'GIO_LAUNCHED_DESKTOP_FILE': '/usr/share/applications/terminator.desktop', 'ROS_PYTHON_VERSION': '3', 'GNOME_SHELL_SESSION_MODE': 'ubuntu', 'GTK_MODULES': 'gail:atk-bridge', 'MANAGERPID': '1735', 'SYSTEMD_EXEC_PID': '1955', 'GSM_SKIP_SSH_AGENT_WORKAROUND': 'true', 'DBUS_SESSION_BUS_ADDRESS': 'unix:path=/run/user/1000/bus', 'COLORTERM': 'truecolor', 'TERMINATOR_DBUS_NAME': 'net.tenshu.Terminator25ef4b219e3b005583550f2b0f9f990c3', 'GIO_LAUNCHED_DESKTOP_FILE_PID': '29701', 'DEBUGINFOD_URLS': 'https://debuginfod.ubuntu.com', 'IM_CONFIG_PHASE': '1', 'WAYLAND_DISPLAY': 'wayland-0', 'COLCON_PREFIX_PATH': '/home/ethan-lin/research_ws/install', 'ROS_DISTRO': 'jazzy', 'LOGNAME': 'ethan-lin', 'JOURNAL_STREAM': '9:23916', '_': '/usr/bin/colcon', 'ROS_VERSION': '2', 'MEMORY_PRESSURE_WATCH': '/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/session.slice/org.gnome.Shell@wayland.service/memory.pressure', 'XDG_SESSION_CLASS': 'user', 'USERNAME': 'ethan-lin', 'TERM': 'xterm-256color', 'GNOME_DESKTOP_SESSION_ID': 'this-is-deprecated', 'PATH': '/opt/ros/jazzy/opt/gz_msgs_vendor/bin:/opt/ros/jazzy/opt/gz_tools_vendor/bin:/opt/ros/jazzy/opt/gz_ogre_next_vendor/bin:/opt/ros/jazzy/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin:/snap/bin', 'SESSION_MANAGER': 'local/ro2-jazzy-vm:@/tmp/.ICE-unix/1920,unix/ro2-jazzy-vm:/tmp/.ICE-unix/1920', 'INVOCATION_ID': 'aafc73471e5a42a587c4c75b182a14ce', 'XDG_MENU_PREFIX': 'gnome-', 'GNOME_SETUP_DISPLAY': ':1', 'XDG_RUNTIME_DIR': '/run/user/1000', 'DISPLAY': ':0', 'TERMINATOR_DBUS_PATH': '/net/tenshu/Terminator2', 'LANG': 'en_US.UTF-8', 'XDG_CURRENT_DESKTOP': 'ubuntu:GNOME', 'RMW_IMPLEMENTATION': 'rmw_cyclonedds_cpp', 'XMODIFIERS': '@im=ibus', 'XDG_SESSION_DESKTOP': 'ubuntu', 'XAUTHORITY': '/run/user/1000/.mutter-Xwaylandauth.499D42', 'LS_COLORS': 'rs=0:di=01;34:ln=01;36:mh=00:pi=40;33:so=01;35:do=01;35:bd=40;33;01:cd=40;33;01:or=40;31;01:mi=00:su=37;41:sg=30;43:ca=00:tw=30;42:ow=34;42:st=37;44:ex=01;32:*.tar=01;31:*.tgz=01;31:*.arc=01;31:*.arj=01;31:*.taz=01;31:*.lha=01;31:*.lz4=01;31:*.lzh=01;31:*.lzma=01;31:*.tlz=01;31:*.txz=01;31:*.tzo=01;31:*.t7z=01;31:*.zip=01;31:*.z=01;31:*.dz=01;31:*.gz=01;31:*.lrz=01;31:*.lz=01;31:*.lzo=01;31:*.xz=01;31:*.zst=01;31:*.tzst=01;31:*.bz2=01;31:*.bz=01;31:*.tbz=01;31:*.tbz2=01;31:*.tz=01;31:*.deb=01;31:*.rpm=01;31:*.jar=01;31:*.war=01;31:*.ear=01;31:*.sar=01;31:*.rar=01;31:*.alz=01;31:*.ace=01;31:*.zoo=01;31:*.cpio=01;31:*.7z=01;31:*.rz=01;31:*.cab=01;31:*.wim=01;31:*.swm=01;31:*.dwm=01;31:*.esd=01;31:*.avif=01;35:*.jpg=01;35:*.jpeg=01;35:*.mjpg=01;35:*.mjpeg=01;35:*.gif=01;35:*.bmp=01;35:*.pbm=01;35:*.pgm=01;35:*.ppm=01;35:*.tga=01;35:*.xbm=01;35:*.xpm=01;35:*.tif=01;35:*.tiff=01;35:*.png=01;35:*.svg=01;35:*.svgz=01;35:*.mng=01;35:*.pcx=01;35:*.mov=01;35:*.mpg=01;35:*.mpeg=01;35:*.m2v=01;35:*.mkv=01;35:*.webm=01;35:*.webp=01;35:*.ogm=01;35:*.mp4=01;35:*.m4v=01;35:*.mp4v=01;35:*.vob=01;35:*.qt=01;35:*.nuv=01;35:*.wmv=01;35:*.asf=01;35:*.rm=01;35:*.rmvb=01;35:*.flc=01;35:*.avi=01;35:*.fli=01;35:*.flv=01;35:*.gl=01;35:*.dl=01;35:*.xcf=01;35:*.xwd=01;35:*.yuv=01;35:*.cgm=01;35:*.emf=01;35:*.ogv=01;35:*.ogx=01;35:*.aac=00;36:*.au=00;36:*.flac=00;36:*.m4a=00;36:*.mid=00;36:*.midi=00;36:*.mka=00;36:*.mp3=00;36:*.mpc=00;36:*.ogg=00;36:*.ra=00;36:*.wav=00;36:*.oga=00;36:*.opus=00;36:*.spx=00;36:*.xspf=00;36:*~=00;90:*#=00;90:*.bak=00;90:*.crdownload=00;90:*.dpkg-dist=00;90:*.dpkg-new=00;90:*.dpkg-old=00;90:*.dpkg-tmp=00;90:*.old=00;90:*.orig=00;90:*.part=00;90:*.rej=00;90:*.rpmnew=00;90:*.rpmorig=00;90:*.rpmsave=00;90:*.swp=00;90:*.tmp=00;90:*.ucf-dist=00;90:*.ucf-new=00;90:*.ucf-old=00;90:', 'SSH_AUTH_SOCK': '/run/user/1000/keyring/ssh', 'ROS_DOMAIN_ID': '0', 'AMENT_PREFIX_PATH': '/home/ethan-lin/research_ws/install/robot_hardware_communication:/home/ethan-lin/research_ws/install/research_bot_teleop:/home/ethan-lin/research_ws/install/research_bot_navigation:/home/ethan-lin/research_ws/install/research_bot_bringup:/home/ethan-lin/research_ws/install/research_bot_description:/home/ethan-lin/research_ws/install/diffdrive_teensy:/home/ethan-lin/research_ws/install/config:/opt/ros/jazzy', 'SHELL': '/bin/bash', 'TERMINATOR_UUID': 'urn:uuid:0f0b59fe-39a2-4ff8-a064-2eaace09583d', 'QT_ACCESSIBILITY': '1', 'GDMSESSION': 'ubuntu', 'LESSCLOSE': '/usr/bin/lesspipe %s %s', 'GJS_DEBUG_OUTPUT': 'stderr', 'ROS_AUTOMATIC_DISCOVERY_RANGE': 'SUBNET', 'QT_IM_MODULE': 'ibus', 'PWD': '/home/ethan-lin/research_ws/build/research_bot_teleop', 'TURTLEBOT3_MODEL': 'waffle', 'XDG_CONFIG_DIRS': '/etc/xdg/xdg-ubuntu:/etc/xdg', 'XDG_DATA_DIRS': '/usr/share/ubuntu:/usr/share/gnome:/usr/local/share/:/usr/share/:/var/lib/snapd/desktop', 'PYTHONPATH': '/home/ethan-lin/research_ws/build/research_bot_teleop/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/ethan-lin/research_ws/install/research_bot_teleop/lib/python3.12/site-packages:/home/ethan-lin/research_ws/install/robot_hardware_communication/lib/python3.12/site-packages:/home/ethan-lin/research_ws/install/research_bot_teleop/lib/python3.12/site-packages:/home/ethan-lin/research_ws/install/research_bot_navigation/lib/python3.12/site-packages:/opt/ros/jazzy/lib/python3.12/site-packages', 'COLCON': '1', 'MEMORY_PRESSURE_WRITE': 'c29tZSAyMDAwMDAgMjAwMDAwMAA=', 'VTE_VERSION': '7600', 'CMAKE_PREFIX_PATH': '/home/ethan-lin/research_ws/install/research_bot_bringup:/home/ethan-lin/research_ws/install/research_bot_description:/home/ethan-lin/research_ws/install/diffdrive_teensy:/home/ethan-lin/research_ws/install/config:/opt/ros/jazzy/opt/gz_sim_vendor:/opt/ros/jazzy/opt/gz_sensors_vendor:/opt/ros/jazzy/opt/gz_physics_vendor:/opt/ros/jazzy/opt/sdformat_vendor:/opt/ros/jazzy/opt/gz_gui_vendor:/opt/ros/jazzy/opt/gz_transport_vendor:/opt/ros/jazzy/opt/gz_rendering_vendor:/opt/ros/jazzy/opt/gz_plugin_vendor:/opt/ros/jazzy/opt/gz_fuel_tools_vendor:/opt/ros/jazzy/opt/gz_msgs_vendor:/opt/ros/jazzy/opt/gz_common_vendor:/opt/ros/jazzy/opt/gz_math_vendor:/opt/ros/jazzy/opt/gz_utils_vendor:/opt/ros/jazzy/opt/gz_tools_vendor:/opt/ros/jazzy/opt/gz_ogre_next_vendor:/opt/ros/jazzy/opt/gz_dartsim_vendor:/opt/ros/jazzy/opt/gz_cmake_vendor'}, 'shell': False}
+[2.238884] (-) TimerEvent: {}
+[2.339321] (-) TimerEvent: {}
+[2.439781] (-) TimerEvent: {}
+[2.540198] (-) TimerEvent: {}
+[2.640681] (-) TimerEvent: {}
+[2.741107] (-) TimerEvent: {}
+[2.788293] (research_bot_teleop) StdoutLine: {'line': b'running egg_info\n'}
+[2.826843] (research_bot_teleop) StdoutLine: {'line': b'writing ../../build/research_bot_teleop/research_bot_teleop.egg-info/PKG-INFO\n'}
+[2.827215] (research_bot_teleop) StdoutLine: {'line': b'writing dependency_links to ../../build/research_bot_teleop/research_bot_teleop.egg-info/dependency_links.txt\n'}
+[2.827673] (research_bot_teleop) StdoutLine: {'line': b'writing entry points to ../../build/research_bot_teleop/research_bot_teleop.egg-info/entry_points.txt\n'}
+[2.827923] (research_bot_teleop) StdoutLine: {'line': b'writing requirements to ../../build/research_bot_teleop/research_bot_teleop.egg-info/requires.txt\n'}
+[2.831838] (research_bot_teleop) StdoutLine: {'line': b'writing top-level names to ../../build/research_bot_teleop/research_bot_teleop.egg-info/top_level.txt\n'}
+[2.841265] (-) TimerEvent: {}
+[2.908490] (research_bot_teleop) StdoutLine: {'line': b"reading manifest file '../../build/research_bot_teleop/research_bot_teleop.egg-info/SOURCES.txt'\n"}
+[2.909109] (research_bot_teleop) StdoutLine: {'line': b"writing manifest file '../../build/research_bot_teleop/research_bot_teleop.egg-info/SOURCES.txt'\n"}
+[2.909371] (research_bot_teleop) StdoutLine: {'line': b'running build\n'}
+[2.909715] (research_bot_teleop) StdoutLine: {'line': b'running build_py\n'}
+[2.909862] (research_bot_teleop) StdoutLine: {'line': b'running install\n'}
+[2.929469] (research_bot_teleop) StdoutLine: {'line': b'running install_lib\n'}
+[2.941503] (-) TimerEvent: {}
+[2.971812] (research_bot_teleop) StdoutLine: {'line': b'running install_data\n'}
+[2.972083] (research_bot_teleop) StdoutLine: {'line': b'running install_egg_info\n'}
+[3.020322] (research_bot_teleop) StdoutLine: {'line': b"removing '/home/ethan-lin/research_ws/install/research_bot_teleop/lib/python3.12/site-packages/research_bot_teleop-0.0.0-py3.12.egg-info' (and everything under it)\n"}
+[3.023191] (research_bot_teleop) StdoutLine: {'line': b'Copying ../../build/research_bot_teleop/research_bot_teleop.egg-info to /home/ethan-lin/research_ws/install/research_bot_teleop/lib/python3.12/site-packages/research_bot_teleop-0.0.0-py3.12.egg-info\n'}
+[3.024912] (research_bot_teleop) StdoutLine: {'line': b'running install_scripts\n'}
+[3.041709] (-) TimerEvent: {}
+[3.143658] (-) TimerEvent: {}
+[3.245351] (-) TimerEvent: {}
+[3.269570] (research_bot_teleop) StdoutLine: {'line': b'Installing research_bot_teleop script to /home/ethan-lin/research_ws/install/research_bot_teleop/lib/research_bot_teleop\n'}
+[3.269787] (research_bot_teleop) StdoutLine: {'line': b"writing list of installed files to '/home/ethan-lin/research_ws/build/research_bot_teleop/install.log'\n"}
+[3.303911] (research_bot_teleop) CommandEnded: {'returncode': 0}
+[3.322930] (research_bot_teleop) JobEnded: {'identifier': 'research_bot_teleop', 'rc': 0}
+[3.324915] (-) EventReactorShutdown: {}

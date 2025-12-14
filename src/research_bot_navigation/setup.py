@@ -28,6 +28,7 @@ setup(
             'pure_pursuit_path_follower = research_bot_navigation.pure_pursuit_path_follower:main',
             'improved_astar_with_metrics = research_bot_navigation.improved_astar_with_metrics:main',
             'astar_with_metrics = research_bot_navigation.astar_with_metrics:main',
+            'dwa_path_follower = research_bot_navigation.dwa_path_follower:main',
         ],
     },
 )

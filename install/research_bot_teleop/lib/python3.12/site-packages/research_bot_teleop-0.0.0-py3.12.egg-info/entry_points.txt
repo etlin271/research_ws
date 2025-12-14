@@ -1,0 +1,2 @@
+[console_scripts]
+research_bot_teleop = research_bot_teleop.research_bot_teleop:main

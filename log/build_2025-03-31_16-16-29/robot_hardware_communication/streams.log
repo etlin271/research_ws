@@ -1,0 +1,37 @@
+[2.464s] Invoking command in '/home/ethan-lin/research_ws/src/robot_hardware_communication': DEBUGINFOD_URLS=https://debuginfod.ubuntu.com PYTHONPATH=/home/ethan-lin/research_ws/build/robot_hardware_communication/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/ethan-lin/research_ws/install/robot_hardware_communication/lib/python3.12/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py egg_info --egg-base ../../build/robot_hardware_communication build --build-base /home/ethan-lin/research_ws/build/robot_hardware_communication/build install --record /home/ethan-lin/research_ws/build/robot_hardware_communication/install.log --single-version-externally-managed install_data
+[3.154s] running egg_info
+[3.156s] creating ../../build/robot_hardware_communication/robot_hardware_communication.egg-info
+[3.215s] writing ../../build/robot_hardware_communication/robot_hardware_communication.egg-info/PKG-INFO
+[3.217s] writing dependency_links to ../../build/robot_hardware_communication/robot_hardware_communication.egg-info/dependency_links.txt
+[3.219s] writing entry points to ../../build/robot_hardware_communication/robot_hardware_communication.egg-info/entry_points.txt
+[3.219s] writing requirements to ../../build/robot_hardware_communication/robot_hardware_communication.egg-info/requires.txt
+[3.219s] writing top-level names to ../../build/robot_hardware_communication/robot_hardware_communication.egg-info/top_level.txt
+[3.220s] writing manifest file '../../build/robot_hardware_communication/robot_hardware_communication.egg-info/SOURCES.txt'
+[3.319s] reading manifest file '../../build/robot_hardware_communication/robot_hardware_communication.egg-info/SOURCES.txt'
+[3.321s] writing manifest file '../../build/robot_hardware_communication/robot_hardware_communication.egg-info/SOURCES.txt'
+[3.323s] running build
+[3.324s] running build_py
+[3.325s] creating /home/ethan-lin/research_ws/build/robot_hardware_communication/build
+[3.325s] creating /home/ethan-lin/research_ws/build/robot_hardware_communication/build/lib
+[3.326s] creating /home/ethan-lin/research_ws/build/robot_hardware_communication/build/lib/robot_hardware_communication
+[3.328s] copying robot_hardware_communication/__init__.py -> /home/ethan-lin/research_ws/build/robot_hardware_communication/build/lib/robot_hardware_communication
+[3.328s] copying robot_hardware_communication/cmd_vel_to_teensy.py -> /home/ethan-lin/research_ws/build/robot_hardware_communication/build/lib/robot_hardware_communication
+[3.328s] running install
+[3.340s] running install_lib
+[3.409s] creating /home/ethan-lin/research_ws/install/robot_hardware_communication/lib/python3.12/site-packages/robot_hardware_communication
+[3.411s] copying /home/ethan-lin/research_ws/build/robot_hardware_communication/build/lib/robot_hardware_communication/__init__.py -> /home/ethan-lin/research_ws/install/robot_hardware_communication/lib/python3.12/site-packages/robot_hardware_communication
+[3.411s] copying /home/ethan-lin/research_ws/build/robot_hardware_communication/build/lib/robot_hardware_communication/cmd_vel_to_teensy.py -> /home/ethan-lin/research_ws/install/robot_hardware_communication/lib/python3.12/site-packages/robot_hardware_communication
+[3.412s] byte-compiling /home/ethan-lin/research_ws/install/robot_hardware_communication/lib/python3.12/site-packages/robot_hardware_communication/__init__.py to __init__.cpython-312.pyc
+[3.413s] byte-compiling /home/ethan-lin/research_ws/install/robot_hardware_communication/lib/python3.12/site-packages/robot_hardware_communication/cmd_vel_to_teensy.py to cmd_vel_to_teensy.cpython-312.pyc
+[3.415s] running install_data
+[3.416s] creating /home/ethan-lin/research_ws/install/robot_hardware_communication/share/ament_index
+[3.416s] creating /home/ethan-lin/research_ws/install/robot_hardware_communication/share/ament_index/resource_index
+[3.416s] creating /home/ethan-lin/research_ws/install/robot_hardware_communication/share/ament_index/resource_index/packages
+[3.418s] copying resource/robot_hardware_communication -> /home/ethan-lin/research_ws/install/robot_hardware_communication/share/ament_index/resource_index/packages
+[3.420s] copying package.xml -> /home/ethan-lin/research_ws/install/robot_hardware_communication/share/robot_hardware_communication
+[3.420s] running install_egg_info
+[3.469s] Copying ../../build/robot_hardware_communication/robot_hardware_communication.egg-info to /home/ethan-lin/research_ws/install/robot_hardware_communication/lib/python3.12/site-packages/robot_hardware_communication-0.0.0-py3.12.egg-info
+[3.471s] running install_scripts
+[3.862s] Installing cmd_vel_to_teensy script to /home/ethan-lin/research_ws/install/robot_hardware_communication/lib/robot_hardware_communication
+[3.864s] writing list of installed files to '/home/ethan-lin/research_ws/build/robot_hardware_communication/install.log'
+[3.907s] Invoked command in '/home/ethan-lin/research_ws/src/robot_hardware_communication' returned '0': DEBUGINFOD_URLS=https://debuginfod.ubuntu.com PYTHONPATH=/home/ethan-lin/research_ws/build/robot_hardware_communication/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/ethan-lin/research_ws/install/robot_hardware_communication/lib/python3.12/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py egg_info --egg-base ../../build/robot_hardware_communication build --build-base /home/ethan-lin/research_ws/build/robot_hardware_communication/build install --record /home/ethan-lin/research_ws/build/robot_hardware_communication/install.log --single-version-externally-managed install_data

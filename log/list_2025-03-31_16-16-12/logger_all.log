@@ -1,0 +1,124 @@
+[0.948s] DEBUG:colcon:Command line arguments: ['/usr/bin/colcon', 'list', '-p', '--base-paths', '/home/ethan-lin/research_ws']
+[0.948s] DEBUG:colcon:Parsed command line arguments: Namespace(log_base=None, log_level=None, verb_name='list', build_base='build', ignore_user_meta=False, metas=['./colcon.meta'], base_paths=['/home/ethan-lin/research_ws'], packages_ignore=None, packages_ignore_regex=None, paths=None, packages_up_to=None, packages_up_to_regex=None, packages_above=None, packages_above_and_dependencies=None, packages_above_depth=None, packages_select_by_dep=None, packages_skip_by_dep=None, packages_skip_up_to=None, packages_select_build_failed=False, packages_skip_build_finished=False, packages_select_test_failures=False, packages_skip_test_passed=False, packages_select=None, packages_skip=None, packages_select_regex=None, packages_skip_regex=None, packages_start=None, packages_end=None, allow_overriding=[], topological_order=False, names_only=False, paths_only=True, topological_graph=False, topological_graph_dot=False, topological_graph_density=False, topological_graph_legend=False, topological_graph_dot_cluster=False, topological_graph_dot_include_skipped=False, mixin_files=None, mixin=None, verb_parser=<colcon_mixin.mixin.mixin_argument.MixinArgumentDecorator object at 0x7913fd9918b0>, verb_extension=<colcon_package_information.verb.list.ListVerb object at 0x7913fd990b30>, main=<bound method ListVerb.main of <colcon_package_information.verb.list.ListVerb object at 0x7913fd990b30>>, mixin_verb=('list',))
+[1.257s] Level 1:colcon.colcon_core.package_discovery:discover_packages(colcon_meta) check parameters
+[1.257s] Level 1:colcon.colcon_core.package_discovery:discover_packages(recursive) check parameters
+[1.257s] Level 1:colcon.colcon_core.package_discovery:discover_packages(ignore) check parameters
+[1.257s] Level 1:colcon.colcon_core.package_discovery:discover_packages(path) check parameters
+[1.257s] Level 1:colcon.colcon_core.package_discovery:discover_packages(recursive) discover
+[1.257s] INFO:colcon.colcon_core.package_discovery:Crawling recursively for packages in '/home/ethan-lin/research_ws'
+[1.258s] Level 1:colcon.colcon_core.package_identification:_identify(/home/ethan-lin/research_ws) by extensions ['ignore', 'ignore_ament_install']
+[1.263s] Level 1:colcon.colcon_core.package_identification:_identify(/home/ethan-lin/research_ws) by extension 'ignore'
+[1.263s] Level 1:colcon.colcon_core.package_identification:_identify(/home/ethan-lin/research_ws) by extension 'ignore_ament_install'
+[1.263s] Level 1:colcon.colcon_core.package_identification:_identify(/home/ethan-lin/research_ws) by extensions ['colcon_pkg']
+[1.263s] Level 1:colcon.colcon_core.package_identification:_identify(/home/ethan-lin/research_ws) by extension 'colcon_pkg'
+[1.263s] Level 1:colcon.colcon_core.package_identification:_identify(/home/ethan-lin/research_ws) by extensions ['colcon_meta']
+[1.263s] Level 1:colcon.colcon_core.package_identification:_identify(/home/ethan-lin/research_ws) by extension 'colcon_meta'
+[1.263s] Level 1:colcon.colcon_core.package_identification:_identify(/home/ethan-lin/research_ws) by extensions ['ros']
+[1.263s] Level 1:colcon.colcon_core.package_identification:_identify(/home/ethan-lin/research_ws) by extension 'ros'
+[1.468s] Level 1:colcon.colcon_core.package_identification:_identify(/home/ethan-lin/research_ws) by extensions ['cmake', 'python']
+[1.468s] Level 1:colcon.colcon_core.package_identification:_identify(/home/ethan-lin/research_ws) by extension 'cmake'
+[1.469s] Level 1:colcon.colcon_core.package_identification:_identify(/home/ethan-lin/research_ws) by extension 'python'
+[1.469s] Level 1:colcon.colcon_core.package_identification:_identify(/home/ethan-lin/research_ws) by extensions ['python_setup_py']
+[1.469s] Level 1:colcon.colcon_core.package_identification:_identify(/home/ethan-lin/research_ws) by extension 'python_setup_py'
+[1.469s] Level 1:colcon.colcon_core.package_identification:_identify(/home/ethan-lin/research_ws/log) by extensions ['ignore', 'ignore_ament_install']
+[1.469s] Level 1:colcon.colcon_core.package_identification:_identify(/home/ethan-lin/research_ws/log) by extension 'ignore'
+[1.469s] Level 1:colcon.colcon_core.package_identification:_identify(/home/ethan-lin/research_ws/log) ignored
+[1.469s] Level 1:colcon.colcon_core.package_identification:_identify(/home/ethan-lin/research_ws/src) by extensions ['ignore', 'ignore_ament_install']
+[1.470s] Level 1:colcon.colcon_core.package_identification:_identify(/home/ethan-lin/research_ws/src) by extension 'ignore'
+[1.470s] Level 1:colcon.colcon_core.package_identification:_identify(/home/ethan-lin/research_ws/src) by extension 'ignore_ament_install'
+[1.470s] Level 1:colcon.colcon_core.package_identification:_identify(/home/ethan-lin/research_ws/src) by extensions ['colcon_pkg']
+[1.470s] Level 1:colcon.colcon_core.package_identification:_identify(/home/ethan-lin/research_ws/src) by extension 'colcon_pkg'
+[1.470s] Level 1:colcon.colcon_core.package_identification:_identify(/home/ethan-lin/research_ws/src) by extensions ['colcon_meta']
+[1.470s] Level 1:colcon.colcon_core.package_identification:_identify(/home/ethan-lin/research_ws/src) by extension 'colcon_meta'
+[1.470s] Level 1:colcon.colcon_core.package_identification:_identify(/home/ethan-lin/research_ws/src) by extensions ['ros']
+[1.470s] Level 1:colcon.colcon_core.package_identification:_identify(/home/ethan-lin/research_ws/src) by extension 'ros'
+[1.470s] Level 1:colcon.colcon_core.package_identification:_identify(/home/ethan-lin/research_ws/src) by extensions ['cmake', 'python']
+[1.470s] Level 1:colcon.colcon_core.package_identification:_identify(/home/ethan-lin/research_ws/src) by extension 'cmake'
+[1.470s] Level 1:colcon.colcon_core.package_identification:_identify(/home/ethan-lin/research_ws/src) by extension 'python'
+[1.471s] Level 1:colcon.colcon_core.package_identification:_identify(/home/ethan-lin/research_ws/src) by extensions ['python_setup_py']
+[1.471s] Level 1:colcon.colcon_core.package_identification:_identify(/home/ethan-lin/research_ws/src) by extension 'python_setup_py'
+[1.471s] Level 1:colcon.colcon_core.package_identification:_identify(/home/ethan-lin/research_ws/src/config) by extensions ['ignore', 'ignore_ament_install']
+[1.471s] Level 1:colcon.colcon_core.package_identification:_identify(/home/ethan-lin/research_ws/src/config) by extension 'ignore'
+[1.471s] Level 1:colcon.colcon_core.package_identification:_identify(/home/ethan-lin/research_ws/src/config) by extension 'ignore_ament_install'
+[1.471s] Level 1:colcon.colcon_core.package_identification:_identify(/home/ethan-lin/research_ws/src/config) by extensions ['colcon_pkg']
+[1.471s] Level 1:colcon.colcon_core.package_identification:_identify(/home/ethan-lin/research_ws/src/config) by extension 'colcon_pkg'
+[1.472s] Level 1:colcon.colcon_core.package_identification:_identify(/home/ethan-lin/research_ws/src/config) by extensions ['colcon_meta']
+[1.472s] Level 1:colcon.colcon_core.package_identification:_identify(/home/ethan-lin/research_ws/src/config) by extension 'colcon_meta'
+[1.472s] Level 1:colcon.colcon_core.package_identification:_identify(/home/ethan-lin/research_ws/src/config) by extensions ['ros']
+[1.472s] Level 1:colcon.colcon_core.package_identification:_identify(/home/ethan-lin/research_ws/src/config) by extension 'ros'
+[1.479s] DEBUG:colcon.colcon_core.package_identification:Package '/home/ethan-lin/research_ws/src/config' with type 'ros.ament_cmake' and name 'config'
+[1.479s] Level 1:colcon.colcon_core.package_identification:_identify(/home/ethan-lin/research_ws/src/diffdrive_teensy) by extensions ['ignore', 'ignore_ament_install']
+[1.479s] Level 1:colcon.colcon_core.package_identification:_identify(/home/ethan-lin/research_ws/src/diffdrive_teensy) by extension 'ignore'
+[1.479s] Level 1:colcon.colcon_core.package_identification:_identify(/home/ethan-lin/research_ws/src/diffdrive_teensy) by extension 'ignore_ament_install'
+[1.479s] Level 1:colcon.colcon_core.package_identification:_identify(/home/ethan-lin/research_ws/src/diffdrive_teensy) by extensions ['colcon_pkg']
+[1.479s] Level 1:colcon.colcon_core.package_identification:_identify(/home/ethan-lin/research_ws/src/diffdrive_teensy) by extension 'colcon_pkg'
+[1.479s] Level 1:colcon.colcon_core.package_identification:_identify(/home/ethan-lin/research_ws/src/diffdrive_teensy) by extensions ['colcon_meta']
+[1.479s] Level 1:colcon.colcon_core.package_identification:_identify(/home/ethan-lin/research_ws/src/diffdrive_teensy) by extension 'colcon_meta'
+[1.480s] Level 1:colcon.colcon_core.package_identification:_identify(/home/ethan-lin/research_ws/src/diffdrive_teensy) by extensions ['ros']
+[1.480s] Level 1:colcon.colcon_core.package_identification:_identify(/home/ethan-lin/research_ws/src/diffdrive_teensy) by extension 'ros'
+[1.481s] DEBUG:colcon.colcon_core.package_identification:Package '/home/ethan-lin/research_ws/src/diffdrive_teensy' with type 'ros.ament_cmake' and name 'diffdrive_teensy'
+[1.481s] Level 1:colcon.colcon_core.package_identification:_identify(/home/ethan-lin/research_ws/src/maps) by extensions ['ignore', 'ignore_ament_install']
+[1.481s] Level 1:colcon.colcon_core.package_identification:_identify(/home/ethan-lin/research_ws/src/maps) by extension 'ignore'
+[1.481s] Level 1:colcon.colcon_core.package_identification:_identify(/home/ethan-lin/research_ws/src/maps) by extension 'ignore_ament_install'
+[1.482s] Level 1:colcon.colcon_core.package_identification:_identify(/home/ethan-lin/research_ws/src/maps) by extensions ['colcon_pkg']
+[1.482s] Level 1:colcon.colcon_core.package_identification:_identify(/home/ethan-lin/research_ws/src/maps) by extension 'colcon_pkg'
+[1.482s] Level 1:colcon.colcon_core.package_identification:_identify(/home/ethan-lin/research_ws/src/maps) by extensions ['colcon_meta']
+[1.482s] Level 1:colcon.colcon_core.package_identification:_identify(/home/ethan-lin/research_ws/src/maps) by extension 'colcon_meta'
+[1.482s] Level 1:colcon.colcon_core.package_identification:_identify(/home/ethan-lin/research_ws/src/maps) by extensions ['ros']
+[1.482s] Level 1:colcon.colcon_core.package_identification:_identify(/home/ethan-lin/research_ws/src/maps) by extension 'ros'
+[1.482s] Level 1:colcon.colcon_core.package_identification:_identify(/home/ethan-lin/research_ws/src/maps) by extensions ['cmake', 'python']
+[1.482s] Level 1:colcon.colcon_core.package_identification:_identify(/home/ethan-lin/research_ws/src/maps) by extension 'cmake'
+[1.482s] Level 1:colcon.colcon_core.package_identification:_identify(/home/ethan-lin/research_ws/src/maps) by extension 'python'
+[1.482s] Level 1:colcon.colcon_core.package_identification:_identify(/home/ethan-lin/research_ws/src/maps) by extensions ['python_setup_py']
+[1.482s] Level 1:colcon.colcon_core.package_identification:_identify(/home/ethan-lin/research_ws/src/maps) by extension 'python_setup_py'
+[1.482s] Level 1:colcon.colcon_core.package_identification:_identify(/home/ethan-lin/research_ws/src/research_bot_bringup) by extensions ['ignore', 'ignore_ament_install']
+[1.482s] Level 1:colcon.colcon_core.package_identification:_identify(/home/ethan-lin/research_ws/src/research_bot_bringup) by extension 'ignore'
+[1.483s] Level 1:colcon.colcon_core.package_identification:_identify(/home/ethan-lin/research_ws/src/research_bot_bringup) by extension 'ignore_ament_install'
+[1.483s] Level 1:colcon.colcon_core.package_identification:_identify(/home/ethan-lin/research_ws/src/research_bot_bringup) by extensions ['colcon_pkg']
+[1.483s] Level 1:colcon.colcon_core.package_identification:_identify(/home/ethan-lin/research_ws/src/research_bot_bringup) by extension 'colcon_pkg'
+[1.483s] Level 1:colcon.colcon_core.package_identification:_identify(/home/ethan-lin/research_ws/src/research_bot_bringup) by extensions ['colcon_meta']
+[1.483s] Level 1:colcon.colcon_core.package_identification:_identify(/home/ethan-lin/research_ws/src/research_bot_bringup) by extension 'colcon_meta'
+[1.483s] Level 1:colcon.colcon_core.package_identification:_identify(/home/ethan-lin/research_ws/src/research_bot_bringup) by extensions ['ros']
+[1.483s] Level 1:colcon.colcon_core.package_identification:_identify(/home/ethan-lin/research_ws/src/research_bot_bringup) by extension 'ros'
+[1.484s] DEBUG:colcon.colcon_core.package_identification:Package '/home/ethan-lin/research_ws/src/research_bot_bringup' with type 'ros.ament_cmake' and name 'research_bot_bringup'
+[1.484s] Level 1:colcon.colcon_core.package_identification:_identify(/home/ethan-lin/research_ws/src/research_bot_description) by extensions ['ignore', 'ignore_ament_install']
+[1.484s] Level 1:colcon.colcon_core.package_identification:_identify(/home/ethan-lin/research_ws/src/research_bot_description) by extension 'ignore'
+[1.484s] Level 1:colcon.colcon_core.package_identification:_identify(/home/ethan-lin/research_ws/src/research_bot_description) by extension 'ignore_ament_install'
+[1.484s] Level 1:colcon.colcon_core.package_identification:_identify(/home/ethan-lin/research_ws/src/research_bot_description) by extensions ['colcon_pkg']
+[1.484s] Level 1:colcon.colcon_core.package_identification:_identify(/home/ethan-lin/research_ws/src/research_bot_description) by extension 'colcon_pkg'
+[1.484s] Level 1:colcon.colcon_core.package_identification:_identify(/home/ethan-lin/research_ws/src/research_bot_description) by extensions ['colcon_meta']
+[1.485s] Level 1:colcon.colcon_core.package_identification:_identify(/home/ethan-lin/research_ws/src/research_bot_description) by extension 'colcon_meta'
+[1.485s] Level 1:colcon.colcon_core.package_identification:_identify(/home/ethan-lin/research_ws/src/research_bot_description) by extensions ['ros']
+[1.485s] Level 1:colcon.colcon_core.package_identification:_identify(/home/ethan-lin/research_ws/src/research_bot_description) by extension 'ros'
+[1.485s] DEBUG:colcon.colcon_core.package_identification:Package '/home/ethan-lin/research_ws/src/research_bot_description' with type 'ros.ament_cmake' and name 'research_bot_description'
+[1.486s] Level 1:colcon.colcon_core.package_identification:_identify(/home/ethan-lin/research_ws/src/research_bot_navigation) by extensions ['ignore', 'ignore_ament_install']
+[1.486s] Level 1:colcon.colcon_core.package_identification:_identify(/home/ethan-lin/research_ws/src/research_bot_navigation) by extension 'ignore'
+[1.486s] Level 1:colcon.colcon_core.package_identification:_identify(/home/ethan-lin/research_ws/src/research_bot_navigation) by extension 'ignore_ament_install'
+[1.486s] Level 1:colcon.colcon_core.package_identification:_identify(/home/ethan-lin/research_ws/src/research_bot_navigation) by extensions ['colcon_pkg']
+[1.486s] Level 1:colcon.colcon_core.package_identification:_identify(/home/ethan-lin/research_ws/src/research_bot_navigation) by extension 'colcon_pkg'
+[1.486s] Level 1:colcon.colcon_core.package_identification:_identify(/home/ethan-lin/research_ws/src/research_bot_navigation) by extensions ['colcon_meta']
+[1.486s] Level 1:colcon.colcon_core.package_identification:_identify(/home/ethan-lin/research_ws/src/research_bot_navigation) by extension 'colcon_meta'
+[1.486s] Level 1:colcon.colcon_core.package_identification:_identify(/home/ethan-lin/research_ws/src/research_bot_navigation) by extensions ['ros']
+[1.486s] Level 1:colcon.colcon_core.package_identification:_identify(/home/ethan-lin/research_ws/src/research_bot_navigation) by extension 'ros'
+[1.488s] DEBUG:colcon.colcon_core.package_identification:Package '/home/ethan-lin/research_ws/src/research_bot_navigation' with type 'ros.ament_python' and name 'research_bot_navigation'
+[1.488s] Level 1:colcon.colcon_core.package_identification:_identify(/home/ethan-lin/research_ws/src/research_bot_teleop) by extensions ['ignore', 'ignore_ament_install']
+[1.488s] Level 1:colcon.colcon_core.package_identification:_identify(/home/ethan-lin/research_ws/src/research_bot_teleop) by extension 'ignore'
+[1.488s] Level 1:colcon.colcon_core.package_identification:_identify(/home/ethan-lin/research_ws/src/research_bot_teleop) by extension 'ignore_ament_install'
+[1.489s] Level 1:colcon.colcon_core.package_identification:_identify(/home/ethan-lin/research_ws/src/research_bot_teleop) by extensions ['colcon_pkg']
+[1.489s] Level 1:colcon.colcon_core.package_identification:_identify(/home/ethan-lin/research_ws/src/research_bot_teleop) by extension 'colcon_pkg'
+[1.489s] Level 1:colcon.colcon_core.package_identification:_identify(/home/ethan-lin/research_ws/src/research_bot_teleop) by extensions ['colcon_meta']
+[1.489s] Level 1:colcon.colcon_core.package_identification:_identify(/home/ethan-lin/research_ws/src/research_bot_teleop) by extension 'colcon_meta'
+[1.489s] Level 1:colcon.colcon_core.package_identification:_identify(/home/ethan-lin/research_ws/src/research_bot_teleop) by extensions ['ros']
+[1.489s] Level 1:colcon.colcon_core.package_identification:_identify(/home/ethan-lin/research_ws/src/research_bot_teleop) by extension 'ros'
+[1.491s] DEBUG:colcon.colcon_core.package_identification:Package '/home/ethan-lin/research_ws/src/research_bot_teleop' with type 'ros.ament_python' and name 'research_bot_teleop'
+[1.491s] Level 1:colcon.colcon_core.package_identification:_identify(/home/ethan-lin/research_ws/src/robot_hardware_communication) by extensions ['ignore', 'ignore_ament_install']
+[1.491s] Level 1:colcon.colcon_core.package_identification:_identify(/home/ethan-lin/research_ws/src/robot_hardware_communication) by extension 'ignore'
+[1.491s] Level 1:colcon.colcon_core.package_identification:_identify(/home/ethan-lin/research_ws/src/robot_hardware_communication) by extension 'ignore_ament_install'
+[1.491s] Level 1:colcon.colcon_core.package_identification:_identify(/home/ethan-lin/research_ws/src/robot_hardware_communication) by extensions ['colcon_pkg']
+[1.491s] Level 1:colcon.colcon_core.package_identification:_identify(/home/ethan-lin/research_ws/src/robot_hardware_communication) by extension 'colcon_pkg'
+[1.491s] Level 1:colcon.colcon_core.package_identification:_identify(/home/ethan-lin/research_ws/src/robot_hardware_communication) by extensions ['colcon_meta']
+[1.492s] Level 1:colcon.colcon_core.package_identification:_identify(/home/ethan-lin/research_ws/src/robot_hardware_communication) by extension 'colcon_meta'
+[1.492s] Level 1:colcon.colcon_core.package_identification:_identify(/home/ethan-lin/research_ws/src/robot_hardware_communication) by extensions ['ros']
+[1.492s] Level 1:colcon.colcon_core.package_identification:_identify(/home/ethan-lin/research_ws/src/robot_hardware_communication) by extension 'ros'
+[1.498s] DEBUG:colcon.colcon_core.package_identification:Package '/home/ethan-lin/research_ws/src/robot_hardware_communication' with type 'ros.ament_python' and name 'robot_hardware_communication'
+[1.498s] Level 1:colcon.colcon_core.package_discovery:discover_packages(recursive) using defaults

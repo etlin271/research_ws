@@ -1,0 +1,2 @@
+[console_scripts]
+cmd_vel_to_teensy = robot_hardware_communication.cmd_vel_to_teensy:main

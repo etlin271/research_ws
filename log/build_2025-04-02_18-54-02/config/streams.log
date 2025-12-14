@@ -1,0 +1,41 @@
+[0.018s] Invoking command in '/home/ethan-lin/research_ws/build/config': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/ethan-lin/research_ws/install/robot_hardware_communication:/home/ethan-lin/research_ws/install/research_bot_teleop:/home/ethan-lin/research_ws/install/research_bot_navigation:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake --build /home/ethan-lin/research_ws/build/config -- -j2 -l2
+[0.087s] Invoked command in '/home/ethan-lin/research_ws/build/config' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/ethan-lin/research_ws/install/robot_hardware_communication:/home/ethan-lin/research_ws/install/research_bot_teleop:/home/ethan-lin/research_ws/install/research_bot_navigation:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake --build /home/ethan-lin/research_ws/build/config -- -j2 -l2
+[0.088s] Invoking command in '/home/ethan-lin/research_ws/build/config': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/ethan-lin/research_ws/install/robot_hardware_communication:/home/ethan-lin/research_ws/install/research_bot_teleop:/home/ethan-lin/research_ws/install/research_bot_navigation:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake --install /home/ethan-lin/research_ws/build/config
+[0.108s] -- Install configuration: ""
+[0.108s] -- Up-to-date: /home/ethan-lin/research_ws/install/config/share/config/gz_bridge
+[0.109s] -- Up-to-date: /home/ethan-lin/research_ws/install/config/share/config/gz_bridge/gz_bridge.yaml
+[0.109s] -- Up-to-date: /home/ethan-lin/research_ws/install/config/share/config/slam
+[0.109s] -- Up-to-date: /home/ethan-lin/research_ws/install/config/share/config/slam/mapper_params_online_async.yaml
+[0.109s] -- Up-to-date: /home/ethan-lin/research_ws/install/config/share/config/amcl
+[0.109s] -- Up-to-date: /home/ethan-lin/research_ws/install/config/share/config/amcl/amcl_params.yaml
+[0.109s] -- Up-to-date: /home/ethan-lin/research_ws/install/config/share/config/controllers
+[0.109s] -- Up-to-date: /home/ethan-lin/research_ws/install/config/share/config/controllers/my_controllers.yaml
+[0.109s] -- Up-to-date: /home/ethan-lin/research_ws/install/config/share/config/maps
+[0.109s] -- Up-to-date: /home/ethan-lin/research_ws/install/config/share/config/maps/trial_one_map_serial.posegraph
+[0.109s] -- Up-to-date: /home/ethan-lin/research_ws/install/config/share/config/maps/my_map_serial.data
+[0.109s] -- Up-to-date: /home/ethan-lin/research_ws/install/config/share/config/maps/trial_one_map_save.pgm
+[0.109s] -- Up-to-date: /home/ethan-lin/research_ws/install/config/share/config/maps/my_map_save.pgm
+[0.109s] -- Up-to-date: /home/ethan-lin/research_ws/install/config/share/config/maps/my_map_serial.posegraph
+[0.110s] -- Up-to-date: /home/ethan-lin/research_ws/install/config/share/config/maps/my_house_map_serial.posegraph
+[0.110s] -- Up-to-date: /home/ethan-lin/research_ws/install/config/share/config/maps/trial_one_map_serial.data
+[0.110s] -- Up-to-date: /home/ethan-lin/research_ws/install/config/share/config/maps/my_map_save.yaml
+[0.110s] -- Up-to-date: /home/ethan-lin/research_ws/install/config/share/config/maps/trial_one_map_save.yaml
+[0.110s] -- Up-to-date: /home/ethan-lin/research_ws/install/config/share/config/maps/my_house_map_save.pgm
+[0.110s] -- Up-to-date: /home/ethan-lin/research_ws/install/config/share/config/maps/my_house_map_serial.data
+[0.110s] -- Up-to-date: /home/ethan-lin/research_ws/install/config/share/config/maps/my_house_map_save.yaml
+[0.110s] -- Up-to-date: /home/ethan-lin/research_ws/install/config/share/ament_index/resource_index/package_run_dependencies/config
+[0.110s] -- Up-to-date: /home/ethan-lin/research_ws/install/config/share/ament_index/resource_index/parent_prefix_path/config
+[0.110s] -- Up-to-date: /home/ethan-lin/research_ws/install/config/share/config/environment/ament_prefix_path.sh
+[0.110s] -- Up-to-date: /home/ethan-lin/research_ws/install/config/share/config/environment/ament_prefix_path.dsv
+[0.110s] -- Up-to-date: /home/ethan-lin/research_ws/install/config/share/config/environment/path.sh
+[0.111s] -- Up-to-date: /home/ethan-lin/research_ws/install/config/share/config/environment/path.dsv
+[0.111s] -- Up-to-date: /home/ethan-lin/research_ws/install/config/share/config/local_setup.bash
+[0.111s] -- Up-to-date: /home/ethan-lin/research_ws/install/config/share/config/local_setup.sh
+[0.111s] -- Up-to-date: /home/ethan-lin/research_ws/install/config/share/config/local_setup.zsh
+[0.112s] -- Up-to-date: /home/ethan-lin/research_ws/install/config/share/config/local_setup.dsv
+[0.112s] -- Installing: /home/ethan-lin/research_ws/install/config/share/config/package.dsv
+[0.113s] -- Up-to-date: /home/ethan-lin/research_ws/install/config/share/ament_index/resource_index/packages/config
+[0.113s] -- Up-to-date: /home/ethan-lin/research_ws/install/config/share/config/cmake/configConfig.cmake
+[0.114s] -- Up-to-date: /home/ethan-lin/research_ws/install/config/share/config/cmake/configConfig-version.cmake
+[0.114s] -- Up-to-date: /home/ethan-lin/research_ws/install/config/share/config/package.xml
+[0.139s] Invoked command in '/home/ethan-lin/research_ws/build/config' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/ethan-lin/research_ws/install/robot_hardware_communication:/home/ethan-lin/research_ws/install/research_bot_teleop:/home/ethan-lin/research_ws/install/research_bot_navigation:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake --install /home/ethan-lin/research_ws/build/config

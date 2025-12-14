@@ -1,0 +1,46 @@
+[3.150s] Invoking command in '/home/ethan-lin/research_ws/src/research_bot_navigation': DEBUGINFOD_URLS=https://debuginfod.ubuntu.com PYTHONPATH=/home/ethan-lin/research_ws/build/research_bot_navigation/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/ethan-lin/research_ws/install/research_bot_navigation/lib/python3.12/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py egg_info --egg-base ../../build/research_bot_navigation build --build-base /home/ethan-lin/research_ws/build/research_bot_navigation/build install --record /home/ethan-lin/research_ws/build/research_bot_navigation/install.log --single-version-externally-managed install_data
+[3.936s] running egg_info
+[4.012s] writing ../../build/research_bot_navigation/research_bot_navigation.egg-info/PKG-INFO
+[4.017s] writing dependency_links to ../../build/research_bot_navigation/research_bot_navigation.egg-info/dependency_links.txt
+[4.017s] writing entry points to ../../build/research_bot_navigation/research_bot_navigation.egg-info/entry_points.txt
+[4.017s] writing requirements to ../../build/research_bot_navigation/research_bot_navigation.egg-info/requires.txt
+[4.017s] writing top-level names to ../../build/research_bot_navigation/research_bot_navigation.egg-info/top_level.txt
+[4.087s] reading manifest file '../../build/research_bot_navigation/research_bot_navigation.egg-info/SOURCES.txt'
+[4.088s] writing manifest file '../../build/research_bot_navigation/research_bot_navigation.egg-info/SOURCES.txt'
+[4.088s] running build
+[4.088s] running build_py
+[4.089s] copying research_bot_navigation/improved_astar_with_metrics_path_planner.py -> /home/ethan-lin/research_ws/build/research_bot_navigation/build/lib/research_bot_navigation
+[4.090s] copying research_bot_navigation/astar_with_metrics_path_planner.py -> /home/ethan-lin/research_ws/build/research_bot_navigation/build/lib/research_bot_navigation
+[4.091s] copying research_bot_navigation/astar_path_planner.py -> /home/ethan-lin/research_ws/build/research_bot_navigation/build/lib/research_bot_navigation
+[4.094s] copying research_bot_navigation/astar_inflated_distance_heuristic_path_planner.py -> /home/ethan-lin/research_ws/build/research_bot_navigation/build/lib/research_bot_navigation
+[4.096s] copying research_bot_navigation/astar_inflated_path_planner.py -> /home/ethan-lin/research_ws/build/research_bot_navigation/build/lib/research_bot_navigation
+[4.099s] copying research_bot_navigation/pure_pursuit_path_follower.py -> /home/ethan-lin/research_ws/build/research_bot_navigation/build/lib/research_bot_navigation
+[4.099s] running install
+[4.123s] running install_lib
+[4.291s] copying /home/ethan-lin/research_ws/build/research_bot_navigation/build/lib/research_bot_navigation/improved_astar_with_metrics_path_planner.py -> /home/ethan-lin/research_ws/install/research_bot_navigation/lib/python3.12/site-packages/research_bot_navigation
+[4.291s] copying /home/ethan-lin/research_ws/build/research_bot_navigation/build/lib/research_bot_navigation/astar_with_metrics_path_planner.py -> /home/ethan-lin/research_ws/install/research_bot_navigation/lib/python3.12/site-packages/research_bot_navigation
+[4.291s] copying /home/ethan-lin/research_ws/build/research_bot_navigation/build/lib/research_bot_navigation/astar_path_planner.py -> /home/ethan-lin/research_ws/install/research_bot_navigation/lib/python3.12/site-packages/research_bot_navigation
+[4.291s] copying /home/ethan-lin/research_ws/build/research_bot_navigation/build/lib/research_bot_navigation/astar_inflated_distance_heuristic_path_planner.py -> /home/ethan-lin/research_ws/install/research_bot_navigation/lib/python3.12/site-packages/research_bot_navigation
+[4.296s] copying /home/ethan-lin/research_ws/build/research_bot_navigation/build/lib/research_bot_navigation/astar_inflated_path_planner.py -> /home/ethan-lin/research_ws/install/research_bot_navigation/lib/python3.12/site-packages/research_bot_navigation
+[4.300s] copying /home/ethan-lin/research_ws/build/research_bot_navigation/build/lib/research_bot_navigation/pure_pursuit_path_follower.py -> /home/ethan-lin/research_ws/install/research_bot_navigation/lib/python3.12/site-packages/research_bot_navigation
+[4.301s] byte-compiling /home/ethan-lin/research_ws/install/research_bot_navigation/lib/python3.12/site-packages/research_bot_navigation/improved_astar_with_metrics_path_planner.py to improved_astar_with_metrics_path_planner.cpython-312.pyc
+[4.327s] byte-compiling /home/ethan-lin/research_ws/install/research_bot_navigation/lib/python3.12/site-packages/research_bot_navigation/astar_with_metrics_path_planner.py to astar_with_metrics_path_planner.cpython-312.pyc
+[4.334s] byte-compiling /home/ethan-lin/research_ws/install/research_bot_navigation/lib/python3.12/site-packages/research_bot_navigation/astar_path_planner.py to astar_path_planner.cpython-312.pyc
+[4.345s] byte-compiling /home/ethan-lin/research_ws/install/research_bot_navigation/lib/python3.12/site-packages/research_bot_navigation/astar_inflated_distance_heuristic_path_planner.py to astar_inflated_distance_heuristic_path_planner.cpython-312.pyc
+[4.355s] byte-compiling /home/ethan-lin/research_ws/install/research_bot_navigation/lib/python3.12/site-packages/research_bot_navigation/astar_inflated_path_planner.py to astar_inflated_path_planner.cpython-312.pyc
+[4.372s] byte-compiling /home/ethan-lin/research_ws/install/research_bot_navigation/lib/python3.12/site-packages/research_bot_navigation/pure_pursuit_path_follower.py to pure_pursuit_path_follower.cpython-312.pyc
+[4.374s] running install_data
+[4.374s] running install_egg_info
+[4.433s] removing '/home/ethan-lin/research_ws/install/research_bot_navigation/lib/python3.12/site-packages/research_bot_navigation-0.0.0-py3.12.egg-info' (and everything under it)
+[4.433s] Copying ../../build/research_bot_navigation/research_bot_navigation.egg-info to /home/ethan-lin/research_ws/install/research_bot_navigation/lib/python3.12/site-packages/research_bot_navigation-0.0.0-py3.12.egg-info
+[4.439s] running install_scripts
+[4.785s] Installing astar_inflated_distance_heuristic_path_planner script to /home/ethan-lin/research_ws/install/research_bot_navigation/lib/research_bot_navigation
+[4.786s] Installing astar_inflated_path_planner script to /home/ethan-lin/research_ws/install/research_bot_navigation/lib/research_bot_navigation
+[4.786s] Installing astar_inflated_smoothed_path_planner script to /home/ethan-lin/research_ws/install/research_bot_navigation/lib/research_bot_navigation
+[4.786s] Installing astar_path_planner script to /home/ethan-lin/research_ws/install/research_bot_navigation/lib/research_bot_navigation
+[4.786s] Installing astar_with_metrics_path_planner script to /home/ethan-lin/research_ws/install/research_bot_navigation/lib/research_bot_navigation
+[4.786s] Installing improved_astar_with_metrics_path_planner script to /home/ethan-lin/research_ws/install/research_bot_navigation/lib/research_bot_navigation
+[4.786s] Installing pure_pursuit_path_follower script to /home/ethan-lin/research_ws/install/research_bot_navigation/lib/research_bot_navigation
+[4.786s] Installing research_bot_navigation_node script to /home/ethan-lin/research_ws/install/research_bot_navigation/lib/research_bot_navigation
+[4.786s] writing list of installed files to '/home/ethan-lin/research_ws/build/research_bot_navigation/install.log'
+[4.833s] Invoked command in '/home/ethan-lin/research_ws/src/research_bot_navigation' returned '0': DEBUGINFOD_URLS=https://debuginfod.ubuntu.com PYTHONPATH=/home/ethan-lin/research_ws/build/research_bot_navigation/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/ethan-lin/research_ws/install/research_bot_navigation/lib/python3.12/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py egg_info --egg-base ../../build/research_bot_navigation build --build-base /home/ethan-lin/research_ws/build/research_bot_navigation/build install --record /home/ethan-lin/research_ws/build/research_bot_navigation/install.log --single-version-externally-managed install_data

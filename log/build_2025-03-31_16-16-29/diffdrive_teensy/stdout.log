@@ -1,0 +1,71 @@
+-- The CXX compiler identification is GNU 13.3.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Found ament_cmake: 2.5.3 (/opt/ros/jazzy/share/ament_cmake/cmake)
+-- Found Python3: /usr/bin/python3 (found version "3.12.3") found components: Interpreter 
+-- Found hardware_interface: 4.27.0 (/opt/ros/jazzy/share/hardware_interface/cmake)
+-- Found rosidl_generator_c: 4.6.5 (/opt/ros/jazzy/share/rosidl_generator_c/cmake)
+-- Found rosidl_generator_cpp: 4.6.5 (/opt/ros/jazzy/share/rosidl_generator_cpp/cmake)
+-- Using all available rosidl_typesupport_c: rosidl_typesupport_fastrtps_c;rosidl_typesupport_introspection_c
+-- Using all available rosidl_typesupport_cpp: rosidl_typesupport_fastrtps_cpp;rosidl_typesupport_introspection_cpp
+-- Found TinyXML2 via Config file: /usr/lib/x86_64-linux-gnu/cmake/tinyxml2
+-- Found rmw_implementation_cmake: 7.3.1 (/opt/ros/jazzy/share/rmw_implementation_cmake/cmake)
+-- Found rmw_cyclonedds_cpp: 2.2.2 (/opt/ros/jazzy/share/rmw_cyclonedds_cpp/cmake)
+-- Using RMW implementation 'rmw_cyclonedds_cpp' as default
+-- Found ament_cmake_gtest: 2.5.3 (/opt/ros/jazzy/share/ament_cmake_gtest/cmake)
+-- Configuring done (5.0s)
+-- Generating done (0.1s)
+-- Build files have been written to: /home/ethan-lin/research_ws/build/diffdrive_teensy
+[ 50%] [32mBuilding CXX object CMakeFiles/diffdrive_teensy.dir/hardware/diffbot_system.cpp.o[0m
+[100%] [32m[1mLinking CXX shared library libdiffdrive_teensy.so[0m
+[100%] Built target diffdrive_teensy
+-- Install configuration: ""
+-- Installing: /home/ethan-lin/research_ws/install/diffdrive_teensy/share/diffdrive_teensy/diffdrive_teensy.xml
+-- Installing: /home/ethan-lin/research_ws/install/diffdrive_teensy/include/diffdrive_teensy
+-- Installing: /home/ethan-lin/research_ws/install/diffdrive_teensy/include/diffdrive_teensy/diffdrive_teensy
+-- Installing: /home/ethan-lin/research_ws/install/diffdrive_teensy/include/diffdrive_teensy/diffdrive_teensy/diffbot_system.hpp
+-- Installing: /home/ethan-lin/research_ws/install/diffdrive_teensy/include/diffdrive_teensy/diffdrive_teensy/wheel.hpp
+-- Installing: /home/ethan-lin/research_ws/install/diffdrive_teensy/include/diffdrive_teensy/diffdrive_teensy/teensy_comms.hpp
+-- Installing: /home/ethan-lin/research_ws/install/diffdrive_teensy/include/diffdrive_teensy/diffdrive_teensy/visibility_control.h
+-- Installing: /home/ethan-lin/research_ws/install/diffdrive_teensy/share/diffdrive_teensy/launch
+-- Installing: /home/ethan-lin/research_ws/install/diffdrive_teensy/share/diffdrive_teensy/launch/view_robot.launch.py
+-- Installing: /home/ethan-lin/research_ws/install/diffdrive_teensy/share/diffdrive_teensy/ros2_control
+-- Installing: /home/ethan-lin/research_ws/install/diffdrive_teensy/share/diffdrive_teensy/ros2_control/diffbot.ros2_control.xacro
+-- Installing: /home/ethan-lin/research_ws/install/diffdrive_teensy/share/diffdrive_teensy/urdf
+-- Installing: /home/ethan-lin/research_ws/install/diffdrive_teensy/share/diffdrive_teensy/urdf/diffbot_description.urdf.xacro
+-- Installing: /home/ethan-lin/research_ws/install/diffdrive_teensy/share/diffdrive_teensy/urdf/diffbot.urdf.xacro
+-- Installing: /home/ethan-lin/research_ws/install/diffdrive_teensy/share/diffdrive_teensy/urdf/diffbot.materials.xacro
+-- Installing: /home/ethan-lin/research_ws/install/diffdrive_teensy/share/diffdrive_teensy/rviz
+-- Installing: /home/ethan-lin/research_ws/install/diffdrive_teensy/share/diffdrive_teensy/rviz/diffbot.rviz
+-- Installing: /home/ethan-lin/research_ws/install/diffdrive_teensy/share/diffdrive_teensy/rviz/diffbot_view.rviz
+-- Up-to-date: /home/ethan-lin/research_ws/install/diffdrive_teensy/share/diffdrive_teensy/launch
+-- Installing: /home/ethan-lin/research_ws/install/diffdrive_teensy/share/diffdrive_teensy/launch/diffbot.launch.py
+-- Installing: /home/ethan-lin/research_ws/install/diffdrive_teensy/share/diffdrive_teensy/config
+-- Installing: /home/ethan-lin/research_ws/install/diffdrive_teensy/share/diffdrive_teensy/config/diffbot_controllers.yaml
+-- Installing: /home/ethan-lin/research_ws/install/diffdrive_teensy/lib/libdiffdrive_teensy.so
+-- Set non-toolchain portion of runtime path of "/home/ethan-lin/research_ws/install/diffdrive_teensy/lib/libdiffdrive_teensy.so" to ""
+-- Installing: /home/ethan-lin/research_ws/install/diffdrive_teensy/share/diffdrive_teensy/environment/library_path.sh
+-- Installing: /home/ethan-lin/research_ws/install/diffdrive_teensy/share/diffdrive_teensy/environment/library_path.dsv
+-- Installing: /home/ethan-lin/research_ws/install/diffdrive_teensy/share/ament_index/resource_index/package_run_dependencies/diffdrive_teensy
+-- Installing: /home/ethan-lin/research_ws/install/diffdrive_teensy/share/ament_index/resource_index/parent_prefix_path/diffdrive_teensy
+-- Installing: /home/ethan-lin/research_ws/install/diffdrive_teensy/share/diffdrive_teensy/environment/ament_prefix_path.sh
+-- Installing: /home/ethan-lin/research_ws/install/diffdrive_teensy/share/diffdrive_teensy/environment/ament_prefix_path.dsv
+-- Installing: /home/ethan-lin/research_ws/install/diffdrive_teensy/share/diffdrive_teensy/environment/path.sh
+-- Installing: /home/ethan-lin/research_ws/install/diffdrive_teensy/share/diffdrive_teensy/environment/path.dsv
+-- Installing: /home/ethan-lin/research_ws/install/diffdrive_teensy/share/diffdrive_teensy/local_setup.bash
+-- Installing: /home/ethan-lin/research_ws/install/diffdrive_teensy/share/diffdrive_teensy/local_setup.sh
+-- Installing: /home/ethan-lin/research_ws/install/diffdrive_teensy/share/diffdrive_teensy/local_setup.zsh
+-- Installing: /home/ethan-lin/research_ws/install/diffdrive_teensy/share/diffdrive_teensy/local_setup.dsv
+-- Installing: /home/ethan-lin/research_ws/install/diffdrive_teensy/share/diffdrive_teensy/package.dsv
+-- Installing: /home/ethan-lin/research_ws/install/diffdrive_teensy/share/ament_index/resource_index/packages/diffdrive_teensy
+-- Installing: /home/ethan-lin/research_ws/install/diffdrive_teensy/share/ament_index/resource_index/hardware_interface__pluginlib__plugin/diffdrive_teensy
+-- Installing: /home/ethan-lin/research_ws/install/diffdrive_teensy/share/diffdrive_teensy/cmake/export_diffdrive_teensyExport.cmake
+-- Installing: /home/ethan-lin/research_ws/install/diffdrive_teensy/share/diffdrive_teensy/cmake/export_diffdrive_teensyExport-noconfig.cmake
+-- Installing: /home/ethan-lin/research_ws/install/diffdrive_teensy/share/diffdrive_teensy/cmake/ament_cmake_export_targets-extras.cmake
+-- Installing: /home/ethan-lin/research_ws/install/diffdrive_teensy/share/diffdrive_teensy/cmake/ament_cmake_export_dependencies-extras.cmake
+-- Installing: /home/ethan-lin/research_ws/install/diffdrive_teensy/share/diffdrive_teensy/cmake/diffdrive_teensyConfig.cmake
+-- Installing: /home/ethan-lin/research_ws/install/diffdrive_teensy/share/diffdrive_teensy/cmake/diffdrive_teensyConfig-version.cmake
+-- Installing: /home/ethan-lin/research_ws/install/diffdrive_teensy/share/diffdrive_teensy/package.xml

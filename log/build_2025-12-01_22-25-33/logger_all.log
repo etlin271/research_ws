@@ -1,0 +1,499 @@
+[0.154s] DEBUG:colcon:Command line arguments: ['/usr/bin/colcon', 'build']
+[0.154s] DEBUG:colcon:Parsed command line arguments: Namespace(log_base=None, log_level=None, verb_name='build', build_base='build', install_base='install', merge_install=False, symlink_install=False, test_result_base=None, continue_on_error=False, executor='parallel', parallel_workers=4, event_handlers=None, ignore_user_meta=False, metas=['./colcon.meta'], base_paths=['.'], packages_ignore=None, packages_ignore_regex=None, paths=None, packages_up_to=None, packages_up_to_regex=None, packages_above=None, packages_above_and_dependencies=None, packages_above_depth=None, packages_select_by_dep=None, packages_skip_by_dep=None, packages_skip_up_to=None, packages_select_build_failed=False, packages_skip_build_finished=False, packages_select_test_failures=False, packages_skip_test_passed=False, packages_select=None, packages_skip=None, packages_select_regex=None, packages_skip_regex=None, packages_start=None, packages_end=None, allow_overriding=[], cmake_args=None, cmake_target=None, cmake_target_skip_unavailable=False, cmake_clean_cache=False, cmake_clean_first=False, cmake_force_configure=False, ament_cmake_args=None, catkin_cmake_args=None, catkin_skip_building_tests=False, mixin_files=None, mixin=None, verb_parser=<colcon_mixin.mixin.mixin_argument.MixinArgumentDecorator object at 0x73885c78cc50>, verb_extension=<colcon_core.verb.build.BuildVerb object at 0x73885c8bdc10>, main=<bound method BuildVerb.main of <colcon_core.verb.build.BuildVerb object at 0x73885c8bdc10>>, mixin_verb=('build',))
+[0.203s] Level 1:colcon.colcon_core.package_discovery:discover_packages(colcon_meta) check parameters
+[0.203s] Level 1:colcon.colcon_core.package_discovery:discover_packages(recursive) check parameters
+[0.203s] Level 1:colcon.colcon_core.package_discovery:discover_packages(ignore) check parameters
+[0.203s] Level 1:colcon.colcon_core.package_discovery:discover_packages(path) check parameters
+[0.203s] Level 1:colcon.colcon_core.package_discovery:discover_packages(colcon_meta) discover
+[0.204s] Level 1:colcon.colcon_core.package_discovery:discover_packages(recursive) discover
+[0.204s] INFO:colcon.colcon_core.package_discovery:Crawling recursively for packages in '/home/ethan-lin/research_ws'
+[0.204s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extensions ['ignore', 'ignore_ament_install']
+[0.204s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extension 'ignore'
+[0.204s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extension 'ignore_ament_install'
+[0.205s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extensions ['colcon_pkg']
+[0.205s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extension 'colcon_pkg'
+[0.205s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extensions ['colcon_meta']
+[0.205s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extension 'colcon_meta'
+[0.205s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extensions ['ros']
+[0.205s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extension 'ros'
+[0.237s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extensions ['cmake', 'python']
+[0.237s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extension 'cmake'
+[0.237s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extension 'python'
+[0.237s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extensions ['python_setup_py']
+[0.237s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extension 'python_setup_py'
+[0.238s] Level 1:colcon.colcon_core.package_identification:_identify(build) by extensions ['ignore', 'ignore_ament_install']
+[0.238s] Level 1:colcon.colcon_core.package_identification:_identify(build) by extension 'ignore'
+[0.238s] Level 1:colcon.colcon_core.package_identification:_identify(build) ignored
+[0.238s] Level 1:colcon.colcon_core.package_identification:_identify(install) by extensions ['ignore', 'ignore_ament_install']
+[0.238s] Level 1:colcon.colcon_core.package_identification:_identify(install) by extension 'ignore'
+[0.238s] Level 1:colcon.colcon_core.package_identification:_identify(install) ignored
+[0.239s] Level 1:colcon.colcon_core.package_identification:_identify(log) by extensions ['ignore', 'ignore_ament_install']
+[0.239s] Level 1:colcon.colcon_core.package_identification:_identify(log) by extension 'ignore'
+[0.239s] Level 1:colcon.colcon_core.package_identification:_identify(log) ignored
+[0.239s] Level 1:colcon.colcon_core.package_identification:_identify(src) by extensions ['ignore', 'ignore_ament_install']
+[0.239s] Level 1:colcon.colcon_core.package_identification:_identify(src) by extension 'ignore'
+[0.239s] Level 1:colcon.colcon_core.package_identification:_identify(src) by extension 'ignore_ament_install'
+[0.239s] Level 1:colcon.colcon_core.package_identification:_identify(src) by extensions ['colcon_pkg']
+[0.239s] Level 1:colcon.colcon_core.package_identification:_identify(src) by extension 'colcon_pkg'
+[0.239s] Level 1:colcon.colcon_core.package_identification:_identify(src) by extensions ['colcon_meta']
+[0.239s] Level 1:colcon.colcon_core.package_identification:_identify(src) by extension 'colcon_meta'
+[0.239s] Level 1:colcon.colcon_core.package_identification:_identify(src) by extensions ['ros']
+[0.239s] Level 1:colcon.colcon_core.package_identification:_identify(src) by extension 'ros'
+[0.239s] Level 1:colcon.colcon_core.package_identification:_identify(src) by extensions ['cmake', 'python']
+[0.239s] Level 1:colcon.colcon_core.package_identification:_identify(src) by extension 'cmake'
+[0.240s] Level 1:colcon.colcon_core.package_identification:_identify(src) by extension 'python'
+[0.240s] Level 1:colcon.colcon_core.package_identification:_identify(src) by extensions ['python_setup_py']
+[0.240s] Level 1:colcon.colcon_core.package_identification:_identify(src) by extension 'python_setup_py'
+[0.240s] Level 1:colcon.colcon_core.package_identification:_identify(src/config) by extensions ['ignore', 'ignore_ament_install']
+[0.240s] Level 1:colcon.colcon_core.package_identification:_identify(src/config) by extension 'ignore'
+[0.240s] Level 1:colcon.colcon_core.package_identification:_identify(src/config) by extension 'ignore_ament_install'
+[0.240s] Level 1:colcon.colcon_core.package_identification:_identify(src/config) by extensions ['colcon_pkg']
+[0.240s] Level 1:colcon.colcon_core.package_identification:_identify(src/config) by extension 'colcon_pkg'
+[0.240s] Level 1:colcon.colcon_core.package_identification:_identify(src/config) by extensions ['colcon_meta']
+[0.240s] Level 1:colcon.colcon_core.package_identification:_identify(src/config) by extension 'colcon_meta'
+[0.240s] Level 1:colcon.colcon_core.package_identification:_identify(src/config) by extensions ['ros']
+[0.240s] Level 1:colcon.colcon_core.package_identification:_identify(src/config) by extension 'ros'
+[0.243s] DEBUG:colcon.colcon_core.package_identification:Package 'src/config' with type 'ros.ament_cmake' and name 'config'
+[0.243s] Level 1:colcon.colcon_core.package_identification:_identify(src/diffdrive_teensy) by extensions ['ignore', 'ignore_ament_install']
+[0.243s] Level 1:colcon.colcon_core.package_identification:_identify(src/diffdrive_teensy) by extension 'ignore'
+[0.243s] Level 1:colcon.colcon_core.package_identification:_identify(src/diffdrive_teensy) by extension 'ignore_ament_install'
+[0.243s] Level 1:colcon.colcon_core.package_identification:_identify(src/diffdrive_teensy) by extensions ['colcon_pkg']
+[0.243s] Level 1:colcon.colcon_core.package_identification:_identify(src/diffdrive_teensy) by extension 'colcon_pkg'
+[0.243s] Level 1:colcon.colcon_core.package_identification:_identify(src/diffdrive_teensy) by extensions ['colcon_meta']
+[0.243s] Level 1:colcon.colcon_core.package_identification:_identify(src/diffdrive_teensy) by extension 'colcon_meta'
+[0.243s] Level 1:colcon.colcon_core.package_identification:_identify(src/diffdrive_teensy) by extensions ['ros']
+[0.244s] Level 1:colcon.colcon_core.package_identification:_identify(src/diffdrive_teensy) by extension 'ros'
+[0.245s] DEBUG:colcon.colcon_core.package_identification:Package 'src/diffdrive_teensy' with type 'ros.ament_cmake' and name 'diffdrive_teensy'
+[0.245s] Level 1:colcon.colcon_core.package_identification:_identify(src/maps) by extensions ['ignore', 'ignore_ament_install']
+[0.245s] Level 1:colcon.colcon_core.package_identification:_identify(src/maps) by extension 'ignore'
+[0.245s] Level 1:colcon.colcon_core.package_identification:_identify(src/maps) by extension 'ignore_ament_install'
+[0.245s] Level 1:colcon.colcon_core.package_identification:_identify(src/maps) by extensions ['colcon_pkg']
+[0.245s] Level 1:colcon.colcon_core.package_identification:_identify(src/maps) by extension 'colcon_pkg'
+[0.245s] Level 1:colcon.colcon_core.package_identification:_identify(src/maps) by extensions ['colcon_meta']
+[0.245s] Level 1:colcon.colcon_core.package_identification:_identify(src/maps) by extension 'colcon_meta'
+[0.245s] Level 1:colcon.colcon_core.package_identification:_identify(src/maps) by extensions ['ros']
+[0.245s] Level 1:colcon.colcon_core.package_identification:_identify(src/maps) by extension 'ros'
+[0.246s] Level 1:colcon.colcon_core.package_identification:_identify(src/maps) by extensions ['cmake', 'python']
+[0.246s] Level 1:colcon.colcon_core.package_identification:_identify(src/maps) by extension 'cmake'
+[0.246s] Level 1:colcon.colcon_core.package_identification:_identify(src/maps) by extension 'python'
+[0.246s] Level 1:colcon.colcon_core.package_identification:_identify(src/maps) by extensions ['python_setup_py']
+[0.246s] Level 1:colcon.colcon_core.package_identification:_identify(src/maps) by extension 'python_setup_py'
+[0.246s] Level 1:colcon.colcon_core.package_identification:_identify(src/research_bot_bringup) by extensions ['ignore', 'ignore_ament_install']
+[0.246s] Level 1:colcon.colcon_core.package_identification:_identify(src/research_bot_bringup) by extension 'ignore'
+[0.246s] Level 1:colcon.colcon_core.package_identification:_identify(src/research_bot_bringup) by extension 'ignore_ament_install'
+[0.246s] Level 1:colcon.colcon_core.package_identification:_identify(src/research_bot_bringup) by extensions ['colcon_pkg']
+[0.246s] Level 1:colcon.colcon_core.package_identification:_identify(src/research_bot_bringup) by extension 'colcon_pkg'
+[0.247s] Level 1:colcon.colcon_core.package_identification:_identify(src/research_bot_bringup) by extensions ['colcon_meta']
+[0.247s] Level 1:colcon.colcon_core.package_identification:_identify(src/research_bot_bringup) by extension 'colcon_meta'
+[0.247s] Level 1:colcon.colcon_core.package_identification:_identify(src/research_bot_bringup) by extensions ['ros']
+[0.247s] Level 1:colcon.colcon_core.package_identification:_identify(src/research_bot_bringup) by extension 'ros'
+[0.247s] DEBUG:colcon.colcon_core.package_identification:Package 'src/research_bot_bringup' with type 'ros.ament_cmake' and name 'research_bot_bringup'
+[0.247s] Level 1:colcon.colcon_core.package_identification:_identify(src/research_bot_description) by extensions ['ignore', 'ignore_ament_install']
+[0.248s] Level 1:colcon.colcon_core.package_identification:_identify(src/research_bot_description) by extension 'ignore'
+[0.248s] Level 1:colcon.colcon_core.package_identification:_identify(src/research_bot_description) by extension 'ignore_ament_install'
+[0.248s] Level 1:colcon.colcon_core.package_identification:_identify(src/research_bot_description) by extensions ['colcon_pkg']
+[0.248s] Level 1:colcon.colcon_core.package_identification:_identify(src/research_bot_description) by extension 'colcon_pkg'
+[0.248s] Level 1:colcon.colcon_core.package_identification:_identify(src/research_bot_description) by extensions ['colcon_meta']
+[0.248s] Level 1:colcon.colcon_core.package_identification:_identify(src/research_bot_description) by extension 'colcon_meta'
+[0.248s] Level 1:colcon.colcon_core.package_identification:_identify(src/research_bot_description) by extensions ['ros']
+[0.248s] Level 1:colcon.colcon_core.package_identification:_identify(src/research_bot_description) by extension 'ros'
+[0.249s] DEBUG:colcon.colcon_core.package_identification:Package 'src/research_bot_description' with type 'ros.ament_cmake' and name 'research_bot_description'
+[0.249s] Level 1:colcon.colcon_core.package_identification:_identify(src/research_bot_navigation) by extensions ['ignore', 'ignore_ament_install']
+[0.249s] Level 1:colcon.colcon_core.package_identification:_identify(src/research_bot_navigation) by extension 'ignore'
+[0.249s] Level 1:colcon.colcon_core.package_identification:_identify(src/research_bot_navigation) by extension 'ignore_ament_install'
+[0.249s] Level 1:colcon.colcon_core.package_identification:_identify(src/research_bot_navigation) by extensions ['colcon_pkg']
+[0.249s] Level 1:colcon.colcon_core.package_identification:_identify(src/research_bot_navigation) by extension 'colcon_pkg'
+[0.249s] Level 1:colcon.colcon_core.package_identification:_identify(src/research_bot_navigation) by extensions ['colcon_meta']
+[0.249s] Level 1:colcon.colcon_core.package_identification:_identify(src/research_bot_navigation) by extension 'colcon_meta'
+[0.249s] Level 1:colcon.colcon_core.package_identification:_identify(src/research_bot_navigation) by extensions ['ros']
+[0.249s] Level 1:colcon.colcon_core.package_identification:_identify(src/research_bot_navigation) by extension 'ros'
+[0.250s] DEBUG:colcon.colcon_core.package_identification:Package 'src/research_bot_navigation' with type 'ros.ament_python' and name 'research_bot_navigation'
+[0.250s] Level 1:colcon.colcon_core.package_identification:_identify(src/research_bot_teleop) by extensions ['ignore', 'ignore_ament_install']
+[0.250s] Level 1:colcon.colcon_core.package_identification:_identify(src/research_bot_teleop) by extension 'ignore'
+[0.250s] Level 1:colcon.colcon_core.package_identification:_identify(src/research_bot_teleop) by extension 'ignore_ament_install'
+[0.250s] Level 1:colcon.colcon_core.package_identification:_identify(src/research_bot_teleop) by extensions ['colcon_pkg']
+[0.250s] Level 1:colcon.colcon_core.package_identification:_identify(src/research_bot_teleop) by extension 'colcon_pkg'
+[0.250s] Level 1:colcon.colcon_core.package_identification:_identify(src/research_bot_teleop) by extensions ['colcon_meta']
+[0.250s] Level 1:colcon.colcon_core.package_identification:_identify(src/research_bot_teleop) by extension 'colcon_meta'
+[0.251s] Level 1:colcon.colcon_core.package_identification:_identify(src/research_bot_teleop) by extensions ['ros']
+[0.251s] Level 1:colcon.colcon_core.package_identification:_identify(src/research_bot_teleop) by extension 'ros'
+[0.251s] DEBUG:colcon.colcon_core.package_identification:Package 'src/research_bot_teleop' with type 'ros.ament_python' and name 'research_bot_teleop'
+[0.251s] Level 1:colcon.colcon_core.package_identification:_identify(src/robot_hardware_communication) by extensions ['ignore', 'ignore_ament_install']
+[0.251s] Level 1:colcon.colcon_core.package_identification:_identify(src/robot_hardware_communication) by extension 'ignore'
+[0.251s] Level 1:colcon.colcon_core.package_identification:_identify(src/robot_hardware_communication) by extension 'ignore_ament_install'
+[0.252s] Level 1:colcon.colcon_core.package_identification:_identify(src/robot_hardware_communication) by extensions ['colcon_pkg']
+[0.252s] Level 1:colcon.colcon_core.package_identification:_identify(src/robot_hardware_communication) by extension 'colcon_pkg'
+[0.252s] Level 1:colcon.colcon_core.package_identification:_identify(src/robot_hardware_communication) by extensions ['colcon_meta']
+[0.252s] Level 1:colcon.colcon_core.package_identification:_identify(src/robot_hardware_communication) by extension 'colcon_meta'
+[0.252s] Level 1:colcon.colcon_core.package_identification:_identify(src/robot_hardware_communication) by extensions ['ros']
+[0.252s] Level 1:colcon.colcon_core.package_identification:_identify(src/robot_hardware_communication) by extension 'ros'
+[0.252s] DEBUG:colcon.colcon_core.package_identification:Package 'src/robot_hardware_communication' with type 'ros.ament_python' and name 'robot_hardware_communication'
+[0.252s] Level 1:colcon.colcon_core.package_discovery:discover_packages(recursive) using defaults
+[0.252s] Level 1:colcon.colcon_core.package_discovery:discover_packages(ignore) discover
+[0.253s] Level 1:colcon.colcon_core.package_discovery:discover_packages(ignore) using defaults
+[0.253s] Level 1:colcon.colcon_core.package_discovery:discover_packages(path) discover
+[0.253s] Level 1:colcon.colcon_core.package_discovery:discover_packages(path) using defaults
+[0.275s] Level 1:colcon.colcon_core.package_discovery:discover_packages(prefix_path) check parameters
+[0.275s] Level 1:colcon.colcon_core.package_discovery:discover_packages(prefix_path) discover
+[0.287s] DEBUG:colcon.colcon_installed_package_information.package_discovery:Found 7 installed packages in /home/ethan-lin/research_ws/install
+[0.289s] DEBUG:colcon.colcon_installed_package_information.package_discovery:Found 417 installed packages in /opt/ros/jazzy
+[0.291s] Level 1:colcon.colcon_core.package_discovery:discover_packages(prefix_path) using defaults
+[0.362s] Level 5:colcon.colcon_core.verb:set package 'config' build argument 'cmake_args' from command line to 'None'
+[0.362s] Level 5:colcon.colcon_core.verb:set package 'config' build argument 'cmake_target' from command line to 'None'
+[0.362s] Level 5:colcon.colcon_core.verb:set package 'config' build argument 'cmake_target_skip_unavailable' from command line to 'False'
+[0.362s] Level 5:colcon.colcon_core.verb:set package 'config' build argument 'cmake_clean_cache' from command line to 'False'
+[0.362s] Level 5:colcon.colcon_core.verb:set package 'config' build argument 'cmake_clean_first' from command line to 'False'
+[0.362s] Level 5:colcon.colcon_core.verb:set package 'config' build argument 'cmake_force_configure' from command line to 'False'
+[0.362s] Level 5:colcon.colcon_core.verb:set package 'config' build argument 'ament_cmake_args' from command line to 'None'
+[0.362s] Level 5:colcon.colcon_core.verb:set package 'config' build argument 'catkin_cmake_args' from command line to 'None'
+[0.362s] Level 5:colcon.colcon_core.verb:set package 'config' build argument 'catkin_skip_building_tests' from command line to 'False'
+[0.363s] DEBUG:colcon.colcon_core.verb:Building package 'config' with the following arguments: {'ament_cmake_args': None, 'build_base': '/home/ethan-lin/research_ws/build/config', 'catkin_cmake_args': None, 'catkin_skip_building_tests': False, 'cmake_args': None, 'cmake_clean_cache': False, 'cmake_clean_first': False, 'cmake_force_configure': False, 'cmake_target': None, 'cmake_target_skip_unavailable': False, 'install_base': '/home/ethan-lin/research_ws/install/config', 'merge_install': False, 'path': '/home/ethan-lin/research_ws/src/config', 'symlink_install': False, 'test_result_base': None}
+[0.363s] Level 5:colcon.colcon_core.verb:set package 'diffdrive_teensy' build argument 'cmake_args' from command line to 'None'
+[0.363s] Level 5:colcon.colcon_core.verb:set package 'diffdrive_teensy' build argument 'cmake_target' from command line to 'None'
+[0.363s] Level 5:colcon.colcon_core.verb:set package 'diffdrive_teensy' build argument 'cmake_target_skip_unavailable' from command line to 'False'
+[0.363s] Level 5:colcon.colcon_core.verb:set package 'diffdrive_teensy' build argument 'cmake_clean_cache' from command line to 'False'
+[0.363s] Level 5:colcon.colcon_core.verb:set package 'diffdrive_teensy' build argument 'cmake_clean_first' from command line to 'False'
+[0.363s] Level 5:colcon.colcon_core.verb:set package 'diffdrive_teensy' build argument 'cmake_force_configure' from command line to 'False'
+[0.363s] Level 5:colcon.colcon_core.verb:set package 'diffdrive_teensy' build argument 'ament_cmake_args' from command line to 'None'
+[0.363s] Level 5:colcon.colcon_core.verb:set package 'diffdrive_teensy' build argument 'catkin_cmake_args' from command line to 'None'
+[0.363s] Level 5:colcon.colcon_core.verb:set package 'diffdrive_teensy' build argument 'catkin_skip_building_tests' from command line to 'False'
+[0.363s] DEBUG:colcon.colcon_core.verb:Building package 'diffdrive_teensy' with the following arguments: {'ament_cmake_args': None, 'build_base': '/home/ethan-lin/research_ws/build/diffdrive_teensy', 'catkin_cmake_args': None, 'catkin_skip_building_tests': False, 'cmake_args': None, 'cmake_clean_cache': False, 'cmake_clean_first': False, 'cmake_force_configure': False, 'cmake_target': None, 'cmake_target_skip_unavailable': False, 'install_base': '/home/ethan-lin/research_ws/install/diffdrive_teensy', 'merge_install': False, 'path': '/home/ethan-lin/research_ws/src/diffdrive_teensy', 'symlink_install': False, 'test_result_base': None}
+[0.364s] Level 5:colcon.colcon_core.verb:set package 'research_bot_description' build argument 'cmake_args' from command line to 'None'
+[0.364s] Level 5:colcon.colcon_core.verb:set package 'research_bot_description' build argument 'cmake_target' from command line to 'None'
+[0.364s] Level 5:colcon.colcon_core.verb:set package 'research_bot_description' build argument 'cmake_target_skip_unavailable' from command line to 'False'
+[0.364s] Level 5:colcon.colcon_core.verb:set package 'research_bot_description' build argument 'cmake_clean_cache' from command line to 'False'
+[0.364s] Level 5:colcon.colcon_core.verb:set package 'research_bot_description' build argument 'cmake_clean_first' from command line to 'False'
+[0.364s] Level 5:colcon.colcon_core.verb:set package 'research_bot_description' build argument 'cmake_force_configure' from command line to 'False'
+[0.364s] Level 5:colcon.colcon_core.verb:set package 'research_bot_description' build argument 'ament_cmake_args' from command line to 'None'
+[0.364s] Level 5:colcon.colcon_core.verb:set package 'research_bot_description' build argument 'catkin_cmake_args' from command line to 'None'
+[0.364s] Level 5:colcon.colcon_core.verb:set package 'research_bot_description' build argument 'catkin_skip_building_tests' from command line to 'False'
+[0.364s] DEBUG:colcon.colcon_core.verb:Building package 'research_bot_description' with the following arguments: {'ament_cmake_args': None, 'build_base': '/home/ethan-lin/research_ws/build/research_bot_description', 'catkin_cmake_args': None, 'catkin_skip_building_tests': False, 'cmake_args': None, 'cmake_clean_cache': False, 'cmake_clean_first': False, 'cmake_force_configure': False, 'cmake_target': None, 'cmake_target_skip_unavailable': False, 'install_base': '/home/ethan-lin/research_ws/install/research_bot_description', 'merge_install': False, 'path': '/home/ethan-lin/research_ws/src/research_bot_description', 'symlink_install': False, 'test_result_base': None}
+[0.364s] Level 5:colcon.colcon_core.verb:set package 'research_bot_navigation' build argument 'cmake_args' from command line to 'None'
+[0.364s] Level 5:colcon.colcon_core.verb:set package 'research_bot_navigation' build argument 'cmake_target' from command line to 'None'
+[0.364s] Level 5:colcon.colcon_core.verb:set package 'research_bot_navigation' build argument 'cmake_target_skip_unavailable' from command line to 'False'
+[0.364s] Level 5:colcon.colcon_core.verb:set package 'research_bot_navigation' build argument 'cmake_clean_cache' from command line to 'False'
+[0.364s] Level 5:colcon.colcon_core.verb:set package 'research_bot_navigation' build argument 'cmake_clean_first' from command line to 'False'
+[0.364s] Level 5:colcon.colcon_core.verb:set package 'research_bot_navigation' build argument 'cmake_force_configure' from command line to 'False'
+[0.364s] Level 5:colcon.colcon_core.verb:set package 'research_bot_navigation' build argument 'ament_cmake_args' from command line to 'None'
+[0.364s] Level 5:colcon.colcon_core.verb:set package 'research_bot_navigation' build argument 'catkin_cmake_args' from command line to 'None'
+[0.364s] Level 5:colcon.colcon_core.verb:set package 'research_bot_navigation' build argument 'catkin_skip_building_tests' from command line to 'False'
+[0.364s] DEBUG:colcon.colcon_core.verb:Building package 'research_bot_navigation' with the following arguments: {'ament_cmake_args': None, 'build_base': '/home/ethan-lin/research_ws/build/research_bot_navigation', 'catkin_cmake_args': None, 'catkin_skip_building_tests': False, 'cmake_args': None, 'cmake_clean_cache': False, 'cmake_clean_first': False, 'cmake_force_configure': False, 'cmake_target': None, 'cmake_target_skip_unavailable': False, 'install_base': '/home/ethan-lin/research_ws/install/research_bot_navigation', 'merge_install': False, 'path': '/home/ethan-lin/research_ws/src/research_bot_navigation', 'symlink_install': False, 'test_result_base': None}
+[0.365s] Level 5:colcon.colcon_core.verb:set package 'research_bot_teleop' build argument 'cmake_args' from command line to 'None'
+[0.365s] Level 5:colcon.colcon_core.verb:set package 'research_bot_teleop' build argument 'cmake_target' from command line to 'None'
+[0.365s] Level 5:colcon.colcon_core.verb:set package 'research_bot_teleop' build argument 'cmake_target_skip_unavailable' from command line to 'False'
+[0.365s] Level 5:colcon.colcon_core.verb:set package 'research_bot_teleop' build argument 'cmake_clean_cache' from command line to 'False'
+[0.365s] Level 5:colcon.colcon_core.verb:set package 'research_bot_teleop' build argument 'cmake_clean_first' from command line to 'False'
+[0.365s] Level 5:colcon.colcon_core.verb:set package 'research_bot_teleop' build argument 'cmake_force_configure' from command line to 'False'
+[0.365s] Level 5:colcon.colcon_core.verb:set package 'research_bot_teleop' build argument 'ament_cmake_args' from command line to 'None'
+[0.365s] Level 5:colcon.colcon_core.verb:set package 'research_bot_teleop' build argument 'catkin_cmake_args' from command line to 'None'
+[0.365s] Level 5:colcon.colcon_core.verb:set package 'research_bot_teleop' build argument 'catkin_skip_building_tests' from command line to 'False'
+[0.365s] DEBUG:colcon.colcon_core.verb:Building package 'research_bot_teleop' with the following arguments: {'ament_cmake_args': None, 'build_base': '/home/ethan-lin/research_ws/build/research_bot_teleop', 'catkin_cmake_args': None, 'catkin_skip_building_tests': False, 'cmake_args': None, 'cmake_clean_cache': False, 'cmake_clean_first': False, 'cmake_force_configure': False, 'cmake_target': None, 'cmake_target_skip_unavailable': False, 'install_base': '/home/ethan-lin/research_ws/install/research_bot_teleop', 'merge_install': False, 'path': '/home/ethan-lin/research_ws/src/research_bot_teleop', 'symlink_install': False, 'test_result_base': None}
+[0.365s] Level 5:colcon.colcon_core.verb:set package 'robot_hardware_communication' build argument 'cmake_args' from command line to 'None'
+[0.365s] Level 5:colcon.colcon_core.verb:set package 'robot_hardware_communication' build argument 'cmake_target' from command line to 'None'
+[0.366s] Level 5:colcon.colcon_core.verb:set package 'robot_hardware_communication' build argument 'cmake_target_skip_unavailable' from command line to 'False'
+[0.366s] Level 5:colcon.colcon_core.verb:set package 'robot_hardware_communication' build argument 'cmake_clean_cache' from command line to 'False'
+[0.366s] Level 5:colcon.colcon_core.verb:set package 'robot_hardware_communication' build argument 'cmake_clean_first' from command line to 'False'
+[0.366s] Level 5:colcon.colcon_core.verb:set package 'robot_hardware_communication' build argument 'cmake_force_configure' from command line to 'False'
+[0.366s] Level 5:colcon.colcon_core.verb:set package 'robot_hardware_communication' build argument 'ament_cmake_args' from command line to 'None'
+[0.366s] Level 5:colcon.colcon_core.verb:set package 'robot_hardware_communication' build argument 'catkin_cmake_args' from command line to 'None'
+[0.366s] Level 5:colcon.colcon_core.verb:set package 'robot_hardware_communication' build argument 'catkin_skip_building_tests' from command line to 'False'
+[0.366s] DEBUG:colcon.colcon_core.verb:Building package 'robot_hardware_communication' with the following arguments: {'ament_cmake_args': None, 'build_base': '/home/ethan-lin/research_ws/build/robot_hardware_communication', 'catkin_cmake_args': None, 'catkin_skip_building_tests': False, 'cmake_args': None, 'cmake_clean_cache': False, 'cmake_clean_first': False, 'cmake_force_configure': False, 'cmake_target': None, 'cmake_target_skip_unavailable': False, 'install_base': '/home/ethan-lin/research_ws/install/robot_hardware_communication', 'merge_install': False, 'path': '/home/ethan-lin/research_ws/src/robot_hardware_communication', 'symlink_install': False, 'test_result_base': None}
+[0.366s] Level 5:colcon.colcon_core.verb:set package 'research_bot_bringup' build argument 'cmake_args' from command line to 'None'
+[0.366s] Level 5:colcon.colcon_core.verb:set package 'research_bot_bringup' build argument 'cmake_target' from command line to 'None'
+[0.366s] Level 5:colcon.colcon_core.verb:set package 'research_bot_bringup' build argument 'cmake_target_skip_unavailable' from command line to 'False'
+[0.366s] Level 5:colcon.colcon_core.verb:set package 'research_bot_bringup' build argument 'cmake_clean_cache' from command line to 'False'
+[0.366s] Level 5:colcon.colcon_core.verb:set package 'research_bot_bringup' build argument 'cmake_clean_first' from command line to 'False'
+[0.366s] Level 5:colcon.colcon_core.verb:set package 'research_bot_bringup' build argument 'cmake_force_configure' from command line to 'False'
+[0.366s] Level 5:colcon.colcon_core.verb:set package 'research_bot_bringup' build argument 'ament_cmake_args' from command line to 'None'
+[0.366s] Level 5:colcon.colcon_core.verb:set package 'research_bot_bringup' build argument 'catkin_cmake_args' from command line to 'None'
+[0.366s] Level 5:colcon.colcon_core.verb:set package 'research_bot_bringup' build argument 'catkin_skip_building_tests' from command line to 'False'
+[0.366s] DEBUG:colcon.colcon_core.verb:Building package 'research_bot_bringup' with the following arguments: {'ament_cmake_args': None, 'build_base': '/home/ethan-lin/research_ws/build/research_bot_bringup', 'catkin_cmake_args': None, 'catkin_skip_building_tests': False, 'cmake_args': None, 'cmake_clean_cache': False, 'cmake_clean_first': False, 'cmake_force_configure': False, 'cmake_target': None, 'cmake_target_skip_unavailable': False, 'install_base': '/home/ethan-lin/research_ws/install/research_bot_bringup', 'merge_install': False, 'path': '/home/ethan-lin/research_ws/src/research_bot_bringup', 'symlink_install': False, 'test_result_base': None}
+[0.366s] INFO:colcon.colcon_core.executor:Executing jobs using 'parallel' executor
+[0.368s] DEBUG:colcon.colcon_parallel_executor.executor.parallel:run_until_complete
+[0.368s] INFO:colcon.colcon_ros.task.ament_cmake.build:Building ROS package in '/home/ethan-lin/research_ws/src/research_bot_description' with build type 'ament_cmake'
+[0.368s] INFO:colcon.colcon_cmake.task.cmake.build:Building CMake package in '/home/ethan-lin/research_ws/src/research_bot_description'
+[0.371s] INFO:colcon.colcon_core.plugin_system:Skipping extension 'colcon_core.shell.bat': Not used on non-Windows systems
+[0.371s] INFO:colcon.colcon_core.shell:Skip shell extension 'powershell' for command environment: Not usable outside of PowerShell
+[0.371s] DEBUG:colcon.colcon_core.shell:Skip shell extension 'dsv' for command environment
+[0.377s] INFO:colcon.colcon_ros.task.ament_cmake.build:Building ROS package in '/home/ethan-lin/research_ws/src/config' with build type 'ament_cmake'
+[0.377s] INFO:colcon.colcon_cmake.task.cmake.build:Building CMake package in '/home/ethan-lin/research_ws/src/config'
+[0.378s] INFO:colcon.colcon_core.shell:Skip shell extension 'powershell' for command environment: Not usable outside of PowerShell
+[0.378s] DEBUG:colcon.colcon_core.shell:Skip shell extension 'dsv' for command environment
+[0.382s] INFO:colcon.colcon_ros.task.ament_cmake.build:Building ROS package in '/home/ethan-lin/research_ws/src/diffdrive_teensy' with build type 'ament_cmake'
+[0.382s] INFO:colcon.colcon_cmake.task.cmake.build:Building CMake package in '/home/ethan-lin/research_ws/src/diffdrive_teensy'
+[0.383s] INFO:colcon.colcon_core.shell:Skip shell extension 'powershell' for command environment: Not usable outside of PowerShell
+[0.383s] DEBUG:colcon.colcon_core.shell:Skip shell extension 'dsv' for command environment
+[0.387s] INFO:colcon.colcon_ros.task.ament_python.build:Building ROS package in '/home/ethan-lin/research_ws/src/research_bot_navigation' with build type 'ament_python'
+[0.388s] Level 1:colcon.colcon_core.shell:create_environment_hook('research_bot_navigation', 'ament_prefix_path')
+[0.388s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/ethan-lin/research_ws/install/research_bot_navigation/share/research_bot_navigation/hook/ament_prefix_path.ps1'
+[0.389s] INFO:colcon.colcon_core.shell:Creating environment descriptor '/home/ethan-lin/research_ws/install/research_bot_navigation/share/research_bot_navigation/hook/ament_prefix_path.dsv'
+[0.390s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/ethan-lin/research_ws/install/research_bot_navigation/share/research_bot_navigation/hook/ament_prefix_path.sh'
+[0.391s] INFO:colcon.colcon_core.shell:Skip shell extension 'powershell' for command environment: Not usable outside of PowerShell
+[0.391s] DEBUG:colcon.colcon_core.shell:Skip shell extension 'dsv' for command environment
+[0.405s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoking command in '/home/ethan-lin/research_ws/build/research_bot_description': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/ethan-lin/research_ws/install/robot_hardware_communication:/home/ethan-lin/research_ws/install/research_bot_teleop:/home/ethan-lin/research_ws/install/research_bot_navigation:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake --build /home/ethan-lin/research_ws/build/research_bot_description -- -j4 -l4
+[0.409s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoking command in '/home/ethan-lin/research_ws/build/config': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/ethan-lin/research_ws/install/robot_hardware_communication:/home/ethan-lin/research_ws/install/research_bot_teleop:/home/ethan-lin/research_ws/install/research_bot_navigation:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake --build /home/ethan-lin/research_ws/build/config -- -j4 -l4
+[0.415s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoking command in '/home/ethan-lin/research_ws/build/diffdrive_teensy': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/ethan-lin/research_ws/install/robot_hardware_communication:/home/ethan-lin/research_ws/install/research_bot_teleop:/home/ethan-lin/research_ws/install/research_bot_navigation:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake --build /home/ethan-lin/research_ws/build/diffdrive_teensy -- -j4 -l4
+[0.696s] INFO:colcon.colcon_core.task.python.build:Building Python package in '/home/ethan-lin/research_ws/src/research_bot_navigation'
+[0.696s] INFO:colcon.colcon_core.shell:Skip shell extension 'powershell' for command environment: Not usable outside of PowerShell
+[0.696s] DEBUG:colcon.colcon_core.shell:Skip shell extension 'dsv' for command environment
+[0.707s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoked command in '/home/ethan-lin/research_ws/build/diffdrive_teensy' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/ethan-lin/research_ws/install/robot_hardware_communication:/home/ethan-lin/research_ws/install/research_bot_teleop:/home/ethan-lin/research_ws/install/research_bot_navigation:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake --build /home/ethan-lin/research_ws/build/diffdrive_teensy -- -j4 -l4
+[0.721s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoking command in '/home/ethan-lin/research_ws/build/diffdrive_teensy': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/ethan-lin/research_ws/install/robot_hardware_communication:/home/ethan-lin/research_ws/install/research_bot_teleop:/home/ethan-lin/research_ws/install/research_bot_navigation:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake --install /home/ethan-lin/research_ws/build/diffdrive_teensy
+[0.722s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoked command in '/home/ethan-lin/research_ws/build/config' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/ethan-lin/research_ws/install/robot_hardware_communication:/home/ethan-lin/research_ws/install/research_bot_teleop:/home/ethan-lin/research_ws/install/research_bot_navigation:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake --build /home/ethan-lin/research_ws/build/config -- -j4 -l4
+[0.725s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoking command in '/home/ethan-lin/research_ws/build/config': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/ethan-lin/research_ws/install/robot_hardware_communication:/home/ethan-lin/research_ws/install/research_bot_teleop:/home/ethan-lin/research_ws/install/research_bot_navigation:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake --install /home/ethan-lin/research_ws/build/config
+[0.725s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoked command in '/home/ethan-lin/research_ws/build/research_bot_description' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/ethan-lin/research_ws/install/robot_hardware_communication:/home/ethan-lin/research_ws/install/research_bot_teleop:/home/ethan-lin/research_ws/install/research_bot_navigation:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake --build /home/ethan-lin/research_ws/build/research_bot_description -- -j4 -l4
+[0.727s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoking command in '/home/ethan-lin/research_ws/build/research_bot_description': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/ethan-lin/research_ws/install/robot_hardware_communication:/home/ethan-lin/research_ws/install/research_bot_teleop:/home/ethan-lin/research_ws/install/research_bot_navigation:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake --install /home/ethan-lin/research_ws/build/research_bot_description
+[0.748s] Level 1:colcon.colcon_core.environment:create_environment_scripts_only(diffdrive_teensy)
+[0.762s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoked command in '/home/ethan-lin/research_ws/build/diffdrive_teensy' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/ethan-lin/research_ws/install/robot_hardware_communication:/home/ethan-lin/research_ws/install/research_bot_teleop:/home/ethan-lin/research_ws/install/research_bot_navigation:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake --install /home/ethan-lin/research_ws/build/diffdrive_teensy
+[0.772s] Level 1:colcon.colcon_core.environment:checking '/home/ethan-lin/research_ws/install/diffdrive_teensy' for CMake module files
+[0.773s] Level 1:colcon.colcon_core.environment:checking '/home/ethan-lin/research_ws/install/diffdrive_teensy' for CMake config files
+[0.775s] Level 1:colcon.colcon_core.shell:create_environment_hook('diffdrive_teensy', 'cmake_prefix_path')
+[0.776s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/ethan-lin/research_ws/install/diffdrive_teensy/share/diffdrive_teensy/hook/cmake_prefix_path.ps1'
+[0.776s] INFO:colcon.colcon_core.shell:Creating environment descriptor '/home/ethan-lin/research_ws/install/diffdrive_teensy/share/diffdrive_teensy/hook/cmake_prefix_path.dsv'
+[0.777s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/ethan-lin/research_ws/install/diffdrive_teensy/share/diffdrive_teensy/hook/cmake_prefix_path.sh'
+[0.779s] Level 1:colcon.colcon_core.environment:checking '/home/ethan-lin/research_ws/install/diffdrive_teensy/lib'
+[0.779s] Level 1:colcon.colcon_core.shell:create_environment_hook('diffdrive_teensy', 'ld_library_path_lib')
+[0.780s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/ethan-lin/research_ws/install/diffdrive_teensy/share/diffdrive_teensy/hook/ld_library_path_lib.ps1'
+[0.780s] INFO:colcon.colcon_core.shell:Creating environment descriptor '/home/ethan-lin/research_ws/install/diffdrive_teensy/share/diffdrive_teensy/hook/ld_library_path_lib.dsv'
+[0.781s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/ethan-lin/research_ws/install/diffdrive_teensy/share/diffdrive_teensy/hook/ld_library_path_lib.sh'
+[0.782s] Level 1:colcon.colcon_core.environment:checking '/home/ethan-lin/research_ws/install/diffdrive_teensy/bin'
+[0.782s] Level 1:colcon.colcon_core.environment:checking '/home/ethan-lin/research_ws/install/diffdrive_teensy/lib/pkgconfig/diffdrive_teensy.pc'
+[0.782s] Level 1:colcon.colcon_core.environment:checking '/home/ethan-lin/research_ws/install/diffdrive_teensy/lib/python3.12/site-packages'
+[0.782s] Level 1:colcon.colcon_core.environment:checking '/home/ethan-lin/research_ws/install/diffdrive_teensy/bin'
+[0.783s] INFO:colcon.colcon_core.shell:Creating package script '/home/ethan-lin/research_ws/install/diffdrive_teensy/share/diffdrive_teensy/package.ps1'
+[0.784s] INFO:colcon.colcon_core.shell:Creating package descriptor '/home/ethan-lin/research_ws/install/diffdrive_teensy/share/diffdrive_teensy/package.dsv'
+[0.785s] INFO:colcon.colcon_core.shell:Creating package script '/home/ethan-lin/research_ws/install/diffdrive_teensy/share/diffdrive_teensy/package.sh'
+[0.786s] INFO:colcon.colcon_core.shell:Creating package script '/home/ethan-lin/research_ws/install/diffdrive_teensy/share/diffdrive_teensy/package.bash'
+[0.787s] INFO:colcon.colcon_core.shell:Creating package script '/home/ethan-lin/research_ws/install/diffdrive_teensy/share/diffdrive_teensy/package.zsh'
+[0.788s] Level 1:colcon.colcon_core.environment:create_file_with_runtime_dependencies(/home/ethan-lin/research_ws/install/diffdrive_teensy/share/colcon-core/packages/diffdrive_teensy)
+[0.789s] Level 1:colcon.colcon_core.environment:create_environment_scripts_only(diffdrive_teensy)
+[0.789s] Level 1:colcon.colcon_core.environment:checking '/home/ethan-lin/research_ws/install/diffdrive_teensy' for CMake module files
+[0.790s] Level 1:colcon.colcon_core.environment:checking '/home/ethan-lin/research_ws/install/diffdrive_teensy' for CMake config files
+[0.791s] Level 1:colcon.colcon_core.shell:create_environment_hook('diffdrive_teensy', 'cmake_prefix_path')
+[0.791s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/ethan-lin/research_ws/install/diffdrive_teensy/share/diffdrive_teensy/hook/cmake_prefix_path.ps1'
+[0.791s] INFO:colcon.colcon_core.shell:Creating environment descriptor '/home/ethan-lin/research_ws/install/diffdrive_teensy/share/diffdrive_teensy/hook/cmake_prefix_path.dsv'
+[0.792s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/ethan-lin/research_ws/install/diffdrive_teensy/share/diffdrive_teensy/hook/cmake_prefix_path.sh'
+[0.793s] Level 1:colcon.colcon_core.environment:checking '/home/ethan-lin/research_ws/install/diffdrive_teensy/lib'
+[0.793s] Level 1:colcon.colcon_core.shell:create_environment_hook('diffdrive_teensy', 'ld_library_path_lib')
+[0.794s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/ethan-lin/research_ws/install/diffdrive_teensy/share/diffdrive_teensy/hook/ld_library_path_lib.ps1'
+[0.795s] INFO:colcon.colcon_core.shell:Creating environment descriptor '/home/ethan-lin/research_ws/install/diffdrive_teensy/share/diffdrive_teensy/hook/ld_library_path_lib.dsv'
+[0.799s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/ethan-lin/research_ws/install/diffdrive_teensy/share/diffdrive_teensy/hook/ld_library_path_lib.sh'
+[0.801s] Level 1:colcon.colcon_core.environment:checking '/home/ethan-lin/research_ws/install/diffdrive_teensy/bin'
+[0.801s] Level 1:colcon.colcon_core.environment:checking '/home/ethan-lin/research_ws/install/diffdrive_teensy/lib/pkgconfig/diffdrive_teensy.pc'
+[0.801s] Level 1:colcon.colcon_core.environment:checking '/home/ethan-lin/research_ws/install/diffdrive_teensy/lib/python3.12/site-packages'
+[0.802s] Level 1:colcon.colcon_core.environment:checking '/home/ethan-lin/research_ws/install/diffdrive_teensy/bin'
+[0.802s] INFO:colcon.colcon_core.shell:Creating package script '/home/ethan-lin/research_ws/install/diffdrive_teensy/share/diffdrive_teensy/package.ps1'
+[0.803s] INFO:colcon.colcon_core.shell:Creating package descriptor '/home/ethan-lin/research_ws/install/diffdrive_teensy/share/diffdrive_teensy/package.dsv'
+[0.804s] INFO:colcon.colcon_core.shell:Creating package script '/home/ethan-lin/research_ws/install/diffdrive_teensy/share/diffdrive_teensy/package.sh'
+[0.805s] INFO:colcon.colcon_core.shell:Creating package script '/home/ethan-lin/research_ws/install/diffdrive_teensy/share/diffdrive_teensy/package.bash'
+[0.805s] INFO:colcon.colcon_core.shell:Creating package script '/home/ethan-lin/research_ws/install/diffdrive_teensy/share/diffdrive_teensy/package.zsh'
+[0.806s] Level 1:colcon.colcon_core.environment:create_file_with_runtime_dependencies(/home/ethan-lin/research_ws/install/diffdrive_teensy/share/colcon-core/packages/diffdrive_teensy)
+[0.807s] INFO:colcon.colcon_ros.task.ament_python.build:Building ROS package in '/home/ethan-lin/research_ws/src/research_bot_teleop' with build type 'ament_python'
+[0.807s] Level 1:colcon.colcon_core.shell:create_environment_hook('research_bot_teleop', 'ament_prefix_path')
+[0.807s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/ethan-lin/research_ws/install/research_bot_teleop/share/research_bot_teleop/hook/ament_prefix_path.ps1'
+[0.810s] INFO:colcon.colcon_core.shell:Creating environment descriptor '/home/ethan-lin/research_ws/install/research_bot_teleop/share/research_bot_teleop/hook/ament_prefix_path.dsv'
+[0.813s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/ethan-lin/research_ws/install/research_bot_teleop/share/research_bot_teleop/hook/ament_prefix_path.sh'
+[0.815s] INFO:colcon.colcon_core.shell:Skip shell extension 'powershell' for command environment: Not usable outside of PowerShell
+[0.815s] DEBUG:colcon.colcon_core.shell:Skip shell extension 'dsv' for command environment
+[0.826s] Level 1:colcon.colcon_core.environment:create_environment_scripts_only(config)
+[0.826s] Level 1:colcon.colcon_core.environment:checking '/home/ethan-lin/research_ws/install/config' for CMake module files
+[0.827s] Level 1:colcon.colcon_core.environment:checking '/home/ethan-lin/research_ws/install/config' for CMake config files
+[0.827s] Level 1:colcon.colcon_core.shell:create_environment_hook('config', 'cmake_prefix_path')
+[0.827s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/ethan-lin/research_ws/install/config/share/config/hook/cmake_prefix_path.ps1'
+[0.828s] INFO:colcon.colcon_core.shell:Creating environment descriptor '/home/ethan-lin/research_ws/install/config/share/config/hook/cmake_prefix_path.dsv'
+[0.829s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoked command in '/home/ethan-lin/research_ws/build/config' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/ethan-lin/research_ws/install/robot_hardware_communication:/home/ethan-lin/research_ws/install/research_bot_teleop:/home/ethan-lin/research_ws/install/research_bot_navigation:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake --install /home/ethan-lin/research_ws/build/config
+[0.830s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/ethan-lin/research_ws/install/config/share/config/hook/cmake_prefix_path.sh'
+[0.831s] Level 1:colcon.colcon_core.environment:checking '/home/ethan-lin/research_ws/install/config/bin'
+[0.831s] Level 1:colcon.colcon_core.environment:checking '/home/ethan-lin/research_ws/install/config/lib/pkgconfig/config.pc'
+[0.831s] Level 1:colcon.colcon_core.environment:checking '/home/ethan-lin/research_ws/install/config/lib/python3.12/site-packages'
+[0.832s] Level 1:colcon.colcon_core.environment:checking '/home/ethan-lin/research_ws/install/config/bin'
+[0.832s] INFO:colcon.colcon_core.shell:Creating package script '/home/ethan-lin/research_ws/install/config/share/config/package.ps1'
+[0.833s] INFO:colcon.colcon_core.shell:Creating package descriptor '/home/ethan-lin/research_ws/install/config/share/config/package.dsv'
+[0.834s] INFO:colcon.colcon_core.shell:Creating package script '/home/ethan-lin/research_ws/install/config/share/config/package.sh'
+[0.834s] INFO:colcon.colcon_core.shell:Creating package script '/home/ethan-lin/research_ws/install/config/share/config/package.bash'
+[0.835s] INFO:colcon.colcon_core.shell:Creating package script '/home/ethan-lin/research_ws/install/config/share/config/package.zsh'
+[0.836s] Level 1:colcon.colcon_core.environment:create_file_with_runtime_dependencies(/home/ethan-lin/research_ws/install/config/share/colcon-core/packages/config)
+[0.836s] Level 1:colcon.colcon_core.environment:create_environment_scripts_only(config)
+[0.837s] Level 1:colcon.colcon_core.environment:checking '/home/ethan-lin/research_ws/install/config' for CMake module files
+[0.839s] Level 1:colcon.colcon_core.environment:checking '/home/ethan-lin/research_ws/install/config' for CMake config files
+[0.840s] Level 1:colcon.colcon_core.shell:create_environment_hook('config', 'cmake_prefix_path')
+[0.840s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/ethan-lin/research_ws/install/config/share/config/hook/cmake_prefix_path.ps1'
+[0.841s] INFO:colcon.colcon_core.shell:Creating environment descriptor '/home/ethan-lin/research_ws/install/config/share/config/hook/cmake_prefix_path.dsv'
+[0.842s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/ethan-lin/research_ws/install/config/share/config/hook/cmake_prefix_path.sh'
+[0.843s] Level 1:colcon.colcon_core.environment:checking '/home/ethan-lin/research_ws/install/config/bin'
+[0.843s] Level 1:colcon.colcon_core.environment:checking '/home/ethan-lin/research_ws/install/config/lib/pkgconfig/config.pc'
+[0.843s] Level 1:colcon.colcon_core.environment:checking '/home/ethan-lin/research_ws/install/config/lib/python3.12/site-packages'
+[0.843s] Level 1:colcon.colcon_core.environment:checking '/home/ethan-lin/research_ws/install/config/bin'
+[0.844s] INFO:colcon.colcon_core.shell:Creating package script '/home/ethan-lin/research_ws/install/config/share/config/package.ps1'
+[0.844s] INFO:colcon.colcon_core.shell:Creating package descriptor '/home/ethan-lin/research_ws/install/config/share/config/package.dsv'
+[0.846s] INFO:colcon.colcon_core.shell:Creating package script '/home/ethan-lin/research_ws/install/config/share/config/package.sh'
+[0.846s] INFO:colcon.colcon_core.shell:Creating package script '/home/ethan-lin/research_ws/install/config/share/config/package.bash'
+[0.847s] INFO:colcon.colcon_core.shell:Creating package script '/home/ethan-lin/research_ws/install/config/share/config/package.zsh'
+[0.848s] Level 1:colcon.colcon_core.environment:create_file_with_runtime_dependencies(/home/ethan-lin/research_ws/install/config/share/colcon-core/packages/config)
+[0.849s] INFO:colcon.colcon_ros.task.ament_python.build:Building ROS package in '/home/ethan-lin/research_ws/src/robot_hardware_communication' with build type 'ament_python'
+[0.849s] Level 1:colcon.colcon_core.shell:create_environment_hook('robot_hardware_communication', 'ament_prefix_path')
+[0.850s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/ethan-lin/research_ws/install/robot_hardware_communication/share/robot_hardware_communication/hook/ament_prefix_path.ps1'
+[0.850s] INFO:colcon.colcon_core.shell:Creating environment descriptor '/home/ethan-lin/research_ws/install/robot_hardware_communication/share/robot_hardware_communication/hook/ament_prefix_path.dsv'
+[0.851s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/ethan-lin/research_ws/install/robot_hardware_communication/share/robot_hardware_communication/hook/ament_prefix_path.sh'
+[0.852s] INFO:colcon.colcon_core.shell:Skip shell extension 'powershell' for command environment: Not usable outside of PowerShell
+[0.852s] DEBUG:colcon.colcon_core.shell:Skip shell extension 'dsv' for command environment
+[0.858s] Level 1:colcon.colcon_core.environment:create_environment_scripts_only(research_bot_description)
+[0.859s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoked command in '/home/ethan-lin/research_ws/build/research_bot_description' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/ethan-lin/research_ws/install/robot_hardware_communication:/home/ethan-lin/research_ws/install/research_bot_teleop:/home/ethan-lin/research_ws/install/research_bot_navigation:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake --install /home/ethan-lin/research_ws/build/research_bot_description
+[0.859s] Level 1:colcon.colcon_core.environment:checking '/home/ethan-lin/research_ws/install/research_bot_description' for CMake module files
+[0.860s] Level 1:colcon.colcon_core.environment:checking '/home/ethan-lin/research_ws/install/research_bot_description' for CMake config files
+[0.861s] Level 1:colcon.colcon_core.shell:create_environment_hook('research_bot_description', 'cmake_prefix_path')
+[0.861s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/ethan-lin/research_ws/install/research_bot_description/share/research_bot_description/hook/cmake_prefix_path.ps1'
+[0.862s] INFO:colcon.colcon_core.shell:Creating environment descriptor '/home/ethan-lin/research_ws/install/research_bot_description/share/research_bot_description/hook/cmake_prefix_path.dsv'
+[0.862s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/ethan-lin/research_ws/install/research_bot_description/share/research_bot_description/hook/cmake_prefix_path.sh'
+[0.863s] Level 1:colcon.colcon_core.environment:checking '/home/ethan-lin/research_ws/install/research_bot_description/bin'
+[0.863s] Level 1:colcon.colcon_core.environment:checking '/home/ethan-lin/research_ws/install/research_bot_description/lib/pkgconfig/research_bot_description.pc'
+[0.864s] Level 1:colcon.colcon_core.environment:checking '/home/ethan-lin/research_ws/install/research_bot_description/lib/python3.12/site-packages'
+[0.865s] Level 1:colcon.colcon_core.environment:checking '/home/ethan-lin/research_ws/install/research_bot_description/bin'
+[0.867s] INFO:colcon.colcon_core.shell:Creating package script '/home/ethan-lin/research_ws/install/research_bot_description/share/research_bot_description/package.ps1'
+[0.868s] INFO:colcon.colcon_core.shell:Creating package descriptor '/home/ethan-lin/research_ws/install/research_bot_description/share/research_bot_description/package.dsv'
+[0.869s] INFO:colcon.colcon_core.shell:Creating package script '/home/ethan-lin/research_ws/install/research_bot_description/share/research_bot_description/package.sh'
+[0.870s] INFO:colcon.colcon_core.shell:Creating package script '/home/ethan-lin/research_ws/install/research_bot_description/share/research_bot_description/package.bash'
+[0.871s] INFO:colcon.colcon_core.shell:Creating package script '/home/ethan-lin/research_ws/install/research_bot_description/share/research_bot_description/package.zsh'
+[0.872s] Level 1:colcon.colcon_core.environment:create_file_with_runtime_dependencies(/home/ethan-lin/research_ws/install/research_bot_description/share/colcon-core/packages/research_bot_description)
+[0.872s] Level 1:colcon.colcon_core.environment:create_environment_scripts_only(research_bot_description)
+[0.873s] Level 1:colcon.colcon_core.environment:checking '/home/ethan-lin/research_ws/install/research_bot_description' for CMake module files
+[0.873s] Level 1:colcon.colcon_core.environment:checking '/home/ethan-lin/research_ws/install/research_bot_description' for CMake config files
+[0.874s] Level 1:colcon.colcon_core.shell:create_environment_hook('research_bot_description', 'cmake_prefix_path')
+[0.874s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/ethan-lin/research_ws/install/research_bot_description/share/research_bot_description/hook/cmake_prefix_path.ps1'
+[0.875s] INFO:colcon.colcon_core.shell:Creating environment descriptor '/home/ethan-lin/research_ws/install/research_bot_description/share/research_bot_description/hook/cmake_prefix_path.dsv'
+[0.876s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/ethan-lin/research_ws/install/research_bot_description/share/research_bot_description/hook/cmake_prefix_path.sh'
+[0.876s] Level 1:colcon.colcon_core.environment:checking '/home/ethan-lin/research_ws/install/research_bot_description/bin'
+[0.877s] Level 1:colcon.colcon_core.environment:checking '/home/ethan-lin/research_ws/install/research_bot_description/lib/pkgconfig/research_bot_description.pc'
+[0.877s] Level 1:colcon.colcon_core.environment:checking '/home/ethan-lin/research_ws/install/research_bot_description/lib/python3.12/site-packages'
+[0.877s] Level 1:colcon.colcon_core.environment:checking '/home/ethan-lin/research_ws/install/research_bot_description/bin'
+[0.877s] INFO:colcon.colcon_core.shell:Creating package script '/home/ethan-lin/research_ws/install/research_bot_description/share/research_bot_description/package.ps1'
+[0.878s] INFO:colcon.colcon_core.shell:Creating package descriptor '/home/ethan-lin/research_ws/install/research_bot_description/share/research_bot_description/package.dsv'
+[0.879s] INFO:colcon.colcon_core.shell:Creating package script '/home/ethan-lin/research_ws/install/research_bot_description/share/research_bot_description/package.sh'
+[0.879s] INFO:colcon.colcon_core.shell:Creating package script '/home/ethan-lin/research_ws/install/research_bot_description/share/research_bot_description/package.bash'
+[0.880s] INFO:colcon.colcon_core.shell:Creating package script '/home/ethan-lin/research_ws/install/research_bot_description/share/research_bot_description/package.zsh'
+[0.881s] Level 1:colcon.colcon_core.environment:create_file_with_runtime_dependencies(/home/ethan-lin/research_ws/install/research_bot_description/share/colcon-core/packages/research_bot_description)
+[0.882s] INFO:colcon.colcon_ros.task.ament_cmake.build:Building ROS package in '/home/ethan-lin/research_ws/src/research_bot_bringup' with build type 'ament_cmake'
+[0.882s] INFO:colcon.colcon_cmake.task.cmake.build:Building CMake package in '/home/ethan-lin/research_ws/src/research_bot_bringup'
+[0.882s] INFO:colcon.colcon_core.shell:Skip shell extension 'powershell' for command environment: Not usable outside of PowerShell
+[0.882s] DEBUG:colcon.colcon_core.shell:Skip shell extension 'dsv' for command environment
+[1.197s] INFO:colcon.colcon_core.task.python.build:Building Python package in '/home/ethan-lin/research_ws/src/research_bot_teleop'
+[1.197s] INFO:colcon.colcon_core.shell:Skip shell extension 'powershell' for command environment: Not usable outside of PowerShell
+[1.197s] DEBUG:colcon.colcon_core.shell:Skip shell extension 'dsv' for command environment
+[1.497s] INFO:colcon.colcon_core.task.python.build:Building Python package in '/home/ethan-lin/research_ws/src/robot_hardware_communication'
+[1.497s] INFO:colcon.colcon_core.shell:Skip shell extension 'powershell' for command environment: Not usable outside of PowerShell
+[1.497s] DEBUG:colcon.colcon_core.shell:Skip shell extension 'dsv' for command environment
+[1.506s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoking command in '/home/ethan-lin/research_ws/build/research_bot_bringup': CMAKE_PREFIX_PATH=/home/ethan-lin/research_ws/install/research_bot_description:/home/ethan-lin/research_ws/install/research_bot_bringup:/home/ethan-lin/research_ws/install/diffdrive_teensy:/home/ethan-lin/research_ws/install/config:/opt/ros/jazzy/opt/gz_sim_vendor:/opt/ros/jazzy/opt/gz_sensors_vendor:/opt/ros/jazzy/opt/gz_physics_vendor:/opt/ros/jazzy/opt/sdformat_vendor:/opt/ros/jazzy/opt/gz_gui_vendor:/opt/ros/jazzy/opt/gz_transport_vendor:/opt/ros/jazzy/opt/gz_rendering_vendor:/opt/ros/jazzy/opt/gz_plugin_vendor:/opt/ros/jazzy/opt/gz_fuel_tools_vendor:/opt/ros/jazzy/opt/gz_msgs_vendor:/opt/ros/jazzy/opt/gz_common_vendor:/opt/ros/jazzy/opt/gz_math_vendor:/opt/ros/jazzy/opt/gz_utils_vendor:/opt/ros/jazzy/opt/gz_tools_vendor:/opt/ros/jazzy/opt/gz_ogre_next_vendor:/opt/ros/jazzy/opt/gz_dartsim_vendor:/opt/ros/jazzy/opt/gz_cmake_vendor:/home/ethan-lin/research_ws/install/robot_hardware_communication:/home/ethan-lin/research_ws/install/research_bot_teleop:/home/ethan-lin/research_ws/install/research_bot_navigation:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake --build /home/ethan-lin/research_ws/build/research_bot_bringup -- -j4 -l4
+[1.574s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoked command in '/home/ethan-lin/research_ws/build/research_bot_bringup' returned '0': CMAKE_PREFIX_PATH=/home/ethan-lin/research_ws/install/research_bot_description:/home/ethan-lin/research_ws/install/research_bot_bringup:/home/ethan-lin/research_ws/install/diffdrive_teensy:/home/ethan-lin/research_ws/install/config:/opt/ros/jazzy/opt/gz_sim_vendor:/opt/ros/jazzy/opt/gz_sensors_vendor:/opt/ros/jazzy/opt/gz_physics_vendor:/opt/ros/jazzy/opt/sdformat_vendor:/opt/ros/jazzy/opt/gz_gui_vendor:/opt/ros/jazzy/opt/gz_transport_vendor:/opt/ros/jazzy/opt/gz_rendering_vendor:/opt/ros/jazzy/opt/gz_plugin_vendor:/opt/ros/jazzy/opt/gz_fuel_tools_vendor:/opt/ros/jazzy/opt/gz_msgs_vendor:/opt/ros/jazzy/opt/gz_common_vendor:/opt/ros/jazzy/opt/gz_math_vendor:/opt/ros/jazzy/opt/gz_utils_vendor:/opt/ros/jazzy/opt/gz_tools_vendor:/opt/ros/jazzy/opt/gz_ogre_next_vendor:/opt/ros/jazzy/opt/gz_dartsim_vendor:/opt/ros/jazzy/opt/gz_cmake_vendor:/home/ethan-lin/research_ws/install/robot_hardware_communication:/home/ethan-lin/research_ws/install/research_bot_teleop:/home/ethan-lin/research_ws/install/research_bot_navigation:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake --build /home/ethan-lin/research_ws/build/research_bot_bringup -- -j4 -l4
+[1.576s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoking command in '/home/ethan-lin/research_ws/build/research_bot_bringup': CMAKE_PREFIX_PATH=/home/ethan-lin/research_ws/install/research_bot_description:/home/ethan-lin/research_ws/install/research_bot_bringup:/home/ethan-lin/research_ws/install/diffdrive_teensy:/home/ethan-lin/research_ws/install/config:/opt/ros/jazzy/opt/gz_sim_vendor:/opt/ros/jazzy/opt/gz_sensors_vendor:/opt/ros/jazzy/opt/gz_physics_vendor:/opt/ros/jazzy/opt/sdformat_vendor:/opt/ros/jazzy/opt/gz_gui_vendor:/opt/ros/jazzy/opt/gz_transport_vendor:/opt/ros/jazzy/opt/gz_rendering_vendor:/opt/ros/jazzy/opt/gz_plugin_vendor:/opt/ros/jazzy/opt/gz_fuel_tools_vendor:/opt/ros/jazzy/opt/gz_msgs_vendor:/opt/ros/jazzy/opt/gz_common_vendor:/opt/ros/jazzy/opt/gz_math_vendor:/opt/ros/jazzy/opt/gz_utils_vendor:/opt/ros/jazzy/opt/gz_tools_vendor:/opt/ros/jazzy/opt/gz_ogre_next_vendor:/opt/ros/jazzy/opt/gz_dartsim_vendor:/opt/ros/jazzy/opt/gz_cmake_vendor:/home/ethan-lin/research_ws/install/robot_hardware_communication:/home/ethan-lin/research_ws/install/research_bot_teleop:/home/ethan-lin/research_ws/install/research_bot_navigation:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake --install /home/ethan-lin/research_ws/build/research_bot_bringup
+[1.589s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoking command in '/home/ethan-lin/research_ws/src/research_bot_navigation': DEBUGINFOD_URLS=https://debuginfod.ubuntu.com PYTHONPATH=/home/ethan-lin/research_ws/build/research_bot_navigation/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/ethan-lin/research_ws/install/research_bot_navigation/lib/python3.12/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py egg_info --egg-base ../../build/research_bot_navigation build --build-base /home/ethan-lin/research_ws/build/research_bot_navigation/build install --record /home/ethan-lin/research_ws/build/research_bot_navigation/install.log --single-version-externally-managed install_data
+[1.601s] Level 1:colcon.colcon_core.environment:create_environment_scripts_only(research_bot_bringup)
+[1.601s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoked command in '/home/ethan-lin/research_ws/build/research_bot_bringup' returned '0': CMAKE_PREFIX_PATH=/home/ethan-lin/research_ws/install/research_bot_description:/home/ethan-lin/research_ws/install/research_bot_bringup:/home/ethan-lin/research_ws/install/diffdrive_teensy:/home/ethan-lin/research_ws/install/config:/opt/ros/jazzy/opt/gz_sim_vendor:/opt/ros/jazzy/opt/gz_sensors_vendor:/opt/ros/jazzy/opt/gz_physics_vendor:/opt/ros/jazzy/opt/sdformat_vendor:/opt/ros/jazzy/opt/gz_gui_vendor:/opt/ros/jazzy/opt/gz_transport_vendor:/opt/ros/jazzy/opt/gz_rendering_vendor:/opt/ros/jazzy/opt/gz_plugin_vendor:/opt/ros/jazzy/opt/gz_fuel_tools_vendor:/opt/ros/jazzy/opt/gz_msgs_vendor:/opt/ros/jazzy/opt/gz_common_vendor:/opt/ros/jazzy/opt/gz_math_vendor:/opt/ros/jazzy/opt/gz_utils_vendor:/opt/ros/jazzy/opt/gz_tools_vendor:/opt/ros/jazzy/opt/gz_ogre_next_vendor:/opt/ros/jazzy/opt/gz_dartsim_vendor:/opt/ros/jazzy/opt/gz_cmake_vendor:/home/ethan-lin/research_ws/install/robot_hardware_communication:/home/ethan-lin/research_ws/install/research_bot_teleop:/home/ethan-lin/research_ws/install/research_bot_navigation:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake --install /home/ethan-lin/research_ws/build/research_bot_bringup
+[1.601s] Level 1:colcon.colcon_core.environment:checking '/home/ethan-lin/research_ws/install/research_bot_bringup' for CMake module files
+[1.605s] Level 1:colcon.colcon_core.environment:checking '/home/ethan-lin/research_ws/install/research_bot_bringup' for CMake config files
+[1.605s] Level 1:colcon.colcon_core.shell:create_environment_hook('research_bot_bringup', 'cmake_prefix_path')
+[1.606s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/ethan-lin/research_ws/install/research_bot_bringup/share/research_bot_bringup/hook/cmake_prefix_path.ps1'
+[1.606s] INFO:colcon.colcon_core.shell:Creating environment descriptor '/home/ethan-lin/research_ws/install/research_bot_bringup/share/research_bot_bringup/hook/cmake_prefix_path.dsv'
+[1.609s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/ethan-lin/research_ws/install/research_bot_bringup/share/research_bot_bringup/hook/cmake_prefix_path.sh'
+[1.613s] Level 1:colcon.colcon_core.environment:checking '/home/ethan-lin/research_ws/install/research_bot_bringup/bin'
+[1.613s] Level 1:colcon.colcon_core.environment:checking '/home/ethan-lin/research_ws/install/research_bot_bringup/lib/pkgconfig/research_bot_bringup.pc'
+[1.614s] Level 1:colcon.colcon_core.environment:checking '/home/ethan-lin/research_ws/install/research_bot_bringup/lib/python3.12/site-packages'
+[1.614s] Level 1:colcon.colcon_core.environment:checking '/home/ethan-lin/research_ws/install/research_bot_bringup/bin'
+[1.614s] INFO:colcon.colcon_core.shell:Creating package script '/home/ethan-lin/research_ws/install/research_bot_bringup/share/research_bot_bringup/package.ps1'
+[1.615s] INFO:colcon.colcon_core.shell:Creating package descriptor '/home/ethan-lin/research_ws/install/research_bot_bringup/share/research_bot_bringup/package.dsv'
+[1.615s] INFO:colcon.colcon_core.shell:Creating package script '/home/ethan-lin/research_ws/install/research_bot_bringup/share/research_bot_bringup/package.sh'
+[1.617s] INFO:colcon.colcon_core.shell:Creating package script '/home/ethan-lin/research_ws/install/research_bot_bringup/share/research_bot_bringup/package.bash'
+[1.617s] INFO:colcon.colcon_core.shell:Creating package script '/home/ethan-lin/research_ws/install/research_bot_bringup/share/research_bot_bringup/package.zsh'
+[1.619s] Level 1:colcon.colcon_core.environment:create_file_with_runtime_dependencies(/home/ethan-lin/research_ws/install/research_bot_bringup/share/colcon-core/packages/research_bot_bringup)
+[1.620s] Level 1:colcon.colcon_core.environment:create_environment_scripts_only(research_bot_bringup)
+[1.620s] Level 1:colcon.colcon_core.environment:checking '/home/ethan-lin/research_ws/install/research_bot_bringup' for CMake module files
+[1.621s] Level 1:colcon.colcon_core.environment:checking '/home/ethan-lin/research_ws/install/research_bot_bringup' for CMake config files
+[1.621s] Level 1:colcon.colcon_core.shell:create_environment_hook('research_bot_bringup', 'cmake_prefix_path')
+[1.622s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/ethan-lin/research_ws/install/research_bot_bringup/share/research_bot_bringup/hook/cmake_prefix_path.ps1'
+[1.622s] INFO:colcon.colcon_core.shell:Creating environment descriptor '/home/ethan-lin/research_ws/install/research_bot_bringup/share/research_bot_bringup/hook/cmake_prefix_path.dsv'
+[1.623s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/ethan-lin/research_ws/install/research_bot_bringup/share/research_bot_bringup/hook/cmake_prefix_path.sh'
+[1.625s] Level 1:colcon.colcon_core.environment:checking '/home/ethan-lin/research_ws/install/research_bot_bringup/bin'
+[1.625s] Level 1:colcon.colcon_core.environment:checking '/home/ethan-lin/research_ws/install/research_bot_bringup/lib/pkgconfig/research_bot_bringup.pc'
+[1.625s] Level 1:colcon.colcon_core.environment:checking '/home/ethan-lin/research_ws/install/research_bot_bringup/lib/python3.12/site-packages'
+[1.626s] Level 1:colcon.colcon_core.environment:checking '/home/ethan-lin/research_ws/install/research_bot_bringup/bin'
+[1.626s] INFO:colcon.colcon_core.shell:Creating package script '/home/ethan-lin/research_ws/install/research_bot_bringup/share/research_bot_bringup/package.ps1'
+[1.627s] INFO:colcon.colcon_core.shell:Creating package descriptor '/home/ethan-lin/research_ws/install/research_bot_bringup/share/research_bot_bringup/package.dsv'
+[1.629s] INFO:colcon.colcon_core.shell:Creating package script '/home/ethan-lin/research_ws/install/research_bot_bringup/share/research_bot_bringup/package.sh'
+[1.630s] INFO:colcon.colcon_core.shell:Creating package script '/home/ethan-lin/research_ws/install/research_bot_bringup/share/research_bot_bringup/package.bash'
+[1.631s] INFO:colcon.colcon_core.shell:Creating package script '/home/ethan-lin/research_ws/install/research_bot_bringup/share/research_bot_bringup/package.zsh'
+[1.632s] Level 1:colcon.colcon_core.environment:create_file_with_runtime_dependencies(/home/ethan-lin/research_ws/install/research_bot_bringup/share/colcon-core/packages/research_bot_bringup)
+[2.563s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoking command in '/home/ethan-lin/research_ws/src/robot_hardware_communication': DEBUGINFOD_URLS=https://debuginfod.ubuntu.com PYTHONPATH=/home/ethan-lin/research_ws/build/robot_hardware_communication/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/ethan-lin/research_ws/install/robot_hardware_communication/lib/python3.12/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py egg_info --egg-base ../../build/robot_hardware_communication build --build-base /home/ethan-lin/research_ws/build/robot_hardware_communication/build install --record /home/ethan-lin/research_ws/build/robot_hardware_communication/install.log --single-version-externally-managed install_data
+[2.647s] Level 1:colcon.colcon_core.environment:checking '/home/ethan-lin/research_ws/install/research_bot_navigation' for CMake module files
+[2.648s] Level 1:colcon.colcon_core.environment:checking '/home/ethan-lin/research_ws/install/research_bot_navigation' for CMake config files
+[2.650s] Level 1:colcon.colcon_core.environment:checking '/home/ethan-lin/research_ws/install/research_bot_navigation/lib'
+[2.650s] Level 1:colcon.colcon_core.environment:checking '/home/ethan-lin/research_ws/install/research_bot_navigation/bin'
+[2.650s] Level 1:colcon.colcon_core.environment:checking '/home/ethan-lin/research_ws/install/research_bot_navigation/lib/pkgconfig/research_bot_navigation.pc'
+[2.651s] Level 1:colcon.colcon_core.environment:checking '/home/ethan-lin/research_ws/install/research_bot_navigation/lib/python3.12/site-packages'
+[2.651s] Level 1:colcon.colcon_core.shell:create_environment_hook('research_bot_navigation', 'pythonpath')
+[2.651s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/ethan-lin/research_ws/install/research_bot_navigation/share/research_bot_navigation/hook/pythonpath.ps1'
+[2.652s] INFO:colcon.colcon_core.shell:Creating environment descriptor '/home/ethan-lin/research_ws/install/research_bot_navigation/share/research_bot_navigation/hook/pythonpath.dsv'
+[2.652s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoked command in '/home/ethan-lin/research_ws/src/research_bot_navigation' returned '0': DEBUGINFOD_URLS=https://debuginfod.ubuntu.com PYTHONPATH=/home/ethan-lin/research_ws/build/research_bot_navigation/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/ethan-lin/research_ws/install/research_bot_navigation/lib/python3.12/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py egg_info --egg-base ../../build/research_bot_navigation build --build-base /home/ethan-lin/research_ws/build/research_bot_navigation/build install --record /home/ethan-lin/research_ws/build/research_bot_navigation/install.log --single-version-externally-managed install_data
+[2.653s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/ethan-lin/research_ws/install/research_bot_navigation/share/research_bot_navigation/hook/pythonpath.sh'
+[2.654s] Level 1:colcon.colcon_core.environment:checking '/home/ethan-lin/research_ws/install/research_bot_navigation/bin'
+[2.654s] Level 1:colcon.colcon_core.environment:create_environment_scripts_only(research_bot_navigation)
+[2.655s] INFO:colcon.colcon_core.shell:Creating package script '/home/ethan-lin/research_ws/install/research_bot_navigation/share/research_bot_navigation/package.ps1'
+[2.657s] INFO:colcon.colcon_core.shell:Creating package descriptor '/home/ethan-lin/research_ws/install/research_bot_navigation/share/research_bot_navigation/package.dsv'
+[2.659s] INFO:colcon.colcon_core.shell:Creating package script '/home/ethan-lin/research_ws/install/research_bot_navigation/share/research_bot_navigation/package.sh'
+[2.660s] INFO:colcon.colcon_core.shell:Creating package script '/home/ethan-lin/research_ws/install/research_bot_navigation/share/research_bot_navigation/package.bash'
+[2.661s] INFO:colcon.colcon_core.shell:Creating package script '/home/ethan-lin/research_ws/install/research_bot_navigation/share/research_bot_navigation/package.zsh'
+[2.662s] Level 1:colcon.colcon_core.environment:create_file_with_runtime_dependencies(/home/ethan-lin/research_ws/install/research_bot_navigation/share/colcon-core/packages/research_bot_navigation)
+[2.718s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoking command in '/home/ethan-lin/research_ws/src/research_bot_teleop': DEBUGINFOD_URLS=https://debuginfod.ubuntu.com PYTHONPATH=/home/ethan-lin/research_ws/build/research_bot_teleop/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/ethan-lin/research_ws/install/research_bot_teleop/lib/python3.12/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py egg_info --egg-base ../../build/research_bot_teleop build --build-base /home/ethan-lin/research_ws/build/research_bot_teleop/build install --record /home/ethan-lin/research_ws/build/research_bot_teleop/install.log --single-version-externally-managed install_data
+[3.570s] Level 1:colcon.colcon_core.environment:checking '/home/ethan-lin/research_ws/install/robot_hardware_communication' for CMake module files
+[3.571s] Level 1:colcon.colcon_core.environment:checking '/home/ethan-lin/research_ws/install/robot_hardware_communication' for CMake config files
+[3.572s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoked command in '/home/ethan-lin/research_ws/src/robot_hardware_communication' returned '0': DEBUGINFOD_URLS=https://debuginfod.ubuntu.com PYTHONPATH=/home/ethan-lin/research_ws/build/robot_hardware_communication/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/ethan-lin/research_ws/install/robot_hardware_communication/lib/python3.12/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py egg_info --egg-base ../../build/robot_hardware_communication build --build-base /home/ethan-lin/research_ws/build/robot_hardware_communication/build install --record /home/ethan-lin/research_ws/build/robot_hardware_communication/install.log --single-version-externally-managed install_data
+[3.572s] Level 1:colcon.colcon_core.environment:checking '/home/ethan-lin/research_ws/install/robot_hardware_communication/lib'
+[3.573s] Level 1:colcon.colcon_core.environment:checking '/home/ethan-lin/research_ws/install/robot_hardware_communication/bin'
+[3.573s] Level 1:colcon.colcon_core.environment:checking '/home/ethan-lin/research_ws/install/robot_hardware_communication/lib/pkgconfig/robot_hardware_communication.pc'
+[3.577s] Level 1:colcon.colcon_core.environment:checking '/home/ethan-lin/research_ws/install/robot_hardware_communication/lib/python3.12/site-packages'
+[3.577s] Level 1:colcon.colcon_core.shell:create_environment_hook('robot_hardware_communication', 'pythonpath')
+[3.578s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/ethan-lin/research_ws/install/robot_hardware_communication/share/robot_hardware_communication/hook/pythonpath.ps1'
+[3.579s] INFO:colcon.colcon_core.shell:Creating environment descriptor '/home/ethan-lin/research_ws/install/robot_hardware_communication/share/robot_hardware_communication/hook/pythonpath.dsv'
+[3.579s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/ethan-lin/research_ws/install/robot_hardware_communication/share/robot_hardware_communication/hook/pythonpath.sh'
+[3.580s] Level 1:colcon.colcon_core.environment:checking '/home/ethan-lin/research_ws/install/robot_hardware_communication/bin'
+[3.580s] Level 1:colcon.colcon_core.environment:create_environment_scripts_only(robot_hardware_communication)
+[3.581s] INFO:colcon.colcon_core.shell:Creating package script '/home/ethan-lin/research_ws/install/robot_hardware_communication/share/robot_hardware_communication/package.ps1'
+[3.581s] INFO:colcon.colcon_core.shell:Creating package descriptor '/home/ethan-lin/research_ws/install/robot_hardware_communication/share/robot_hardware_communication/package.dsv'
+[3.583s] INFO:colcon.colcon_core.shell:Creating package script '/home/ethan-lin/research_ws/install/robot_hardware_communication/share/robot_hardware_communication/package.sh'
+[3.583s] INFO:colcon.colcon_core.shell:Creating package script '/home/ethan-lin/research_ws/install/robot_hardware_communication/share/robot_hardware_communication/package.bash'
+[3.585s] INFO:colcon.colcon_core.shell:Creating package script '/home/ethan-lin/research_ws/install/robot_hardware_communication/share/robot_hardware_communication/package.zsh'
+[3.586s] Level 1:colcon.colcon_core.environment:create_file_with_runtime_dependencies(/home/ethan-lin/research_ws/install/robot_hardware_communication/share/colcon-core/packages/robot_hardware_communication)
+[3.815s] Level 1:colcon.colcon_core.environment:checking '/home/ethan-lin/research_ws/install/research_bot_teleop' for CMake module files
+[3.816s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoked command in '/home/ethan-lin/research_ws/src/research_bot_teleop' returned '0': DEBUGINFOD_URLS=https://debuginfod.ubuntu.com PYTHONPATH=/home/ethan-lin/research_ws/build/research_bot_teleop/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/ethan-lin/research_ws/install/research_bot_teleop/lib/python3.12/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py egg_info --egg-base ../../build/research_bot_teleop build --build-base /home/ethan-lin/research_ws/build/research_bot_teleop/build install --record /home/ethan-lin/research_ws/build/research_bot_teleop/install.log --single-version-externally-managed install_data
+[3.817s] Level 1:colcon.colcon_core.environment:checking '/home/ethan-lin/research_ws/install/research_bot_teleop' for CMake config files
+[3.818s] Level 1:colcon.colcon_core.environment:checking '/home/ethan-lin/research_ws/install/research_bot_teleop/lib'
+[3.818s] Level 1:colcon.colcon_core.environment:checking '/home/ethan-lin/research_ws/install/research_bot_teleop/bin'
+[3.818s] Level 1:colcon.colcon_core.environment:checking '/home/ethan-lin/research_ws/install/research_bot_teleop/lib/pkgconfig/research_bot_teleop.pc'
+[3.818s] Level 1:colcon.colcon_core.environment:checking '/home/ethan-lin/research_ws/install/research_bot_teleop/lib/python3.12/site-packages'
+[3.819s] Level 1:colcon.colcon_core.shell:create_environment_hook('research_bot_teleop', 'pythonpath')
+[3.819s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/ethan-lin/research_ws/install/research_bot_teleop/share/research_bot_teleop/hook/pythonpath.ps1'
+[3.820s] INFO:colcon.colcon_core.shell:Creating environment descriptor '/home/ethan-lin/research_ws/install/research_bot_teleop/share/research_bot_teleop/hook/pythonpath.dsv'
+[3.821s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/ethan-lin/research_ws/install/research_bot_teleop/share/research_bot_teleop/hook/pythonpath.sh'
+[3.822s] Level 1:colcon.colcon_core.environment:checking '/home/ethan-lin/research_ws/install/research_bot_teleop/bin'
+[3.823s] Level 1:colcon.colcon_core.environment:create_environment_scripts_only(research_bot_teleop)
+[3.823s] INFO:colcon.colcon_core.shell:Creating package script '/home/ethan-lin/research_ws/install/research_bot_teleop/share/research_bot_teleop/package.ps1'
+[3.824s] INFO:colcon.colcon_core.shell:Creating package descriptor '/home/ethan-lin/research_ws/install/research_bot_teleop/share/research_bot_teleop/package.dsv'
+[3.825s] INFO:colcon.colcon_core.shell:Creating package script '/home/ethan-lin/research_ws/install/research_bot_teleop/share/research_bot_teleop/package.sh'
+[3.826s] INFO:colcon.colcon_core.shell:Creating package script '/home/ethan-lin/research_ws/install/research_bot_teleop/share/research_bot_teleop/package.bash'
+[3.828s] INFO:colcon.colcon_core.shell:Creating package script '/home/ethan-lin/research_ws/install/research_bot_teleop/share/research_bot_teleop/package.zsh'
+[3.830s] Level 1:colcon.colcon_core.environment:create_file_with_runtime_dependencies(/home/ethan-lin/research_ws/install/research_bot_teleop/share/colcon-core/packages/research_bot_teleop)
+[3.831s] DEBUG:colcon.colcon_parallel_executor.executor.parallel:closing loop
+[3.831s] DEBUG:colcon.colcon_parallel_executor.executor.parallel:loop closed
+[3.831s] DEBUG:colcon.colcon_parallel_executor.executor.parallel:run_until_complete finished with '0'
+[3.832s] DEBUG:colcon.colcon_core.event_reactor:joining thread
+[3.846s] INFO:colcon.colcon_core.plugin_system:Skipping extension 'colcon_notification.desktop_notification.terminal_notifier': Not used on non-Darwin systems
+[3.846s] INFO:colcon.colcon_core.plugin_system:Skipping extension 'colcon_notification.desktop_notification.win32': Not used on non-Windows systems
+[3.846s] INFO:colcon.colcon_notification.desktop_notification:Sending desktop notification using 'notify2'
+[3.900s] DEBUG:colcon.colcon_core.event_reactor:joined thread
+[3.901s] INFO:colcon.colcon_core.shell:Creating prefix script '/home/ethan-lin/research_ws/install/local_setup.ps1'
+[3.904s] INFO:colcon.colcon_core.shell:Creating prefix util module '/home/ethan-lin/research_ws/install/_local_setup_util_ps1.py'
+[3.907s] INFO:colcon.colcon_core.shell:Creating prefix chain script '/home/ethan-lin/research_ws/install/setup.ps1'
+[3.910s] INFO:colcon.colcon_core.shell:Creating prefix script '/home/ethan-lin/research_ws/install/local_setup.sh'
+[3.912s] INFO:colcon.colcon_core.shell:Creating prefix util module '/home/ethan-lin/research_ws/install/_local_setup_util_sh.py'
+[3.913s] INFO:colcon.colcon_core.shell:Creating prefix chain script '/home/ethan-lin/research_ws/install/setup.sh'
+[3.915s] INFO:colcon.colcon_core.shell:Creating prefix script '/home/ethan-lin/research_ws/install/local_setup.bash'
+[3.917s] INFO:colcon.colcon_core.shell:Creating prefix chain script '/home/ethan-lin/research_ws/install/setup.bash'
+[3.920s] INFO:colcon.colcon_core.shell:Creating prefix script '/home/ethan-lin/research_ws/install/local_setup.zsh'
+[3.922s] INFO:colcon.colcon_core.shell:Creating prefix chain script '/home/ethan-lin/research_ws/install/setup.zsh'

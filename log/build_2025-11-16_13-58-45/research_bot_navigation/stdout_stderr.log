@@ -1,0 +1,38 @@
+running egg_info
+writing ../../build/research_bot_navigation/research_bot_navigation.egg-info/PKG-INFO
+writing dependency_links to ../../build/research_bot_navigation/research_bot_navigation.egg-info/dependency_links.txt
+writing entry points to ../../build/research_bot_navigation/research_bot_navigation.egg-info/entry_points.txt
+writing requirements to ../../build/research_bot_navigation/research_bot_navigation.egg-info/requires.txt
+writing top-level names to ../../build/research_bot_navigation/research_bot_navigation.egg-info/top_level.txt
+reading manifest file '../../build/research_bot_navigation/research_bot_navigation.egg-info/SOURCES.txt'
+writing manifest file '../../build/research_bot_navigation/research_bot_navigation.egg-info/SOURCES.txt'
+running build
+running build_py
+copying research_bot_navigation/astar_path_planner.py -> /home/ethan-lin/research_ws/build/research_bot_navigation/build/lib/research_bot_navigation
+copying research_bot_navigation/astar_inflated_distance_heuristic_path_planner.py -> /home/ethan-lin/research_ws/build/research_bot_navigation/build/lib/research_bot_navigation
+copying research_bot_navigation/astar_inflated_path_planner.py -> /home/ethan-lin/research_ws/build/research_bot_navigation/build/lib/research_bot_navigation
+copying research_bot_navigation/pure_pursuit_path_follower.py -> /home/ethan-lin/research_ws/build/research_bot_navigation/build/lib/research_bot_navigation
+running install
+running install_lib
+copying /home/ethan-lin/research_ws/build/research_bot_navigation/build/lib/research_bot_navigation/astar_path_planner.py -> /home/ethan-lin/research_ws/install/research_bot_navigation/lib/python3.12/site-packages/research_bot_navigation
+copying /home/ethan-lin/research_ws/build/research_bot_navigation/build/lib/research_bot_navigation/astar_inflated_distance_heuristic_path_planner.py -> /home/ethan-lin/research_ws/install/research_bot_navigation/lib/python3.12/site-packages/research_bot_navigation
+copying /home/ethan-lin/research_ws/build/research_bot_navigation/build/lib/research_bot_navigation/astar_inflated_path_planner.py -> /home/ethan-lin/research_ws/install/research_bot_navigation/lib/python3.12/site-packages/research_bot_navigation
+copying /home/ethan-lin/research_ws/build/research_bot_navigation/build/lib/research_bot_navigation/pure_pursuit_path_follower.py -> /home/ethan-lin/research_ws/install/research_bot_navigation/lib/python3.12/site-packages/research_bot_navigation
+byte-compiling /home/ethan-lin/research_ws/install/research_bot_navigation/lib/python3.12/site-packages/research_bot_navigation/astar_path_planner.py to astar_path_planner.cpython-312.pyc
+byte-compiling /home/ethan-lin/research_ws/install/research_bot_navigation/lib/python3.12/site-packages/research_bot_navigation/astar_inflated_distance_heuristic_path_planner.py to astar_inflated_distance_heuristic_path_planner.cpython-312.pyc
+byte-compiling /home/ethan-lin/research_ws/install/research_bot_navigation/lib/python3.12/site-packages/research_bot_navigation/astar_inflated_path_planner.py to astar_inflated_path_planner.cpython-312.pyc
+byte-compiling /home/ethan-lin/research_ws/install/research_bot_navigation/lib/python3.12/site-packages/research_bot_navigation/pure_pursuit_path_follower.py to pure_pursuit_path_follower.cpython-312.pyc
+running install_data
+running install_egg_info
+removing '/home/ethan-lin/research_ws/install/research_bot_navigation/lib/python3.12/site-packages/research_bot_navigation-0.0.0-py3.12.egg-info' (and everything under it)
+Copying ../../build/research_bot_navigation/research_bot_navigation.egg-info to /home/ethan-lin/research_ws/install/research_bot_navigation/lib/python3.12/site-packages/research_bot_navigation-0.0.0-py3.12.egg-info
+running install_scripts
+Installing astar_inflated_distance_heuristic_path_planner script to /home/ethan-lin/research_ws/install/research_bot_navigation/lib/research_bot_navigation
+Installing astar_inflated_path_planner script to /home/ethan-lin/research_ws/install/research_bot_navigation/lib/research_bot_navigation
+Installing astar_inflated_smoothed_path_planner script to /home/ethan-lin/research_ws/install/research_bot_navigation/lib/research_bot_navigation
+Installing astar_path_planner script to /home/ethan-lin/research_ws/install/research_bot_navigation/lib/research_bot_navigation
+Installing astar_with_metrics script to /home/ethan-lin/research_ws/install/research_bot_navigation/lib/research_bot_navigation
+Installing improved_astar_with_metrics script to /home/ethan-lin/research_ws/install/research_bot_navigation/lib/research_bot_navigation
+Installing pure_pursuit_path_follower script to /home/ethan-lin/research_ws/install/research_bot_navigation/lib/research_bot_navigation
+Installing research_bot_navigation_node script to /home/ethan-lin/research_ws/install/research_bot_navigation/lib/research_bot_navigation
+writing list of installed files to '/home/ethan-lin/research_ws/build/research_bot_navigation/install.log'

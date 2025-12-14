@@ -1,0 +1,14 @@
+{
+    "python.autoComplete.extraPaths": [
+        "/home/ethan-lin/research_ws/install/robot_hardware_communication/lib/python3.12/site-packages",
+        "/home/ethan-lin/research_ws/install/research_bot_teleop/lib/python3.12/site-packages",
+        "/home/ethan-lin/research_ws/install/research_bot_navigation/lib/python3.12/site-packages",
+        "/opt/ros/jazzy/lib/python3.12/site-packages"
+    ],
+    "python.analysis.extraPaths": [
+        "/home/ethan-lin/research_ws/install/robot_hardware_communication/lib/python3.12/site-packages",
+        "/home/ethan-lin/research_ws/install/research_bot_teleop/lib/python3.12/site-packages",
+        "/home/ethan-lin/research_ws/install/research_bot_navigation/lib/python3.12/site-packages",
+        "/opt/ros/jazzy/lib/python3.12/site-packages"
+    ]
+}

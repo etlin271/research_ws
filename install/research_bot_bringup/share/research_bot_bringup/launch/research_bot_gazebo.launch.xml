@@ -1,0 +1,41 @@
+<launch>
+    <!-- Define paths -->
+    <let name="urdf_path"
+         value="$(find-pkg-share research_bot_description)/urdf/research_project.urdf.xacro" />
+    <let name="gazebo_config_path" 
+         value="$(find-pkg-share config)/gz_bridge/gz_bridge.yaml" />
+    <let name="rviz_config_path"
+         value="$(find-pkg-share research_bot_description)/rviz/urdf_config.rviz" />
+    <let name="world_path"
+         value="$(find-pkg-share research_bot_bringup)/worlds/obstacles.world" />
+
+    <!-- Robot State Publisher -->
+    <node pkg="robot_state_publisher" exec="robot_state_publisher">
+        <param name="robot_description"
+               value="$(command 'xacro $(var urdf_path)')" />
+        <param name="use_sim_time" value="true" />
+    </node>
+
+    <!-- ROS-Gazebo Bridge -->
+    <node pkg="ros_gz_bridge" exec="parameter_bridge" output="screen">
+        <param name="config_file"
+               value="$(var gazebo_config_path)" />
+        <param name="use_sim_time" value="true" />
+    </node>
+
+    <!-- Gazebo Sim -->
+    <include file="$(find-pkg-share ros_gz_sim)/launch/gz_sim.launch.py">
+        <arg name="gz_args" value="$(var world_path) -r" />
+    </include>
+
+    <!-- Spawn the robot -->
+    <node pkg="ros_gz_sim" exec="create" args="-topic robot_description">
+        <param name="use_sim_time" value="true" />
+        <param name="delay" value="5.0" />
+    </node>
+
+    <!-- RViz -->
+    <node pkg="rviz2" exec="rviz2" args="-d $(var rviz_config_path)">
+        <param name="use_sim_time" value="true" />
+    </node>
+</launch>

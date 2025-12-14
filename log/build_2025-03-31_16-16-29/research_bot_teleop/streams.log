@@ -1,0 +1,37 @@
+[2.957s] Invoking command in '/home/ethan-lin/research_ws/src/research_bot_teleop': DEBUGINFOD_URLS=https://debuginfod.ubuntu.com PYTHONPATH=/home/ethan-lin/research_ws/build/research_bot_teleop/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/ethan-lin/research_ws/install/research_bot_teleop/lib/python3.12/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py egg_info --egg-base ../../build/research_bot_teleop build --build-base /home/ethan-lin/research_ws/build/research_bot_teleop/build install --record /home/ethan-lin/research_ws/build/research_bot_teleop/install.log --single-version-externally-managed install_data
+[3.620s] running egg_info
+[3.621s] creating ../../build/research_bot_teleop/research_bot_teleop.egg-info
+[3.679s] writing ../../build/research_bot_teleop/research_bot_teleop.egg-info/PKG-INFO
+[3.679s] writing dependency_links to ../../build/research_bot_teleop/research_bot_teleop.egg-info/dependency_links.txt
+[3.679s] writing entry points to ../../build/research_bot_teleop/research_bot_teleop.egg-info/entry_points.txt
+[3.679s] writing requirements to ../../build/research_bot_teleop/research_bot_teleop.egg-info/requires.txt
+[3.684s] writing top-level names to ../../build/research_bot_teleop/research_bot_teleop.egg-info/top_level.txt
+[3.684s] writing manifest file '../../build/research_bot_teleop/research_bot_teleop.egg-info/SOURCES.txt'
+[3.767s] reading manifest file '../../build/research_bot_teleop/research_bot_teleop.egg-info/SOURCES.txt'
+[3.769s] writing manifest file '../../build/research_bot_teleop/research_bot_teleop.egg-info/SOURCES.txt'
+[3.769s] running build
+[3.773s] running build_py
+[3.773s] creating /home/ethan-lin/research_ws/build/research_bot_teleop/build
+[3.773s] creating /home/ethan-lin/research_ws/build/research_bot_teleop/build/lib
+[3.773s] creating /home/ethan-lin/research_ws/build/research_bot_teleop/build/lib/research_bot_teleop
+[3.773s] copying research_bot_teleop/__init__.py -> /home/ethan-lin/research_ws/build/research_bot_teleop/build/lib/research_bot_teleop
+[3.773s] copying research_bot_teleop/research_bot_teleop.py -> /home/ethan-lin/research_ws/build/research_bot_teleop/build/lib/research_bot_teleop
+[3.773s] running install
+[3.782s] running install_lib
+[3.846s] creating /home/ethan-lin/research_ws/install/research_bot_teleop/lib/python3.12/site-packages/research_bot_teleop
+[3.847s] copying /home/ethan-lin/research_ws/build/research_bot_teleop/build/lib/research_bot_teleop/__init__.py -> /home/ethan-lin/research_ws/install/research_bot_teleop/lib/python3.12/site-packages/research_bot_teleop
+[3.847s] copying /home/ethan-lin/research_ws/build/research_bot_teleop/build/lib/research_bot_teleop/research_bot_teleop.py -> /home/ethan-lin/research_ws/install/research_bot_teleop/lib/python3.12/site-packages/research_bot_teleop
+[3.848s] byte-compiling /home/ethan-lin/research_ws/install/research_bot_teleop/lib/python3.12/site-packages/research_bot_teleop/__init__.py to __init__.cpython-312.pyc
+[3.849s] byte-compiling /home/ethan-lin/research_ws/install/research_bot_teleop/lib/python3.12/site-packages/research_bot_teleop/research_bot_teleop.py to research_bot_teleop.cpython-312.pyc
+[3.850s] running install_data
+[3.852s] creating /home/ethan-lin/research_ws/install/research_bot_teleop/share/ament_index
+[3.852s] creating /home/ethan-lin/research_ws/install/research_bot_teleop/share/ament_index/resource_index
+[3.854s] creating /home/ethan-lin/research_ws/install/research_bot_teleop/share/ament_index/resource_index/packages
+[3.854s] copying resource/research_bot_teleop -> /home/ethan-lin/research_ws/install/research_bot_teleop/share/ament_index/resource_index/packages
+[3.854s] copying package.xml -> /home/ethan-lin/research_ws/install/research_bot_teleop/share/research_bot_teleop
+[3.854s] running install_egg_info
+[3.914s] Copying ../../build/research_bot_teleop/research_bot_teleop.egg-info to /home/ethan-lin/research_ws/install/research_bot_teleop/lib/python3.12/site-packages/research_bot_teleop-0.0.0-py3.12.egg-info
+[3.915s] running install_scripts
+[4.230s] Installing research_bot_teleop script to /home/ethan-lin/research_ws/install/research_bot_teleop/lib/research_bot_teleop
+[4.234s] writing list of installed files to '/home/ethan-lin/research_ws/build/research_bot_teleop/install.log'
+[4.281s] Invoked command in '/home/ethan-lin/research_ws/src/research_bot_teleop' returned '0': DEBUGINFOD_URLS=https://debuginfod.ubuntu.com PYTHONPATH=/home/ethan-lin/research_ws/build/research_bot_teleop/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/ethan-lin/research_ws/install/research_bot_teleop/lib/python3.12/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py egg_info --egg-base ../../build/research_bot_teleop build --build-base /home/ethan-lin/research_ws/build/research_bot_teleop/build install --record /home/ethan-lin/research_ws/build/research_bot_teleop/install.log --single-version-externally-managed install_data

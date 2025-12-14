@@ -1,0 +1,3 @@
+source;share/diffdrive_teensy/environment/ament_prefix_path.sh
+source;share/diffdrive_teensy/environment/library_path.sh
+source;share/diffdrive_teensy/environment/path.sh

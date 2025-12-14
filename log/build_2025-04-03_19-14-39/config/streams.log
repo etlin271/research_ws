@@ -1,0 +1,28 @@
+[0.026s] Invoking command in '/home/ethan-lin/research_ws/build/config': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/ethan-lin/research_ws/install/robot_hardware_communication:/home/ethan-lin/research_ws/install/research_bot_teleop:/home/ethan-lin/research_ws/install/research_bot_navigation:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake --build /home/ethan-lin/research_ws/build/config -- -j4 -l4
+[0.347s] Invoked command in '/home/ethan-lin/research_ws/build/config' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/ethan-lin/research_ws/install/robot_hardware_communication:/home/ethan-lin/research_ws/install/research_bot_teleop:/home/ethan-lin/research_ws/install/research_bot_navigation:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake --build /home/ethan-lin/research_ws/build/config -- -j4 -l4
+[0.348s] Invoking command in '/home/ethan-lin/research_ws/build/config': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/ethan-lin/research_ws/install/robot_hardware_communication:/home/ethan-lin/research_ws/install/research_bot_teleop:/home/ethan-lin/research_ws/install/research_bot_navigation:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake --install /home/ethan-lin/research_ws/build/config
+[0.371s] -- Install configuration: ""
+[0.371s] -- Up-to-date: /home/ethan-lin/research_ws/install/config/share/config/gz_bridge
+[0.371s] -- Up-to-date: /home/ethan-lin/research_ws/install/config/share/config/gz_bridge/gz_bridge.yaml
+[0.371s] -- Up-to-date: /home/ethan-lin/research_ws/install/config/share/config/slam
+[0.371s] -- Up-to-date: /home/ethan-lin/research_ws/install/config/share/config/slam/mapper_params_online_async.yaml
+[0.372s] -- Up-to-date: /home/ethan-lin/research_ws/install/config/share/config/amcl
+[0.372s] -- Up-to-date: /home/ethan-lin/research_ws/install/config/share/config/amcl/amcl_params.yaml
+[0.372s] -- Up-to-date: /home/ethan-lin/research_ws/install/config/share/config/controllers
+[0.372s] -- Up-to-date: /home/ethan-lin/research_ws/install/config/share/config/controllers/my_controllers.yaml
+[0.373s] -- Up-to-date: /home/ethan-lin/research_ws/install/config/share/ament_index/resource_index/package_run_dependencies/config
+[0.373s] -- Up-to-date: /home/ethan-lin/research_ws/install/config/share/ament_index/resource_index/parent_prefix_path/config
+[0.373s] -- Up-to-date: /home/ethan-lin/research_ws/install/config/share/config/environment/ament_prefix_path.sh
+[0.373s] -- Up-to-date: /home/ethan-lin/research_ws/install/config/share/config/environment/ament_prefix_path.dsv
+[0.373s] -- Up-to-date: /home/ethan-lin/research_ws/install/config/share/config/environment/path.sh
+[0.373s] -- Up-to-date: /home/ethan-lin/research_ws/install/config/share/config/environment/path.dsv
+[0.374s] -- Up-to-date: /home/ethan-lin/research_ws/install/config/share/config/local_setup.bash
+[0.374s] -- Up-to-date: /home/ethan-lin/research_ws/install/config/share/config/local_setup.sh
+[0.374s] -- Up-to-date: /home/ethan-lin/research_ws/install/config/share/config/local_setup.zsh
+[0.374s] -- Up-to-date: /home/ethan-lin/research_ws/install/config/share/config/local_setup.dsv
+[0.374s] -- Installing: /home/ethan-lin/research_ws/install/config/share/config/package.dsv
+[0.374s] -- Up-to-date: /home/ethan-lin/research_ws/install/config/share/ament_index/resource_index/packages/config
+[0.375s] -- Up-to-date: /home/ethan-lin/research_ws/install/config/share/config/cmake/configConfig.cmake
+[0.375s] -- Up-to-date: /home/ethan-lin/research_ws/install/config/share/config/cmake/configConfig-version.cmake
+[0.375s] -- Up-to-date: /home/ethan-lin/research_ws/install/config/share/config/package.xml
+[0.407s] Invoked command in '/home/ethan-lin/research_ws/build/config' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/ethan-lin/research_ws/install/robot_hardware_communication:/home/ethan-lin/research_ws/install/research_bot_teleop:/home/ethan-lin/research_ws/install/research_bot_navigation:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake --install /home/ethan-lin/research_ws/build/config
