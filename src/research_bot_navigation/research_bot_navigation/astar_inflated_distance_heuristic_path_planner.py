@@ -89,7 +89,7 @@ class AstarInflatedDistanceHeuristicPathPlanner(Node):
         self.map_origin = None
         
         self.inflation_radius = 7
-        self.obstacle_penalty_factor = 2.0
+        self.obstacle_penalty_factor = 3.0
         
         self.get_logger().info('A* inflated path planner node has started')
 

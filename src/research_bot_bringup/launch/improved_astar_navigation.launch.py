@@ -31,6 +31,53 @@ def generate_launch_description():
         ]
     )
 
+    # Local Avoidance Node
+    local_avoidance = Node(
+        package='research_bot_navigation',
+        executable='local_avoidance',       
+        name='local_avoidance',
+        parameters=[
+            {'use_sim_time': True},
+            # override defaults here if you want
+            # {'max_linear_speed': 0.5},
+            # {'lookahead_distance': 0.7},
+        ],
+        output='screen'
+    )
+
+    vfh_local_avoidance = Node(
+        package='research_bot_navigation',
+        executable='vfh_local_avoidance',       
+        name='vfh_local_avoidance',
+        parameters=[
+            {'use_sim_time': True},
+            # override defaults here if you want
+            # {'max_linear_speed': 0.5},
+            # {'lookahead_distance': 0.7},
+        ],
+        output='screen'
+    )
+
+    vfh_local_avoidance_two = Node(
+        package='research_bot_navigation',
+        executable='vfh_controller',       
+        name='vfh_local_avoidance_two',
+        parameters=[
+            {'use_sim_time': True},
+        ],
+        output='screen'
+    )
+
+    apf_controller = Node(
+        package='research_bot_navigation',
+        executable='apf_controller',       
+        name='apf_controller',
+        parameters=[
+            {'use_sim_time': True},
+        ],
+        output='screen'
+    )
+
     # RViz2
     rviz_node = Node(
         package='rviz2',
@@ -43,5 +90,8 @@ def generate_launch_description():
         DeclareLaunchArgument('rviz_config_path', default_value=rviz_config_path),
         astar_planner_node,
         pure_pursuit_node,
+        # local_avoidance,
+        # vfh_local_avoidance,
+        apf_controller,
         rviz_node
     ])

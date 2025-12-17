@@ -1,5 +1,4 @@
 #!/usr/bin/env python3
-
 import rclpy
 from rclpy.node import Node
 from geometry_msgs.msg import PoseWithCovarianceStamped, Twist, Point
@@ -11,34 +10,50 @@ import math
 class PurePursuitFollowerNode(Node):
     def __init__(self):
         super().__init__('pure_pursuit_follower')
-        
-        self.declare_parameter('path_topic', '/planned_path')  # Default to inflated path
-        # self.declare_parameter('path_topic', 'smoothed_path')
+
+        self.declare_parameter('path_topic', '/planned_path')
         path_topic = self.get_parameter('path_topic').get_parameter_value().string_value
-        
-        amcl_qos = QoSProfile(reliability=QoSReliabilityPolicy.RELIABLE, history=QoSHistoryPolicy.KEEP_LAST, depth=10, durability=QoSDurabilityPolicy.TRANSIENT_LOCAL)
-        path_qos = QoSProfile(reliability=QoSReliabilityPolicy.RELIABLE, history=QoSHistoryPolicy.KEEP_LAST, depth=10, durability=QoSDurabilityPolicy.VOLATILE)
-        
+
+        amcl_qos = QoSProfile(
+            reliability=QoSReliabilityPolicy.RELIABLE,
+            history=QoSHistoryPolicy.KEEP_LAST,
+            depth=10,
+            durability=QoSDurabilityPolicy.TRANSIENT_LOCAL
+        )
+        path_qos = QoSProfile(
+            reliability=QoSReliabilityPolicy.RELIABLE,
+            history=QoSHistoryPolicy.KEEP_LAST,
+            depth=10,
+            durability=QoSDurabilityPolicy.VOLATILE
+        )
+
+        # Subscriptions
         self.amcl_sub = self.create_subscription(PoseWithCovarianceStamped, '/amcl_pose', self.amcl_callback, amcl_qos)
         self.path_sub = self.create_subscription(Path, path_topic, self.path_callback, path_qos)
-        self.cmd_vel_pub = self.create_publisher(Twist, '/cmd_vel', 10)
-        
-        # Publisher for look-ahead point marker
+
+        # Publishers
+        # We now publish DESIRED velocity (not final cmd_vel)
+        self.desired_vel_pub = self.create_publisher(Twist, '/desired_vel', 10)
+        self.cmd_vel_pub = self.create_publisher(Twist, '/cmd_vel', 10)  # Keep for debugging if needed
+
+        # Look-ahead point visualization
         self.lookahead_marker_pub = self.create_publisher(Marker, '/lookahead_point', 10)
-        
+
         self.current_pose = None
         self.path = []
-        self.lookahead_distance = 0.25
-        self.linear_speed = 0.4
-        self.max_angular_speed = 1.0
-        
+        self.lookahead_distance = 0.5 # 0.25 for real   # meters
+        self.linear_speed = 0.4          # m/s
+        self.max_angular_speed = 1.0     # rad/s
+
         self.timer = self.create_timer(0.1, self.pure_pursuit_callback)
-        self.get_logger().info(f'Pure Pursuit Follower Node started, following {path_topic}')
+        self.get_logger().info(f'Pure Pursuit Follower started → publishing to /desired_vel')
 
     def amcl_callback(self, msg):
         self.current_pose = msg.pose.pose
 
     def path_callback(self, msg):
+        if len(msg.poses) == 0:
+            return
         self.path = [(pose.pose.position.x, pose.pose.position.y) for pose in msg.poses]
         self.get_logger().info(f'Received new path with {len(self.path)} waypoints')
 
@@ -54,16 +69,11 @@ class PurePursuitFollowerNode(Node):
         marker.pose.position.y = lookahead_point[1]
         marker.pose.position.z = 0.0
         marker.pose.orientation.w = 1.0
-        marker.scale.x = 0.1  # 10cm sphere
-        marker.scale.y = 0.1
-        marker.scale.z = 0.1
-        marker.color.r = 0.0
-        marker.color.g = 1.0  # Green
-        marker.color.b = 0.0
-        marker.color.a = 1.0  # Opaque
-        marker.lifetime = rclpy.duration.Duration(seconds=0.2).to_msg()  # 0.2s lifetime
+        marker.scale.x = marker.scale.y = marker.scale.z = 0.1
+        marker.color.g = 1.0
+        marker.color.a = 1.0
+        marker.lifetime = rclpy.duration.Duration(seconds=0.2).to_msg()
         self.lookahead_marker_pub.publish(marker)
-        self.get_logger().debug(f'Look-ahead point: ({lookahead_point[0]:.2f}, {lookahead_point[1]:.2f})')
 
     def pure_pursuit_callback(self):
         if not self.path or self.current_pose is None:
@@ -72,54 +82,61 @@ class PurePursuitFollowerNode(Node):
         curr_x = self.current_pose.position.x
         curr_y = self.current_pose.position.y
 
-        # Find the closest point on the path to the current position
+        # Find closest point on path
         closest_dist = float('inf')
         closest_idx = 0
-        for i in range(len(self.path)):
-            x, y = self.path[i]
-            dist = math.sqrt((curr_x - x)**2 + (curr_y - y)**2)
+        for i, (x, y) in enumerate(self.path):
+            dist = math.hypot(curr_x - x, curr_y - y)
             if dist < closest_dist:
                 closest_dist = dist
                 closest_idx = i
 
-        # Look for a point at least lookahead_distance away, but don't wrap around
+        # Find lookahead point
         lookahead_point = None
         for i in range(closest_idx, len(self.path)):
             x, y = self.path[i]
-            dist = math.sqrt((curr_x - x)**2 + (curr_y - y)**2)
+            dist = math.hypot(curr_x - x, curr_y - y)
             if dist >= self.lookahead_distance:
                 lookahead_point = (x, y)
                 break
-        
-        # If no point is found at or beyond lookahead_distance, use the last point
+
         if lookahead_point is None:
             lookahead_point = self.path[-1]
-            self.get_logger().debug('Look-ahead point set to end of path')
 
-        # Publish look-ahead point marker
         self.publish_lookahead_marker(lookahead_point)
 
+        # Compute steering
         delta_x = lookahead_point[0] - curr_x
         delta_y = lookahead_point[1] - curr_y
         target_angle = math.atan2(delta_y, delta_x)
 
+        # Current yaw
         qw = self.current_pose.orientation.w
         qz = self.current_pose.orientation.z
-        current_angle = 2 * math.atan2(qz, qw)
-        angle_error = math.atan2(math.sin(target_angle - current_angle), math.cos(target_angle - current_angle))
+        current_yaw = 2 * math.atan2(qz, qw)
 
-        cmd_vel = Twist()
-        cmd_vel.linear.x = self.linear_speed
-        cmd_vel.angular.z = min(self.max_angular_speed, max(-self.max_angular_speed, angle_error * 4.0))
+        angle_error = math.atan2(math.sin(target_angle - current_yaw),
+                                math.cos(target_angle - current_yaw))
 
-        goal_dist = math.sqrt((curr_x - self.path[-1][0])**2 + (curr_y - self.path[-1][1])**2)
-        if goal_dist < 0.1:
-            cmd_vel.linear.x = 0.0
-            cmd_vel.angular.z = 0.0
-            self.path = []
-            self.get_logger().info('Goal reached!')
+        # Create desired twist
+        desired_twist = Twist()
+        desired_twist.linear.x = self.linear_speed
+        desired_twist.angular.z = max(-self.max_angular_speed,
+                                     min(self.max_angular_speed, angle_error * 4.0))
 
-        self.cmd_vel_pub.publish(cmd_vel)
+        # Check if goal reached
+        goal_dist = math.hypot(curr_x - self.path[-1][0], curr_y - self.path[-1][1])
+        if goal_dist < 0.3:
+            desired_twist.linear.x = 0.0
+            desired_twist.angular.z = 0.0
+            self.path = []  # Clear path
+            self.get_logger().info('Goal reached! Stopping.')
+
+        # Publish desired velocity (for local avoidance to use)
+        self.desired_vel_pub.publish(desired_twist)
+
+        # Optional: publish directly for debugging (comment out in production)
+        # self.cmd_vel_pub.publish(desired_twist)
 
 def main(args=None):
     rclpy.init(args=args)
