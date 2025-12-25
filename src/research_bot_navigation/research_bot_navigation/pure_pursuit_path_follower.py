@@ -13,11 +13,11 @@ class PurePursuitFollowerNode(Node):
         super().__init__('pure_pursuit_follower')
         
         # Declare parameter for path topic
-        self.declare_parameter('path_topic', 'smoothed_path')
+        self.declare_parameter('path_topic', 'planned_path')
         path_topic = self.get_parameter('path_topic').get_parameter_value().string_value
         
         # Declare parameter for cmd_vel topic (default is '/cmd_vel')
-        self.declare_parameter('cmd_vel_topic', '/cmd_vel')
+        self.declare_parameter('cmd_vel_topic', '/desired_vel')
         cmd_vel_topic = self.get_parameter('cmd_vel_topic').get_parameter_value().string_value
         
         # QoS profiles
