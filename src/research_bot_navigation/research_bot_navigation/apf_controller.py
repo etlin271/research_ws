@@ -13,10 +13,10 @@ class APFController(Node):
         # === TUNABLE PARAMETERS ===
         self.declare_parameter('max_linear_speed', 0.35)
         self.declare_parameter('max_angular_speed', 1.2)
-        self.declare_parameter('attraction_gain', 2.5)        # Strength of pull toward goal direction
-        self.declare_parameter('repulsion_gain', 1.5)         # Strength of push from obstacles
-        self.declare_parameter('repulsion_distance', 1.0)     # Max distance for repulsion (m)
-        self.declare_parameter('safety_margin', 0.3)          # Emergency slowdown/stop below this (m)
+        self.declare_parameter('attraction_gain', 2.5)        # Strength of pull toward goal direction 2.5 
+        self.declare_parameter('repulsion_gain', 0.4)         # Strength of push from obstacles 1.5
+        self.declare_parameter('repulsion_distance', 0.8)     # Max distance for repulsion (m)
+        self.declare_parameter('safety_margin', 0.15)          # Emergency slowdown/stop below this (m)
         self.declare_parameter('min_speed_factor', 0.2)       # Minimum speed when avoiding
 
         # Subscriptions
