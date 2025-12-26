@@ -29,20 +29,10 @@ def generate_launch_description():
         executable='pure_pursuit_path_follower',
         parameters=[
             {'path_topic': '/planned_path'},
-            {'cmd_vel_topic': '/desired_vel'},
+            {'cmd_vel_topic': '/diff_cont/cmd_vel'},
             {'use_sim_time': False}
         ]
     )
-
-    apf_controller = Node(
-        package='research_bot_navigation',
-        executable='apf_controller',
-        name='apf_controller',
-        parameters=[
-            {'use_sim_time': False},
-            {'cmd_vel_topic': '/diff_cont/cmd_vel'},  
-        ],
-    ) 
 
     # RViz2
     rviz_node = Node(
@@ -56,6 +46,5 @@ def generate_launch_description():
         DeclareLaunchArgument('rviz_config_path', default_value=rviz_config_path),
         astar_planner_node,
         pure_pursuit_node,
-        apf_controller,
         rviz_node
     ])
