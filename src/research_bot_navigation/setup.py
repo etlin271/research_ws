@@ -32,6 +32,7 @@ setup(
             'vfh_local_avoidance = research_bot_navigation.vfh_local_avoidance:main',
             'vfh_controller = research_bot_navigation.vfh_local_avoidance_two:main',
             'apf_controller = research_bot_navigation.apf_controller:main',
+            'fgm_controller = research_bot_navigation.fgm_controller:main',
         ],
     },
 )

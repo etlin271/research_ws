@@ -78,6 +78,16 @@ def generate_launch_description():
         output='screen'
     )
 
+    fgm_controller = Node(
+        package='research_bot_navigation',
+        executable='fgm_controller',
+        name='fgm_controller',
+        parameters=[
+            {'use_sim_time': True},
+        ],
+        output='screen'
+    )
+
     # RViz2
     rviz_node = Node(
         package='rviz2',
@@ -92,6 +102,7 @@ def generate_launch_description():
         pure_pursuit_node,
         # local_avoidance,
         # vfh_local_avoidance,
-        apf_controller,
+        # apf_controller,
+        fgm_controller,
         rviz_node
     ])
