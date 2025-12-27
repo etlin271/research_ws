@@ -1,0 +1,14 @@
+{
+    "python.autoComplete.extraPaths": [
+        "/home/pi/robot_ws/install/robot_hardware_communication/lib/python3.12/site-packages",
+        "/home/pi/robot_ws/install/research_bot_teleop/lib/python3.12/site-packages",
+        "/home/pi/robot_ws/install/research_bot_navigation/lib/python3.12/site-packages",
+        "/opt/ros/jazzy/lib/python3.12/site-packages"
+    ],
+    "python.analysis.extraPaths": [
+        "/home/pi/robot_ws/install/robot_hardware_communication/lib/python3.12/site-packages",
+        "/home/pi/robot_ws/install/research_bot_teleop/lib/python3.12/site-packages",
+        "/home/pi/robot_ws/install/research_bot_navigation/lib/python3.12/site-packages",
+        "/opt/ros/jazzy/lib/python3.12/site-packages"
+    ]
+}
