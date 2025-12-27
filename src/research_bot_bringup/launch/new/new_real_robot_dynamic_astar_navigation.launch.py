@@ -36,9 +36,20 @@ def generate_launch_description():
         ],
     ) 
 
+    fgm_controller = Node(
+        package='research_bot_navigation',  
+        executable='fgm_controller',
+        name='fgm_controller',
+        parameters=[
+            {'cmd_vel_topic': '/diff_cont/cmd_vel'},
+            {'use_sim_time': False}
+        ]
+    )
+
 
     return LaunchDescription([
         astar_planner_node,
         pure_pursuit_node,
-        apf_controller,
+        # apf_controller,
+        fgm_controller
     ])
