@@ -29,7 +29,10 @@ setup(
             'improved_astar_with_metrics_path_planner = research_bot_navigation.improved_astar_with_metrics_path_planner:main',
             'pure_pursuit_path_follower = research_bot_navigation.pure_pursuit_path_follower:main',
             'apf_controller = research_bot_navigation.apf_controller:main',
-            'fgm_controller = research_bot_nagivation.fgm_controller:main',
+            'fgm_controller = research_bot_navigation.fgm_controller:main',
+            'pure_pursuit_ftg_controller = research_bot_navigation.pure_pursuit_ftg_controller:main',
+            'new_improved_astar_with_metrics = research_bot_navigation.new_improved_astar_with_metrics:main',
+            'new_classical_astar_with_metrics = research_bot_navigation.new_classical_astar_with_metrics:main'
         ],
     },
 )

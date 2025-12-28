@@ -1,21 +1,76 @@
+# amcl:
+#   ros__parameters:
+#     min_particles: 200
+#     max_particles: 5000       # More particles for robustness
+#     update_min_d: 0.05        # Update every 5cm
+#     update_min_a: 0.02        # Update every ~1.15° (was 0.05)
+#     resample_interval: 1      # Resample every update
+#     transform_tolerance: 0.2
+#     recovery_alpha_slow: 0.001
+#     recovery_alpha_fast: 0.1
+#     laser_max_range: 10.0     # Match your sensor
+#     laser_min_range: 0.1
+#     laser_model_type: "likelihood_field"
+#     laser_z_hit: 0.98         # Trust laser more
+#     laser_z_rand: 0.02
+#     odom_alpha1: 0.5          # Increase rotational error (rotation from rotation)
+#     odom_alpha2: 0.5          # Rotation from translation
+#     odom_alpha3: 0.2          # Translation from translation
+#     odom_alpha4: 0.5          # Translation from rotation
+#     odom_model_type: "diff"
+#     tf_broadcast: true
+
 amcl:
   ros__parameters:
-    min_particles: 200
-    max_particles: 5000       # More particles for robustness
-    update_min_d: 0.05        # Update every 5cm
-    update_min_a: 0.02        # Update every ~1.15° (was 0.05)
-    resample_interval: 1      # Resample every update
-    transform_tolerance: 0.2
-    recovery_alpha_slow: 0.001
-    recovery_alpha_fast: 0.1
-    laser_max_range: 10.0     # Match your sensor
-    laser_min_range: 0.1
-    laser_model_type: "likelihood_field"
-    laser_z_hit: 0.98         # Trust laser more
-    laser_z_rand: 0.02
-    odom_alpha1: 0.5          # Increase rotational error (rotation from rotation)
-    odom_alpha2: 0.5          # Rotation from translation
-    odom_alpha3: 0.2          # Translation from translation
-    odom_alpha4: 0.5          # Translation from rotation
-    odom_model_type: "diff"
-    tf_broadcast: true
+
+    # -------------------------
+    # Particle filter size
+    # -------------------------
+    min_particles: 800          # was 200 — higher floor prevents collapse in hallways
+    max_particles: 5000         # unchanged (was 5000)
+
+    # -------------------------
+    # Update thresholds
+    # -------------------------
+    update_min_d: 0.05          # unchanged (was 0.05)
+    update_min_a: 0.05          # was 0.02 — update less often to reduce jitter from dynamics
+    resample_interval: 1        # unchanged (was 1)
+
+    # -------------------------
+    # TF tolerance
+    # -------------------------
+    transform_tolerance: 0.5    # was 0.2 — more tolerant of scan/TF timing delays
+
+    # -------------------------
+    # Laser model configuration
+    # -------------------------
+    laser_model_type: "likelihood_field"   # unchanged
+    laser_min_range: 0.1                   # unchanged (was 0.1)
+    laser_max_range: 6.0                   # was 10.0 — ignore far noisy hallway returns
+
+    # Measurement model weights
+    laser_z_hit: 0.88          # was 0.98 — reduce trust in perfect map matches
+    laser_z_rand: 0.12         # was 0.02 — tolerate unexpected/dynamic obstacles more
+
+    # -------------------------
+    # Odometry motion model
+    # -------------------------
+    odom_model_type: "diff"    # unchanged
+
+    odom_alpha1: 0.5           # unchanged (rotation from rotation)
+    odom_alpha2: 0.5           # unchanged (rotation from translation)
+    odom_alpha3: 0.2           # unchanged (translation from translation)
+    odom_alpha4: 0.5           # unchanged (translation from rotation)
+
+    # -------------------------
+    # Recovery behavior
+    # -------------------------
+    recovery_alpha_slow: 0.05  # was 0.001 — less aggressive slow recovery
+    recovery_alpha_fast: 0.02  # was 0.1   — reduce snap re-localization
+
+    # -------------------------
+    # TF publishing
+    # -------------------------
+    tf_broadcast: true         # unchanged
+
+    max_beams: 60

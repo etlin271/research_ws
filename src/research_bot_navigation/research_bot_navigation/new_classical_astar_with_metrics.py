@@ -1,0 +1,415 @@
+#!/usr/bin/env python3
+
+import rclpy
+from rclpy.node import Node
+from geometry_msgs.msg import PoseWithCovarianceStamped, PoseStamped
+from nav_msgs.msg import OccupancyGrid, Path
+from rclpy.qos import QoSProfile, QoSReliabilityPolicy, QoSHistoryPolicy, QoSDurabilityPolicy
+import heapq
+import math
+import numpy as np
+
+
+def distance_transform_full_m(occ_grid_2d: np.ndarray,
+                              resolution_m: float,
+                              occ_thresh: int = 50,
+                              unknown_is_obstacle: bool = False) -> np.ndarray:
+    """
+    Full-grid distance-to-nearest-obstacle (meters) via multi-source Dijkstra (8-connected).
+    occ_grid_2d: (H,W) values in [-1..100] (ROS OccupancyGrid-like values)
+    Returns dist_m (H,W) float32, obstacle cells = 0.0, inf if no obstacles.
+    """
+    H, W = occ_grid_2d.shape
+    dist = np.full((H, W), np.inf, dtype=np.float32)
+
+    if unknown_is_obstacle:
+        obs = (occ_grid_2d >= occ_thresh) | (occ_grid_2d < 0)
+    else:
+        obs = (occ_grid_2d >= occ_thresh)
+
+    if not np.any(obs):
+        return dist
+
+    pq = []
+    ys, xs = np.where(obs)
+    for y, x in zip(ys.tolist(), xs.tolist()):
+        dist[y, x] = 0.0
+        pq.append((0.0, y, x))
+    heapq.heapify(pq)
+
+    s = float(resolution_m)
+    s2 = s * math.sqrt(2.0)
+    moves = [
+        (-1,  0, s), (1,  0, s), (0, -1, s), (0,  1, s),
+        (-1, -1, s2), (-1,  1, s2), (1, -1, s2), (1,  1, s2),
+    ]
+
+    while pq:
+        d, y, x = heapq.heappop(pq)
+        if d != dist[y, x]:
+            continue
+        for dy, dx, w in moves:
+            ny, nx = y + dy, x + dx
+            if 0 <= ny < H and 0 <= nx < W:
+                nd = d + w
+                if nd < dist[ny, nx]:
+                    dist[ny, nx] = nd
+                    heapq.heappush(pq, (nd, ny, nx))
+
+    return dist
+
+
+def inflate_binary_grid(binary_occ: np.ndarray, radius_cells: int) -> np.ndarray:
+    """
+    Inflate a binary occupancy grid (True = occupied) by radius_cells.
+    Returns inflated binary grid.
+    """
+    H, W = binary_occ.shape
+    inflated = binary_occ.copy()
+
+    r = int(radius_cells)
+    if r <= 0:
+        return inflated
+
+    r2 = r * r
+    ys, xs = np.where(binary_occ)
+    for y, x in zip(ys.tolist(), xs.tolist()):
+        y0 = max(0, y - r)
+        y1 = min(H - 1, y + r)
+        x0 = max(0, x - r)
+        x1 = min(W - 1, x + r)
+        for ny in range(y0, y1 + 1):
+            dy = ny - y
+            dy2 = dy * dy
+            for nx in range(x0, x1 + 1):
+                dx = nx - x
+                if dx * dx + dy2 <= r2:
+                    inflated[ny, nx] = True
+    return inflated
+
+
+class NewClassicalAstarWithMetrics(Node):
+    def __init__(self):
+        super().__init__('new_classical_astar_with_metrics')
+
+        # QoS profiles
+        amcl_qos = QoSProfile(
+            reliability=QoSReliabilityPolicy.RELIABLE,
+            history=QoSHistoryPolicy.KEEP_LAST,
+            depth=10,
+            durability=QoSDurabilityPolicy.TRANSIENT_LOCAL
+        )
+        goal_qos = QoSProfile(
+            reliability=QoSReliabilityPolicy.RELIABLE,
+            history=QoSHistoryPolicy.KEEP_LAST,
+            depth=10,
+            durability=QoSDurabilityPolicy.VOLATILE
+        )
+        map_qos = QoSProfile(
+            reliability=QoSReliabilityPolicy.RELIABLE,
+            history=QoSHistoryPolicy.KEEP_LAST,
+            depth=1,
+            durability=QoSDurabilityPolicy.TRANSIENT_LOCAL
+        )
+        path_qos = QoSProfile(
+            reliability=QoSReliabilityPolicy.RELIABLE,
+            history=QoSHistoryPolicy.KEEP_LAST,
+            depth=10,
+            durability=QoSDurabilityPolicy.VOLATILE
+        )
+
+        # Subscribers
+        self.amcl_sub = self.create_subscription(PoseWithCovarianceStamped, '/amcl_pose', self.amcl_callback, amcl_qos)
+        self.goal_sub = self.create_subscription(PoseStamped, '/goal_pose', self.goal_callback, goal_qos)
+        self.map_sub = self.create_subscription(OccupancyGrid, '/map', self.map_callback, map_qos)
+
+        # Publisher
+        self.path_pub = self.create_publisher(Path, '/planned_path', path_qos)
+
+        # State
+        self.current_pose = None
+        self.latest_goal = None
+        self.map_width = 0
+        self.map_height = 0
+        self.map_resolution = 0.0
+        self.map_origin = None
+
+        # Planning grid (raw)
+        self.map_data = None  # list-of-lists 0 free, 1 occupied (raw threshold)
+
+        # Metrics artifacts (based on RAW obstacles inflated by critical_radius_m)
+        self.critical_radius_m = None
+        self.critical_radius_cells = None
+        self.critical_zone_mask = None          # bool grid: True means within <= critical_radius_m of obstacle
+        self.dt_metrics_infl_m = None           # DT to the critical-zone boundary (meters) (distance to inflated obstacles)
+
+        # -------------------------
+        # Parameters
+        # -------------------------
+        self.declare_parameter("occupied_thresh", 50)
+        self.declare_parameter("unknown_is_obstacle_for_planning", False)
+
+        # Research metric: "critical" zone radius to actual obstacle (meters)
+        self.declare_parameter("critical_radius_m", 0.15)
+
+        # For clearance reporting: we compute DT to inflated-by-critical zone, then add critical_radius_m
+        # to estimate true clearance.
+        self.occupied_thresh = int(self.get_parameter("occupied_thresh").value)
+        self.unknown_is_obstacle_for_planning = bool(self.get_parameter("unknown_is_obstacle_for_planning").value)
+        self.critical_radius_m = float(self.get_parameter("critical_radius_m").value)
+
+        self._printed_map_info_once = False
+        self.get_logger().info("Classical A* started (critical nodes via RAW obstacles inflated by critical_radius_m).")
+
+    def map_callback(self, msg: OccupancyGrid):
+        self.map_width = msg.info.width
+        self.map_height = msg.info.height
+        self.map_resolution = msg.info.resolution
+        self.map_origin = msg.info.origin
+
+        occ_1d = np.array(msg.data, dtype=np.int16)
+        occ_2d = occ_1d.reshape((self.map_height, self.map_width))
+
+        # ---- Raw obstacle mask (unknown treated as FREE for metrics by default) ----
+        raw_occ_mask = (occ_2d >= self.occupied_thresh)
+
+        # ---- Planning grid (raw threshold; optionally treat unknown as obstacle) ----
+        if self.unknown_is_obstacle_for_planning:
+            plan_occ_mask = raw_occ_mask | (occ_2d < 0)
+        else:
+            plan_occ_mask = raw_occ_mask
+
+        self.map_data = [[1 if plan_occ_mask[y, x] else 0 for x in range(self.map_width)]
+                         for y in range(self.map_height)]
+
+        # ---- Metrics: build critical zone = inflate RAW obstacles by critical_radius_m ----
+        self.critical_radius_cells = int(math.ceil(self.critical_radius_m / self.map_resolution))
+        self.critical_zone_mask = inflate_binary_grid(raw_occ_mask, self.critical_radius_cells)
+
+        # DT for clearance metrics: treat critical-zone as "obstacle" boundary.
+        infl_occ_values = np.where(self.critical_zone_mask, 100, 0).astype(np.int16)
+        self.dt_metrics_infl_m = distance_transform_full_m(
+            infl_occ_values,
+            resolution_m=self.map_resolution,
+            occ_thresh=50,
+            unknown_is_obstacle=False
+        )
+
+        if not self._printed_map_info_once:
+            self._printed_map_info_once = True
+            ox = float(self.map_origin.position.x)
+            oy = float(self.map_origin.position.y)
+            cr_m = float(self.critical_radius_m)
+            cr_c = int(self.critical_radius_cells)
+            self.get_logger().info(
+                f"[MAP INFO] size={self.map_width}x{self.map_height} res={self.map_resolution:.3f} "
+                f"origin=({ox:.3f},{oy:.3f}) occupied_thresh={self.occupied_thresh} "
+                f"| critical_radius={cr_m:.3f} m ({cr_c} cells)"
+            )
+
+    def amcl_callback(self, msg: PoseWithCovarianceStamped):
+        self.current_pose = msg.pose.pose
+
+    def goal_callback(self, msg: PoseStamped):
+        if self.current_pose is None:
+            self.get_logger().warn("No AMCL pose yet.")
+            return
+        if self.map_data is None or self.dt_metrics_infl_m is None or self.critical_zone_mask is None:
+            self.get_logger().warn("No map/metrics yet.")
+            return
+
+        self.latest_goal = msg.pose
+
+        start = self.world_to_map(self.current_pose.position.x, self.current_pose.position.y)
+        goal = self.world_to_map(self.latest_goal.position.x, self.latest_goal.position.y)
+
+        path = self.a_star(start, goal)
+        if not path:
+            self.get_logger().warn("No path found.")
+            return
+
+        world_path = [self.map_to_world(x, y) for x, y in path]
+        self.publish_path(world_path)
+        self.print_path_metrics(world_path)
+
+    def world_to_map(self, x, y):
+        if self.map_origin is None or self.map_resolution == 0.0:
+            return (0, 0)
+        mx = int((x - self.map_origin.position.x) / self.map_resolution)
+        my = int((y - self.map_origin.position.y) / self.map_resolution)
+        return (mx, my)
+
+    def map_to_world(self, mx, my):
+        if self.map_origin is None or self.map_resolution == 0.0:
+            return (0.0, 0.0)
+        wx = (mx * self.map_resolution) + self.map_origin.position.x
+        wy = (my * self.map_resolution) + self.map_origin.position.y
+        return (wx, wy)
+
+    def heuristic(self, a, b):
+        return math.hypot(a[0] - b[0], a[1] - b[1])
+
+    def a_star(self, start, goal):
+        if not (0 <= start[0] < self.map_width and 0 <= start[1] < self.map_height) or \
+           not (0 <= goal[0] < self.map_width and 0 <= goal[1] < self.map_height):
+            self.get_logger().warn("Start/goal out of bounds.")
+            return None
+
+        if self.map_data[start[1]][start[0]] == 1 or self.map_data[goal[1]][goal[0]] == 1:
+            self.get_logger().warn("Start or goal is an obstacle (raw map threshold).")
+            return None
+
+        open_set = [(0.0, start[0], start[1])]
+        heapq.heapify(open_set)
+
+        came_from = {}
+        g_score = {start: 0.0}
+
+        while open_set:
+            _, cx, cy = heapq.heappop(open_set)
+            current = (cx, cy)
+
+            if current == goal:
+                path = []
+                while current in came_from:
+                    path.append(current)
+                    current = came_from[current]
+                path.append(start)
+                return path[::-1]
+
+            for dx, dy in [(0, 1), (0, -1), (1, 0), (-1, 0)]:
+                nx, ny = cx + dx, cy + dy
+                neigh = (nx, ny)
+
+                if not (0 <= nx < self.map_width and 0 <= ny < self.map_height):
+                    continue
+                if self.map_data[ny][nx] == 1:
+                    continue
+
+                tentative_g = g_score[current] + 1.0
+                if neigh not in g_score or tentative_g < g_score[neigh]:
+                    came_from[neigh] = current
+                    g_score[neigh] = tentative_g
+                    f = tentative_g + self.heuristic(neigh, goal)
+                    heapq.heappush(open_set, (f, nx, ny))
+
+        return None
+
+    def publish_path(self, world_path):
+        path_msg = Path()
+        path_msg.header.stamp = self.get_clock().now().to_msg()
+        path_msg.header.frame_id = "map"
+
+        for x, y in world_path:
+            ps = PoseStamped()
+            ps.header = path_msg.header
+            ps.pose.position.x = float(x)
+            ps.pose.position.y = float(y)
+            ps.pose.position.z = 0.0
+            ps.pose.orientation.w = 1.0
+            path_msg.poses.append(ps)
+
+        self.path_pub.publish(path_msg)
+        self.get_logger().info("Published path to /planned_path")
+
+    # -------------------------
+    # Metrics: DT on critical-zone inflation + critical nodes via "inside critical zone"
+    # -------------------------
+    def _log_dt_stats(self):
+        dt = self.dt_metrics_infl_m
+        if dt is None:
+            self.get_logger().warn("[METRICS DT] dt_metrics_infl_m is None.")
+            return
+        finite = np.isfinite(dt)
+        cnt = int(np.count_nonzero(finite))
+        total = int(self.map_width * self.map_height)
+        if cnt > 0:
+            mn = float(np.min(dt[finite]))
+            mx = float(np.max(dt[finite]))
+        else:
+            mn = float("inf")
+            mx = float("inf")
+        self.get_logger().info(
+            f"[METRICS DT] (crit-zone infl) finite_dt={cnt}/{total} min={mn:.3f} max={mx:.3f} "
+            f"| crit_radius={self.critical_radius_m:.3f} m ({int(self.critical_radius_cells)} cells)"
+        )
+
+    def compute_path_length_m(self, world_path):
+        if not world_path or len(world_path) < 2:
+            return 0.0
+        length = 0.0
+        for (x0, y0), (x1, y1) in zip(world_path[:-1], world_path[1:]):
+            length += math.hypot(x1 - x0, y1 - y0)
+        return float(length)
+
+    def compute_metrics(self, world_path):
+        """
+        Clearance metrics use DT to the critical-zone boundary (inflated by critical_radius_m),
+        then estimate true clearance by adding critical_radius_m.
+        Critical nodes counted if inside critical_zone_mask.
+        """
+        if self.dt_metrics_infl_m is None or self.critical_zone_mask is None or not world_path:
+            return float("inf"), float("inf"), float("inf"), float("inf"), 0
+
+        infl_vals = []
+        true_vals = []
+        critical_count = 0
+        oob = 0
+
+        for (x, y) in world_path:
+            mx, my = self.world_to_map(x, y)
+            if not (0 <= mx < self.map_width and 0 <= my < self.map_height):
+                oob += 1
+                continue
+
+            # critical nodes: inside 0.15m inflated area of RAW obstacles
+            if bool(self.critical_zone_mask[my, mx]):
+                critical_count += 1
+
+            c_infl = float(self.dt_metrics_infl_m[my, mx])
+            if math.isfinite(c_infl):
+                infl_vals.append(c_infl)
+                true_vals.append(c_infl + float(self.critical_radius_m))
+
+        if oob > 0:
+            self.get_logger().warn(f"[METRICS] {oob}/{len(world_path)} waypoints out of map bounds.")
+
+        if len(infl_vals) == 0:
+            self.get_logger().warn("[METRICS] No finite clearance values from crit-zone DT.")
+            return float("inf"), float("inf"), float("inf"), float("inf"), critical_count
+
+        avg_infl = float(sum(infl_vals) / len(infl_vals))
+        min_infl = float(min(infl_vals))
+        avg_true = float(sum(true_vals) / len(true_vals))
+        min_true = float(min(true_vals))
+
+        return avg_infl, min_infl, avg_true, min_true, critical_count
+
+    def print_path_metrics(self, world_path):
+        self._log_dt_stats()
+
+        path_len = self.compute_path_length_m(world_path)
+        avg_infl, min_infl, avg_true, min_true, critical_count = self.compute_metrics(world_path)
+
+        self.get_logger().info(
+            f"[PATH METRICS] waypoints={len(world_path)} | length={path_len:.3f} m | "
+            f"avg_clearance_infl{self.critical_radius_m:.2f}={avg_infl:.3f} m | "
+            f"min_clearance_infl{self.critical_radius_m:.2f}={min_infl:.3f} m | "
+            f"est_true_avg≈{avg_true:.3f} m | est_true_min≈{min_true:.3f} m | "
+            f"critical_nodes_true(within {self.critical_radius_m:.2f}m)={critical_count}"
+        )
+
+
+def main(args=None):
+    rclpy.init(args=args)
+    node = NewClassicalAstarWithMetrics()
+    try:
+        rclpy.spin(node)
+    except KeyboardInterrupt:
+        pass
+    node.destroy_node()
+    rclpy.shutdown()
+
+
+if __name__ == "__main__":
+    main()

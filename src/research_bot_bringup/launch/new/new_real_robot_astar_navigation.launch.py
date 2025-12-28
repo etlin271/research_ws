@@ -7,9 +7,15 @@ from ament_index_python.packages import get_package_share_directory
 
 def generate_launch_description():
     # A* Path Planner
-    astar_planner_node = Node(
+    old_astar_planner_node = Node(
         package='research_bot_navigation',
         executable='astar_with_metrics_path_planner',
+        parameters=[{'use_sim_time': False}]
+    )
+    
+    new_astar_planner_node = Node(
+        package='research_bot_navigation',
+        executable='new_classical_astar_with_metrics',
         parameters=[{'use_sim_time': False}]
     )
 
@@ -25,6 +31,6 @@ def generate_launch_description():
     )
 
     return LaunchDescription([
-        astar_planner_node,
+        new_astar_planner_node,
         pure_pursuit_node,
     ])
