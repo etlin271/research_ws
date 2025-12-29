@@ -134,14 +134,14 @@ class NewClassicalAstarWithMetrics(Node):
         self.map_resolution = 0.0
         self.map_origin = None
 
-        # Planning grid (raw)
-        self.map_data = None  # list-of-lists 0 free, 1 occupied (raw threshold)
+        # Planning grid (inflated for robot footprint)
+        self.map_data = None  # list-of-lists 0 free, 1 occupied (planning-inflated)
 
-        # Metrics artifacts (based on RAW obstacles inflated by critical_radius_m)
+        # Metrics artifacts (critical zone radius DT)
         self.critical_radius_m = None
         self.critical_radius_cells = None
-        self.critical_zone_mask = None          # bool grid: True means within <= critical_radius_m of obstacle
-        self.dt_metrics_infl_m = None           # DT to the critical-zone boundary (meters) (distance to inflated obstacles)
+        self.critical_zone_mask = None
+        self.dt_metrics_infl_m = None
 
         # -------------------------
         # Parameters
@@ -149,44 +149,70 @@ class NewClassicalAstarWithMetrics(Node):
         self.declare_parameter("occupied_thresh", 50)
         self.declare_parameter("unknown_is_obstacle_for_planning", False)
 
-        # Research metric: "critical" zone radius to actual obstacle (meters)
-        self.declare_parameter("critical_radius_m", 0.15)
+        # Robot footprint planning inflation
+        self.declare_parameter("robot_width_m", 0.22)
+        self.declare_parameter("safety_margin_m", 0.02)  # extra clearance beyond robot radius
+        # derived: planning_inflation_radius_m = robot_width/2 + safety_margin
 
-        # For clearance reporting: we compute DT to inflated-by-critical zone, then add critical_radius_m
-        # to estimate true clearance.
+        # Research metric: "critical" zone radius to actual obstacle (meters)
+        self.declare_parameter("critical_radius_m", 0.22)
+
         self.occupied_thresh = int(self.get_parameter("occupied_thresh").value)
         self.unknown_is_obstacle_for_planning = bool(self.get_parameter("unknown_is_obstacle_for_planning").value)
+
+        self.robot_width_m = float(self.get_parameter("robot_width_m").value)
+        self.safety_margin_m = float(self.get_parameter("safety_margin_m").value)
+
         self.critical_radius_m = float(self.get_parameter("critical_radius_m").value)
 
+        self.planning_inflation_radius_m = max(0.0, 0.5 * self.robot_width_m + self.safety_margin_m)
+        self.planning_inflation_cells = None
+
         self._printed_map_info_once = False
-        self.get_logger().info("Classical A* started (critical nodes via RAW obstacles inflated by critical_radius_m).")
+        self.get_logger().info(
+            f"Classical A* started. Planning inflation uses robot_width_m={self.robot_width_m:.3f} "
+            f"(radius={0.5*self.robot_width_m:.3f}) + safety_margin_m={self.safety_margin_m:.3f} "
+            f"=> inflation_radius={self.planning_inflation_radius_m:.3f} m"
+        )
 
     def map_callback(self, msg: OccupancyGrid):
         self.map_width = msg.info.width
         self.map_height = msg.info.height
-        self.map_resolution = msg.info.resolution
+        self.map_resolution = float(msg.info.resolution)
         self.map_origin = msg.info.origin
 
         occ_1d = np.array(msg.data, dtype=np.int16)
         occ_2d = occ_1d.reshape((self.map_height, self.map_width))
 
-        # ---- Raw obstacle mask (unknown treated as FREE for metrics by default) ----
+        # Raw obstacle mask (unknown treated as FREE for metrics by default)
         raw_occ_mask = (occ_2d >= self.occupied_thresh)
 
-        # ---- Planning grid (raw threshold; optionally treat unknown as obstacle) ----
+        # Planning obstacle mask (optionally treat unknown as obstacle)
         if self.unknown_is_obstacle_for_planning:
             plan_occ_mask = raw_occ_mask | (occ_2d < 0)
         else:
             plan_occ_mask = raw_occ_mask
 
-        self.map_data = [[1 if plan_occ_mask[y, x] else 0 for x in range(self.map_width)]
+        # -------------------------
+        # NEW: Inflate planning obstacles for robot width
+        # -------------------------
+        if self.map_resolution > 0:
+            self.planning_inflation_cells = int(math.ceil(self.planning_inflation_radius_m / self.map_resolution))
+        else:
+            self.planning_inflation_cells = 0
+
+        plan_occ_infl = inflate_binary_grid(plan_occ_mask, int(self.planning_inflation_cells))
+
+        # Build planning grid used by A* (inflated!)
+        self.map_data = [[1 if plan_occ_infl[y, x] else 0 for x in range(self.map_width)]
                          for y in range(self.map_height)]
 
-        # ---- Metrics: build critical zone = inflate RAW obstacles by critical_radius_m ----
+        # -------------------------
+        # Metrics: critical zone = inflate RAW obstacles by critical_radius_m
+        # -------------------------
         self.critical_radius_cells = int(math.ceil(self.critical_radius_m / self.map_resolution))
         self.critical_zone_mask = inflate_binary_grid(raw_occ_mask, self.critical_radius_cells)
 
-        # DT for clearance metrics: treat critical-zone as "obstacle" boundary.
         infl_occ_values = np.where(self.critical_zone_mask, 100, 0).astype(np.int16)
         self.dt_metrics_infl_m = distance_transform_full_m(
             infl_occ_values,
@@ -199,12 +225,11 @@ class NewClassicalAstarWithMetrics(Node):
             self._printed_map_info_once = True
             ox = float(self.map_origin.position.x)
             oy = float(self.map_origin.position.y)
-            cr_m = float(self.critical_radius_m)
-            cr_c = int(self.critical_radius_cells)
             self.get_logger().info(
                 f"[MAP INFO] size={self.map_width}x{self.map_height} res={self.map_resolution:.3f} "
                 f"origin=({ox:.3f},{oy:.3f}) occupied_thresh={self.occupied_thresh} "
-                f"| critical_radius={cr_m:.3f} m ({cr_c} cells)"
+                f"| PLAN inflation={self.planning_inflation_radius_m:.3f} m ({int(self.planning_inflation_cells)} cells) "
+                f"| critical_radius={self.critical_radius_m:.3f} m ({int(self.critical_radius_cells)} cells)"
             )
 
     def amcl_callback(self, msg: PoseWithCovarianceStamped):
@@ -255,8 +280,12 @@ class NewClassicalAstarWithMetrics(Node):
             self.get_logger().warn("Start/goal out of bounds.")
             return None
 
+        # IMPORTANT: now uses inflated planning grid
         if self.map_data[start[1]][start[0]] == 1 or self.map_data[goal[1]][goal[0]] == 1:
-            self.get_logger().warn("Start or goal is an obstacle (raw map threshold).")
+            self.get_logger().warn(
+                "Start or goal is inside planning-inflated obstacle. "
+                f"(inflation={self.planning_inflation_radius_m:.3f} m ~ {int(self.planning_inflation_cells)} cells)"
+            )
             return None
 
         open_set = [(0.0, start[0], start[1])]
@@ -362,7 +391,6 @@ class NewClassicalAstarWithMetrics(Node):
                 oob += 1
                 continue
 
-            # critical nodes: inside 0.15m inflated area of RAW obstacles
             if bool(self.critical_zone_mask[my, mx]):
                 critical_count += 1
 
@@ -396,7 +424,8 @@ class NewClassicalAstarWithMetrics(Node):
             f"avg_clearance_infl{self.critical_radius_m:.2f}={avg_infl:.3f} m | "
             f"min_clearance_infl{self.critical_radius_m:.2f}={min_infl:.3f} m | "
             f"est_true_avg≈{avg_true:.3f} m | est_true_min≈{min_true:.3f} m | "
-            f"critical_nodes_true(within {self.critical_radius_m:.2f}m)={critical_count}"
+            f"critical_nodes_true(within {self.critical_radius_m:.2f}m)={critical_count} | "
+            f"plan_infl={self.planning_inflation_radius_m:.2f}m"
         )
 
 

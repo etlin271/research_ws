@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 import math
-from typing import List, Tuple, Optional
+from typing import List, Tuple, Optional, Dict
 
 import numpy as np
 import rclpy
@@ -77,9 +77,9 @@ class PurePursuitFTGController(Node):
 
         # Pure Pursuit
         self.declare_parameter("lookahead_distance", 0.5)
-        self.declare_parameter("pp_linear_speed", 0.25) #0.25
+        self.declare_parameter("pp_linear_speed", 0.25)
         self.declare_parameter("pp_kp_angular", 2.0)
-        self.declare_parameter("max_angular_speed", 1.0) #1.2 og AND WORKED
+        self.declare_parameter("max_angular_speed", 1.0)
 
         # Path corridor gating
         self.declare_parameter("path_ahead_length", 1.6)
@@ -90,27 +90,53 @@ class PurePursuitFTGController(Node):
         self.declare_parameter("occupied_thresh", 50)
         self.declare_parameter("static_inflate_radius", 0.15)
 
-        # FTG
-        self.declare_parameter("bubble_radius", 0.32) #0.22 og 0.30 WORKED
+        # FTG core
+        self.declare_parameter("bubble_radius", 0.33) # 0.32 WORKED REAL GOOD
         self.declare_parameter("free_threshold", 1.0)
-        self.declare_parameter("front_corridor_half_angle", 0.55)  # in BASE frame
+        self.declare_parameter("front_corridor_half_angle", 0.55)  # radians, BASE frame
         self.declare_parameter("stop_distance", 0.40)
-        self.declare_parameter("ftg_kp_steer", 1.6) #2.2 og 1.8 WORKED
-        self.declare_parameter("ftg_max_speed", 0.25) #0.25 og
+        self.declare_parameter("ftg_kp_steer", 1.6)
+        self.declare_parameter("ftg_max_speed", 0.25)
         self.declare_parameter("ftg_min_speed", 0.05)
-        self.declare_parameter("ftg_smooth_window", 7) #5 og
-        self.declare_parameter("score_w_clearance", 2.0) #1.0 og
-        self.declare_parameter("score_w_align", 1.0) #1.6 og
+        self.declare_parameter("ftg_smooth_window", 7)
+        self.declare_parameter("score_w_clearance", 2.0) # 2.0 WORKED REAL GOOD
+        self.declare_parameter("score_w_align", 1.0)
 
         # Mode persistence
-        self.declare_parameter("activate_persistence_frames", 3) #2 og
-        self.declare_parameter("deactivate_clear_frames", 10) #4 og
+        self.declare_parameter("activate_persistence_frames", 3)
+        self.declare_parameter("deactivate_clear_frames", 10)
+
+        # -------------------------
+        # NEW: Map-aware FTG (Level 1 soft penalty)
+        # -------------------------
+        self.declare_parameter("use_map_gap_check", True)
+        self.declare_parameter("map_unknown_is_occupied", True)
+        self.declare_parameter("map_gap_ray_len", 0.9)     # meters
+        self.declare_parameter("map_gap_samples", 12)      # samples along ray
+        self.declare_parameter("score_w_map_open", 1.2)    # added to FTG score
+        self.declare_parameter("map_gap_top_k", 25)        # only compute map score for top-K laser candidates
+
+        # -------------------------
+        # NEW: Passing mode (side clearance latch)
+        # -------------------------
+        self.declare_parameter("pass_clear_dist", 0.32)          # m; side must be farther than this
+        self.declare_parameter("pass_clear_frames", 10)          # consecutive control cycles
+        self.declare_parameter("side_wedge_front_deg", 70.0)     # degrees
+        self.declare_parameter("side_wedge_back_deg", 140.0)     # degrees
+        self.declare_parameter("side_consider_max_range", 1.0)   # m; ignore far returns for pass-clear check
+
+        # -------------------------
+        # NEW: Mandatory commit range (no side flip)
+        # -------------------------
+        self.declare_parameter("commit_distance", 0.75)          # m; when dynamic obstacle is this close, lock side 0.60 WORKEDD
+        self.declare_parameter("commit_angle_weight", 0.92)       # prefer staying near the committed angle (reduces wobble) 0.8 WORKEDD
 
         # Debug visualization controls
         self.declare_parameter("publish_debug_markers", True)
         self.declare_parameter("debug_publish_rate_hz", 10.0)
         self.declare_parameter("debug_max_unexpected_points", 200)
         self.declare_parameter("debug_gap_arc_radius", 1.0)  # meters in base, then projected into map
+        self.declare_parameter("debug_publish_map_samples", True)
 
         # -------------------------
         # Topics and QoS
@@ -177,13 +203,23 @@ class PurePursuitFTGController(Node):
         self.ftg_active = False
         self._active_count = 0
         self._clear_count = 0
-        self._last_log_state = None
+
+        # Passing / commit state
+        self._commit_active = False
+        self._commit_sign = 0              # +1 left, -1 right, 0 none
+        self._commit_angle_base = 0.0      # angle we committed to (base frame)
+        self._pass_clear_count = 0
+        self._last_pass_side_clear = True
 
         # Latest debug artifacts
         self._last_unexpected_points_map: List[Tuple[float, float]] = []
         self._last_path_ahead_map: List[Tuple[float, float]] = []
         self._last_chosen_gap_angles_base: Optional[Tuple[float, float]] = None  # (a_base, b_base)
         self._last_chosen_angle_base: Optional[float] = None
+        self._last_chosen_map_open: Optional[float] = None
+        self._last_map_sample_points: List[Tuple[float, float]] = []  # map frame samples for chosen angle
+        self._last_dynamic_min_range: float = float("inf")
+        self._last_dynamic_nearest_yb: float = 0.0
 
         # Timers
         self.control_timer = self.create_timer(0.1, self.control_loop)
@@ -311,7 +347,7 @@ class PurePursuitFTGController(Node):
         return v, w, err, lookahead
 
     # -------------------------
-    # Map classification
+    # Map classification + map-openness scoring
     # -------------------------
     def _map_cell(self, mx: int, my: int) -> Optional[int]:
         if self.map_np is None:
@@ -321,6 +357,9 @@ class PurePursuitFTGController(Node):
         return int(self.map_np[my, mx])
 
     def is_static_occupied_near(self, x_map: float, y_map: float) -> bool:
+        """
+        Used for classifying laser points as "static" vs "unexpected".
+        """
         if self.map_np is None or self.map is None:
             return False
 
@@ -332,7 +371,6 @@ class PurePursuitFTGController(Node):
 
         mx = int((x_map - self.map_origin_x) / res)
         my = int((y_map - self.map_origin_y) / res)
-
         rad_cells = max(0, int(math.ceil(inflate / res)))
 
         for dy in range(-rad_cells, rad_cells + 1):
@@ -343,6 +381,56 @@ class PurePursuitFTGController(Node):
                 if c >= occ_thresh:
                     return True
         return False
+
+    def map_is_occupied(self, x_map: float, y_map: float) -> bool:
+        """
+        Used for 'is this heading open on static map?' (map gap check).
+        Treat OOB as occupied.
+        """
+        if self.map_np is None or self.map is None or self.map_res <= 0:
+            return False
+
+        mx = int((x_map - self.map_origin_x) / self.map_res)
+        my = int((y_map - self.map_origin_y) / self.map_res)
+        if mx < 0 or my < 0 or mx >= self.map_w or my >= self.map_h:
+            return True
+
+        val = int(self.map_np[my, mx])
+        if val < 0:
+            return bool(self.get_parameter("map_unknown_is_occupied").value)
+
+        occ_thresh = int(self.get_parameter("occupied_thresh").value)
+        return val >= occ_thresh
+
+    def map_openness_along_heading(
+        self,
+        pose_xyyaw: Tuple[float, float, float],
+        theta_base: float,
+        ray_len: float,
+        samples: int,
+    ) -> Tuple[float, List[Tuple[float, float]]]:
+        """
+        Returns openness in [0,1] and list of sampled points in map frame.
+        1.0 means all samples were free; 0.0 means blocked immediately.
+        """
+        if self.map_np is None or self.map is None or self.map_res <= 0:
+            return 1.0, []
+
+        rx, ry, yaw_map = pose_xyyaw
+        heading = yaw_map + theta_base
+
+        pts = []
+        free_count = 0
+        for i in range(1, samples + 1):
+            d = (i / float(samples)) * ray_len
+            x = rx + d * math.cos(heading)
+            y = ry + d * math.sin(heading)
+            pts.append((x, y))
+            if self.map_is_occupied(x, y):
+                break
+            free_count += 1
+
+        return free_count / float(samples), pts
 
     # -------------------------
     # Path ahead polyline in base and map
@@ -386,7 +474,7 @@ class PurePursuitFTGController(Node):
 
     def get_path_ahead_base(self, pose_xyyaw: Tuple[float, float, float]) -> List[Tuple[float, float]]:
         pts_map = self.extract_path_ahead_map(pose_xyyaw)
-        self._last_path_ahead_map = pts_map[:]  # for debug
+        self._last_path_ahead_map = pts_map[:]
         return [self.map_to_base(pose_xyyaw, p) for p in pts_map]
 
     # -------------------------
@@ -403,13 +491,22 @@ class PurePursuitFTGController(Node):
         rp = np.pad(r, (pad, pad), mode="edge")
         return np.convolve(rp, kernel, mode="valid")
 
-    def compute_ftg(self, scan: LaserScan, target_angle_pp_base: float, scan_yaw_in_base: float):
+    def compute_ftg(
+        self,
+        pose_xyyaw: Tuple[float, float, float],
+        scan: LaserScan,
+        target_angle_pp_base: float,
+        scan_yaw_in_base: float,
+        commit_sign: int,
+        commit_angle_base: float,
+    ):
         """
         Returns:
           v_ftg, w_ftg, valid,
           chosen_angle_base,
           d_min_front,
-          gap_angles_base (a_base, b_base) for visualization
+          gap_angles_base (a_base, b_base),
+          chosen_map_open (or None)
         """
         bubble_radius = float(self.get_parameter("bubble_radius").value)
         free_threshold = float(self.get_parameter("free_threshold").value)
@@ -422,6 +519,13 @@ class PurePursuitFTGController(Node):
         smooth_win = int(self.get_parameter("ftg_smooth_window").value)
         w_clear = float(self.get_parameter("score_w_clearance").value)
         w_align = float(self.get_parameter("score_w_align").value)
+
+        use_map = bool(self.get_parameter("use_map_gap_check").value)
+        map_ray_len = float(self.get_parameter("map_gap_ray_len").value)
+        map_samples = int(self.get_parameter("map_gap_samples").value)
+        w_map = float(self.get_parameter("score_w_map_open").value)
+        top_k = int(self.get_parameter("map_gap_top_k").value)
+        commit_w = float(self.get_parameter("commit_angle_weight").value)
 
         ranges = np.array(scan.ranges, dtype=np.float32)
         rmin = float(scan.range_min)
@@ -437,7 +541,7 @@ class PurePursuitFTGController(Node):
         front_mask = (angles_base >= -half_corr_base) & (angles_base <= half_corr_base)
         d_min_front = float(np.min(ranges[front_mask])) if np.any(front_mask) else float(np.min(ranges))
         if d_min_front <= stop_dist:
-            return 0.0, 0.0, False, 0.0, d_min_front, None
+            return 0.0, 0.0, False, 0.0, d_min_front, None, None
 
         # Bubble around closest in +/-90deg (BASE)
         fov_mask = (angles_base >= -math.radians(90.0)) & (angles_base <= math.radians(90.0))
@@ -459,7 +563,7 @@ class PurePursuitFTGController(Node):
         if not np.any(free):
             free = (ranges > (stop_dist + 0.05)) & fov_mask
             if not np.any(free):
-                return 0.0, 0.0, False, 0.0, d_min_front, None
+                return 0.0, 0.0, False, 0.0, d_min_front, None, None
 
         free_idx = np.where(free)[0]
         splits = np.where(np.diff(free_idx) > 1)[0]
@@ -470,6 +574,7 @@ class PurePursuitFTGController(Node):
             start = s + 1
         segments.append((free_idx[start], free_idx[-1]))
 
+        # Choose a segment (gap) by width and PP alignment
         best_seg = None
         best_score = -1e9
         for a, b in segments:
@@ -477,54 +582,131 @@ class PurePursuitFTGController(Node):
             mid = (a + b) // 2
             seg_angle_base = float(angles_base[mid])
             align_pen = abs(wrap_angle(seg_angle_base - target_angle_pp_base))
-            score = float(width) - 10.0 * align_pen
+
+            # If committed to a side, heavily discourage gaps whose center is opposite sign
+            if commit_sign != 0 and seg_angle_base * float(commit_sign) < 0.0:
+                # still allow if nothing else exists, but penalize strongly
+                score = float(width) - 10.0 * align_pen - 50.0
+            else:
+                score = float(width) - 10.0 * align_pen
+
             if score > best_score:
                 best_score = score
                 best_seg = (a, b)
 
         if best_seg is None:
-            return 0.0, 0.0, False, 0.0, d_min_front, None
+            return 0.0, 0.0, False, 0.0, d_min_front, None, None
 
         a, b = best_seg
         idxs = np.arange(a, b + 1, dtype=np.int32)
         seg_ranges = ranges[idxs]
         seg_angles_base = angles_base[idxs]
 
+        # Base FTG score from laser clearance + PP alignment
         clear_norm = np.clip(seg_ranges / max(rmax, 1e-3), 0.0, 1.0)
-        ang_diff = np.abs(np.arctan2(np.sin(seg_angles_base - target_angle_pp_base), np.cos(seg_angles_base - target_angle_pp_base)))
+        ang_diff = np.abs(np.arctan2(np.sin(seg_angles_base - target_angle_pp_base),
+                                     np.cos(seg_angles_base - target_angle_pp_base)))
         align_norm = 1.0 - np.clip(ang_diff / math.pi, 0.0, 1.0)
+        score0 = w_clear * clear_norm + w_align * align_norm
 
-        scores = w_clear * clear_norm + w_align * align_norm
-        chosen_idx = int(idxs[int(np.argmax(scores))])
-        chosen_angle_base = float(angles_base[chosen_idx])
+        # If committed, restrict candidates to that side
+        if commit_sign != 0:
+            side_mask = (seg_angles_base * float(commit_sign)) >= 0.0
+            if np.any(side_mask):
+                idxs_side = idxs[side_mask]
+                angles_side = seg_angles_base[side_mask]
+                score0_side = score0[side_mask]
+            else:
+                # fallback if no candidate matches
+                idxs_side = idxs
+                angles_side = seg_angles_base
+                score0_side = score0
+        else:
+            idxs_side = idxs
+            angles_side = seg_angles_base
+            score0_side = score0
+
+        # Pick top-K by base score, then apply map openness (optional) + commit-angle penalty
+        K = max(1, min(top_k, int(idxs_side.shape[0])))
+        top_idx_local = np.argpartition(-score0_side, K - 1)[:K]
+        cand_scan_idxs = idxs_side[top_idx_local]
+        cand_angles = angles_side[top_idx_local]
+        cand_base_scores = score0_side[top_idx_local]
+
+        best_final = -1e9
+        chosen_scan_idx = int(cand_scan_idxs[0])
+        chosen_angle_base = float(cand_angles[0])
+        chosen_map_open = None
+        chosen_sample_pts = []
+
+        for si, th, s0 in zip(cand_scan_idxs, cand_angles, cand_base_scores):
+            final = float(s0)
+
+            # If committed, prefer staying near committed angle (reduces wobble)
+            if commit_sign != 0:
+                dth = abs(wrap_angle(float(th) - float(commit_angle_base)))
+                # normalize to [0,1] over pi
+                stay = 1.0 - clamp(dth / math.pi, 0.0, 1.0)
+                final += commit_w * stay
+
+            # Map openness (soft bias)
+            if use_map and (self.map_np is not None) and (self.map is not None) and (self.map_res > 0):
+                open_frac, pts = self.map_openness_along_heading(pose_xyyaw, float(th), map_ray_len, map_samples)
+                final += w_map * float(open_frac)
+
+                # Keep best's debug points
+                if final > best_final:
+                    chosen_map_open = float(open_frac)
+                    chosen_sample_pts = pts
+
+            if final > best_final:
+                best_final = final
+                chosen_scan_idx = int(si)
+                chosen_angle_base = float(th)
+
+        self._last_map_sample_points = chosen_sample_pts[:] if chosen_sample_pts else []
 
         w_ftg = clamp(kp_steer * chosen_angle_base, -max_w, max_w)
 
+        # Speed scaling with front clearance
         d_hi = max(1.2, stop_dist + 0.1)
         frac = clamp((d_min_front - stop_dist) / (d_hi - stop_dist), 0.0, 1.0)
         v_base = v_min + frac * (v_max - v_min)
+
+        # Reduce speed when turning hard
         turn_scale = 1.0 - clamp(abs(w_ftg) / max(max_w, 1e-3), 0.0, 1.0) * 0.7
         v_ftg = clamp(v_base * turn_scale, 0.0, v_max)
 
         gap_angles_base = (float(angles_base[a]), float(angles_base[b]))
-        return v_ftg, w_ftg, True, chosen_angle_base, d_min_front, gap_angles_base
+        return v_ftg, w_ftg, True, chosen_angle_base, d_min_front, gap_angles_base, chosen_map_open
 
     # -------------------------
-    # Activation gate + capture unexpected points for debug
+    # Activation gate + capture unexpected points for debug + dynamic obstacle proximity
     # -------------------------
-    def unexpected_obstacle_near_path(self, pose_xyyaw: Tuple[float, float, float], scan: LaserScan,
-                                      base_T_scan: Tuple[float, float, float]) -> Tuple[bool, float]:
+    def unexpected_obstacle_near_path(
+        self,
+        pose_xyyaw: Tuple[float, float, float],
+        scan: LaserScan,
+        base_T_scan: Tuple[float, float, float]
+    ) -> Tuple[bool, float, float, float]:
         """
+        Returns:
+          triggered (unexpected obstacle within corridor)
+          min_dist_to_path (in BASE frame)
+          min_unexpected_range (distance to nearest unexpected point, BASE frame)
+          nearest_unexpected_yb (y in BASE frame of nearest unexpected point; used for tie-break)
         Also stores unexpected points (map frame) for visualization.
         """
         self._last_unexpected_points_map = []
+        self._last_dynamic_min_range = float("inf")
+        self._last_dynamic_nearest_yb = 0.0
 
         if self.map_np is None or self.map is None:
-            return False, float("inf")
+            return False, float("inf"), float("inf"), 0.0
 
         path_base = self.get_path_ahead_base(pose_xyyaw)
         if len(path_base) < 2:
-            return False, float("inf")
+            return False, float("inf"), float("inf"), 0.0
 
         corridor_r = float(self.get_parameter("corridor_radius").value)
         fov_deg = float(self.get_parameter("front_fov_deg").value)
@@ -538,12 +720,15 @@ class PurePursuitFTGController(Node):
 
         angles_scan = scan.angle_min + np.arange(len(ranges), dtype=np.float32) * scan.angle_increment
 
-        mask = (angles_scan >= -half_fov) & (angles_scan <= half_fov) & (ranges > (rmin + 1e-3)) & (ranges < (rmax - 1e-3))
+        mask = (
+            (angles_scan >= -half_fov) & (angles_scan <= half_fov) &
+            (ranges > (rmin + 1e-3)) & (ranges < (rmax - 1e-3))
+        )
         idxs = np.where(mask)[0]
         if idxs.size == 0:
-            return False, float("inf")
+            return False, float("inf"), float("inf"), 0.0
 
-        # downsample
+        # downsample a bit
         step = 2 if idxs.size > 600 else 1
         idxs = idxs[::step]
 
@@ -553,7 +738,7 @@ class PurePursuitFTGController(Node):
 
         tx, ty, yaw_scan_in_base = base_T_scan
 
-        best_dist = float("inf")
+        best_dist_to_path = float("inf")
         triggered = False
 
         max_pts = int(self.get_parameter("debug_max_unexpected_points").value)
@@ -562,7 +747,7 @@ class PurePursuitFTGController(Node):
             r = float(ranges[i])
             a = float(angles_scan[i])
 
-            # scan point
+            # point in scan frame
             xs = r * math.cos(a)
             ys = r * math.sin(a)
 
@@ -575,7 +760,7 @@ class PurePursuitFTGController(Node):
             x_map = rx + (xb * c_map - yb * s_map)
             y_map = ry + (xb * s_map + yb * c_map)
 
-            # static? ignore
+            # If near static occupancy, consider it static and ignore for dynamic triggering
             if self.is_static_occupied_near(x_map, y_map):
                 continue
 
@@ -583,12 +768,93 @@ class PurePursuitFTGController(Node):
             if len(self._last_unexpected_points_map) < max_pts:
                 self._last_unexpected_points_map.append((x_map, y_map))
 
+            # dynamic proximity (for commit)
+            rr = math.hypot(xb, yb)
+            if rr < self._last_dynamic_min_range:
+                self._last_dynamic_min_range = rr
+                self._last_dynamic_nearest_yb = yb
+
+            # distance to planned path corridor (base)
             d = point_to_polyline_distance(xb, yb, path_base)
-            best_dist = min(best_dist, d)
+            if d < best_dist_to_path:
+                best_dist_to_path = d
             if d <= corridor_r:
                 triggered = True
 
-        return triggered, best_dist
+        return triggered, best_dist_to_path, self._last_dynamic_min_range, self._last_dynamic_nearest_yb
+
+    # -------------------------
+    # Passing mode side-clear check
+    # -------------------------
+    def min_range_in_wedge(
+        self,
+        scan: LaserScan,
+        scan_yaw_in_base: float,
+        a0: float,
+        a1: float,
+        consider_max: float
+    ) -> float:
+        """
+        Returns min range (meters) inside angle wedge [a0,a1] (BASE frame).
+        consider_max filters out far returns (walls far away).
+        """
+        ranges = np.array(scan.ranges, dtype=np.float32)
+        rmin = float(scan.range_min)
+        rmax = float(scan.range_max)
+        ranges = np.nan_to_num(ranges, nan=rmax, posinf=rmax, neginf=rmin)
+        ranges = np.clip(ranges, rmin, rmax)
+
+        angles_scan = scan.angle_min + np.arange(len(ranges), dtype=np.float32) * scan.angle_increment
+        angles_base = np.arctan2(np.sin(angles_scan + scan_yaw_in_base),
+                                 np.cos(angles_scan + scan_yaw_in_base))
+
+        # assume a0 < a1 and no wrap; our wedges won't wrap
+        mask = (angles_base >= a0) & (angles_base <= a1) & (ranges < consider_max)
+        if not np.any(mask):
+            return float("inf")
+        return float(np.min(ranges[mask]))
+
+    def update_passing_state(self, scan: LaserScan, scan_yaw_in_base: float) -> Dict[str, float]:
+        """
+        Updates self._pass_clear_count and returns debug values.
+        Passing completion requires the committed-side opposite wedge to be clear for N frames.
+        """
+        pass_clear_dist = float(self.get_parameter("pass_clear_dist").value)
+        need_frames = int(self.get_parameter("pass_clear_frames").value)
+        front_deg = float(self.get_parameter("side_wedge_front_deg").value)
+        back_deg = float(self.get_parameter("side_wedge_back_deg").value)
+        consider_max = float(self.get_parameter("side_consider_max_range").value)
+
+        aL0, aL1 = math.radians(front_deg), math.radians(back_deg)
+        aR0, aR1 = -math.radians(back_deg), -math.radians(front_deg)
+
+        d_left = self.min_range_in_wedge(scan, scan_yaw_in_base, aL0, aL1, consider_max)
+        d_right = self.min_range_in_wedge(scan, scan_yaw_in_base, aR0, aR1, consider_max)
+
+        pass_ok = True
+        if self._commit_active and self._commit_sign != 0:
+            # If passing left (+), obstacle expected on right side -> ensure right wedge clear
+            if self._commit_sign > 0:
+                pass_ok = (d_right > pass_clear_dist)
+            else:
+                pass_ok = (d_left > pass_clear_dist)
+
+        if pass_ok:
+            self._pass_clear_count += 1
+        else:
+            self._pass_clear_count = 0
+
+        pass_complete = (not self._commit_active) or (self._pass_clear_count >= need_frames)
+        self._last_pass_side_clear = pass_ok
+
+        return {
+            "d_left": d_left,
+            "d_right": d_right,
+            "pass_ok": 1.0 if pass_ok else 0.0,
+            "pass_count": float(self._pass_clear_count),
+            "pass_need": float(need_frames),
+            "pass_complete": 1.0 if pass_complete else 0.0,
+        }
 
     # -------------------------
     # Marker helpers
@@ -625,16 +891,12 @@ class PurePursuitFTGController(Node):
         if pose is None:
             return
 
-        # 1) Path ahead centerline + corridor boundaries
-        self._publish_path_corridor_markers(pose)
-
-        # 2) Unexpected obstacle points
+        self._publish_path_corridor_markers()
         self._publish_unexpected_points_marker()
-
-        # 3) FTG chosen gap + direction (only meaningful when FTG has run)
         self._publish_ftg_gap_markers(pose)
+        self._publish_map_sample_points_marker()
 
-    def _publish_path_corridor_markers(self, pose_xyyaw: Tuple[float, float, float]):
+    def _publish_path_corridor_markers(self):
         pts = self._last_path_ahead_map
         if len(pts) < 2:
             return
@@ -651,7 +913,7 @@ class PurePursuitFTGController(Node):
         m_center.points = [Point(x=float(x), y=float(y), z=0.0) for (x, y) in pts]
         self.marker_pub.publish(m_center)
 
-        # Left/right boundaries (simple normal offset per segment, averaged)
+        # Left/right boundaries (simple normal offset per waypoint)
         left = []
         right = []
         for i in range(len(pts)):
@@ -670,7 +932,6 @@ class PurePursuitFTGController(Node):
             if n < 1e-6:
                 nx, ny = 0.0, 0.0
             else:
-                # left normal
                 nx = -dy / n
                 ny = dx / n
             cx, cy = pts[i]
@@ -716,16 +977,13 @@ class PurePursuitFTGController(Node):
         chosen = self._last_chosen_angle_base
 
         arc_r = float(self.get_parameter("debug_gap_arc_radius").value)
-        # Create an arc with ~20 points
         n = 20
         angs = np.linspace(a_base, b_base, n)
 
         arc_pts = []
         for th in angs:
-            # point in base
             xb = arc_r * math.cos(th)
             yb = arc_r * math.sin(th)
-            # base -> map
             x_map = rx + xb * math.cos(yaw_map) - yb * math.sin(yaw_map)
             y_map = ry + xb * math.sin(yaw_map) + yb * math.cos(yaw_map)
             arc_pts.append((x_map, y_map))
@@ -740,7 +998,7 @@ class PurePursuitFTGController(Node):
         self.marker_pub.publish(m_arc)
 
         # Chosen direction ray
-        ray_len = 0.9
+        ray_len = float(self.get_parameter("map_gap_ray_len").value)
         xb2 = ray_len * math.cos(chosen)
         yb2 = ray_len * math.sin(chosen)
         x2 = rx + xb2 * math.cos(yaw_map) - yb2 * math.sin(yaw_map)
@@ -748,12 +1006,34 @@ class PurePursuitFTGController(Node):
 
         m_ray = self._make_marker("ftg_choice", 0, Marker.LINE_STRIP)
         m_ray.scale.x = 0.05
-        m_ray.color.r = 0.0
-        m_ray.color.g = 1.0
-        m_ray.color.b = 0.0
+        if self._commit_active:
+            # committed: magenta-ish
+            m_ray.color.r = 1.0
+            m_ray.color.g = 0.0
+            m_ray.color.b = 1.0
+        else:
+            m_ray.color.r = 0.0
+            m_ray.color.g = 1.0
+            m_ray.color.b = 0.0
         m_ray.color.a = 1.0
         m_ray.points = [Point(x=float(rx), y=float(ry), z=0.0), Point(x=float(x2), y=float(y2), z=0.0)]
         self.marker_pub.publish(m_ray)
+
+    def _publish_map_sample_points_marker(self):
+        if not bool(self.get_parameter("debug_publish_map_samples").value):
+            return
+        pts = self._last_map_sample_points
+        if not pts:
+            return
+        m = self._make_marker("map_gap_samples", 0, Marker.POINTS)
+        m.scale.x = 0.05
+        m.scale.y = 0.05
+        m.color.r = 0.0
+        m.color.g = 0.6
+        m.color.b = 1.0
+        m.color.a = 1.0
+        m.points = [Point(x=float(x), y=float(y), z=0.0) for (x, y) in pts]
+        self.marker_pub.publish(m)
 
     # -------------------------
     # Command publish
@@ -780,7 +1060,6 @@ class PurePursuitFTGController(Node):
         scan_frame = self.latest_scan.header.frame_id
         base_T_scan = self.get_base_T_frame(scan_frame)
         if base_T_scan is None:
-            # no TF yet: pure pursuit only
             v_pp, w_pp, _, lookahead = self.compute_pure_pursuit(pose)
             if bool(self.get_parameter("publish_debug_markers").value):
                 self.publish_lookahead_marker(lookahead[0], lookahead[1])
@@ -796,9 +1075,12 @@ class PurePursuitFTGController(Node):
         if bool(self.get_parameter("publish_debug_markers").value):
             self.publish_lookahead_marker(lookahead[0], lookahead[1])
 
-        # Gate activation
-        triggered, dist_to_path = self.unexpected_obstacle_near_path(pose, self.latest_scan, base_T_scan)
+        # Activation gating (unexpected obstacles near path) + dynamic nearest range
+        triggered, dist_to_path, dyn_min_range, dyn_nearest_yb = self.unexpected_obstacle_near_path(
+            pose, self.latest_scan, base_T_scan
+        )
 
+        # Persistence counters (BUT: passing/commit can override deactivation)
         act_frames = int(self.get_parameter("activate_persistence_frames").value)
         clr_frames = int(self.get_parameter("deactivate_clear_frames").value)
 
@@ -812,57 +1094,162 @@ class PurePursuitFTGController(Node):
         prev_state = self.ftg_active
         if not self.ftg_active and self._active_count >= act_frames:
             self.ftg_active = True
-        if self.ftg_active and self._clear_count >= clr_frames:
-            self.ftg_active = False
 
-        # Log state transitions
-        if prev_state != self.ftg_active:
-            if self.ftg_active:
-                self.get_logger().warn(
-                    f"FTG ACTIVATED: unexpected obstacle near path. "
-                    f"min_dist_to_path={dist_to_path:.3f}m, corridor={float(self.get_parameter('corridor_radius').value):.3f}m, "
-                    f"unexpected_pts={len(self._last_unexpected_points_map)}"
-                )
-            else:
-                self.get_logger().info("FTG DEACTIVATED: path corridor clear of unexpected obstacles.")
+        # NOTE: deactivation is handled after passing/commit logic below
+
+        # State transition logs
+        if prev_state != self.ftg_active and self.ftg_active:
+            self.get_logger().warn(
+                f"FTG ACTIVATED (latched): min_dist_to_path={dist_to_path:.3f}m, "
+                f"corridor={float(self.get_parameter('corridor_radius').value):.3f}m, "
+                f"unexpected_pts={len(self._last_unexpected_points_map)}"
+            )
 
         if not self.ftg_active:
-            # Clear FTG visualization state when inactive
+            self._commit_active = False
+            self._commit_sign = 0
+            self._pass_clear_count = 0
             self._last_chosen_gap_angles_base = None
             self._last_chosen_angle_base = None
+            self._last_chosen_map_open = None
+            self._last_map_sample_points = []
             self.publish_cmd(v_pp, w_pp)
             return
 
         # Run FTG
         scan_yaw_in_base = base_T_scan[2]
-        v_ftg, w_ftg, valid, chosen_angle_base, d_min_front, gap_angles_base = self.compute_ftg(
-            self.latest_scan, target_angle_pp_base, scan_yaw_in_base
+
+        # Update passing latch (uses committed side if active)
+        pass_dbg = self.update_passing_state(self.latest_scan, scan_yaw_in_base)
+        pass_complete = bool(pass_dbg["pass_complete"] > 0.5)
+
+        # Mandatory commit: if close enough to dynamic obstacle, commit to a side and hold until pass_complete
+        commit_distance = float(self.get_parameter("commit_distance").value)
+        if (not self._commit_active) and math.isfinite(dyn_min_range) and (dyn_min_range <= commit_distance):
+            # We'll commit to the side suggested by FTG choice for this cycle
+            # (If FTG fails, we won't commit.)
+            self._commit_active = True
+            self._pass_clear_count = 0
+            # commit_sign determined after we compute chosen angle, but we can pre-bias using dyn_nearest_yb:
+            # if obstacle is on left (yb>0), prefer passing right (-1), and vice versa.
+            self._commit_sign = 0
+            if abs(dyn_nearest_yb) > 1e-3:
+                self._commit_sign = -1 if dyn_nearest_yb > 0.0 else 1
+
+            self.get_logger().warn(
+                f"[COMMIT ARM] dynamic_min_range={dyn_min_range:.3f}m <= commit_distance={commit_distance:.3f}m "
+                f"(prebias={'RIGHT' if self._commit_sign<0 else 'LEFT' if self._commit_sign>0 else 'NONE'})"
+            )
+
+        v_ftg, w_ftg, valid, chosen_angle_base, d_min_front, gap_angles_base, chosen_map_open = self.compute_ftg(
+            pose,
+            self.latest_scan,
+            target_angle_pp_base,
+            scan_yaw_in_base,
+            self._commit_sign,
+            self._commit_angle_base,
         )
 
         if not valid:
             self.get_logger().error("FTG valid gap not found: STOPPING.")
             self._last_chosen_gap_angles_base = None
             self._last_chosen_angle_base = None
+            self._last_chosen_map_open = None
+            self._last_map_sample_points = []
             self.publish_cmd(0.0, 0.0)
             return
 
-        # Save for debug markers
+        # If we armed commit this cycle and didn't have a sign yet, set from chosen direction
+        if self._commit_active and self._commit_sign == 0:
+            if abs(chosen_angle_base) > 1e-3:
+                self._commit_sign = 1 if chosen_angle_base > 0.0 else -1
+            else:
+                # fallback: use dyn_nearest_yb
+                self._commit_sign = -1 if dyn_nearest_yb > 0.0 else 1
+
+        # If commit is active and commit_angle not set yet, latch it now
+        if self._commit_active and abs(self._commit_angle_base) < 1e-6:
+            self._commit_angle_base = float(chosen_angle_base)
+            self.get_logger().warn(
+                f"[COMMIT LOCK] side={'LEFT' if self._commit_sign>0 else 'RIGHT'} "
+                f"angle_base={self._commit_angle_base:+.3f} rad "
+                f"(dyn_min_range={dyn_min_range:.3f}m)"
+            )
+
+        # Save debug markers
         self._last_chosen_gap_angles_base = gap_angles_base
         self._last_chosen_angle_base = chosen_angle_base
+        self._last_chosen_map_open = chosen_map_open
 
-        # Blend
-        alpha_base = 0.75
-        corridor_r = float(self.get_parameter("corridor_radius").value)
-        closeness = 0.0
-        if math.isfinite(dist_to_path):
-            closeness = 1.0 - clamp(dist_to_path / max(corridor_r, 1e-3), 0.0, 1.0)
-        alpha = clamp(alpha_base + 0.20 * closeness, 0.0, 1.0)
+        # Decide if FTG is allowed to deactivate
+        # Rule: if we are committed (passing mode), we DO NOT allow FTG to turn off until pass_complete.
+        if self._commit_active and not pass_complete:
+            # force FTG active regardless of clear_count
+            if not triggered and self._clear_count >= clr_frames:
+                # we would have deactivated, but pass latch holds us
+                self.get_logger().info(
+                    f"[PASS HOLD] Holding FTG until obstacle fully passed. "
+                    f"side={'LEFT' if self._commit_sign>0 else 'RIGHT'} "
+                    f"dL={pass_dbg['d_left']:.2f} dR={pass_dbg['d_right']:.2f} "
+                    f"count={int(pass_dbg['pass_count'])}/{int(pass_dbg['pass_need'])}"
+                )
+        else:
+            # If pass complete, release commit and allow deactivation normally
+            if self._commit_active and pass_complete:
+                self.get_logger().info(
+                    f"[PASS COMPLETE] Releasing commit. "
+                    f"side={'LEFT' if self._commit_sign>0 else 'RIGHT'} "
+                    f"dL={pass_dbg['d_left']:.2f} dR={pass_dbg['d_right']:.2f}"
+                )
+                self._commit_active = False
+                self._commit_sign = 0
+                self._commit_angle_base = 0.0
+                self._pass_clear_count = 0
+
+            # normal deactivation condition
+            if self.ftg_active and self._clear_count >= clr_frames:
+                self.ftg_active = False
+
+        # If FTG was deactivated above, go PP
+        if not self.ftg_active:
+            self.get_logger().info("FTG DEACTIVATED: corridor clear and not passing.")
+            self._last_chosen_gap_angles_base = None
+            self._last_chosen_angle_base = None
+            self._last_chosen_map_open = None
+            self._last_map_sample_points = []
+            self.publish_cmd(v_pp, w_pp)
+            return
+
+        # -------------------------
+        # Command blending logic
+        # -------------------------
+        # While committed (passing), DO NOT blend back toward PP (prevents "turn back into obstacle").
+        if self._commit_active:
+            alpha = 1.0
+        else:
+            # otherwise blend based on closeness to corridor
+            alpha_base = 0.75
+            corridor_r = float(self.get_parameter("corridor_radius").value)
+            closeness = 0.0
+            if math.isfinite(dist_to_path):
+                closeness = 1.0 - clamp(dist_to_path / max(corridor_r, 1e-3), 0.0, 1.0)
+            alpha = clamp(alpha_base + 0.20 * closeness, 0.0, 1.0)
 
         v = (1.0 - alpha) * v_pp + alpha * v_ftg
         w = (1.0 - alpha) * w_pp + alpha * w_ftg
 
+        # Extra caution near obstacles
         if d_min_front < 0.8:
             v *= 0.85
+
+        # Useful periodic debug info (not every tick unless you want)
+        if self._commit_active:
+            self.get_logger().debug(
+                f"[PASSING] side={'LEFT' if self._commit_sign>0 else 'RIGHT'} "
+                f"dyn_min={dyn_min_range:.2f}m map_open={self._last_chosen_map_open if self._last_chosen_map_open is not None else -1:.2f} "
+                f"dL={pass_dbg['d_left']:.2f} dR={pass_dbg['d_right']:.2f} "
+                f"count={int(pass_dbg['pass_count'])}/{int(pass_dbg['pass_need'])}"
+            )
 
         self.publish_cmd(v, w)
 
