@@ -91,15 +91,15 @@ class PurePursuitFTGController(Node):
         self.declare_parameter("static_inflate_radius", 0.15)
 
         # FTG core
-        self.declare_parameter("bubble_radius", 0.33) # 0.32 WORKED REAL GOOD
+        self.declare_parameter("bubble_radius", 0.35) # 0.32 WORKED REAL GOOD
         self.declare_parameter("free_threshold", 1.0)
         self.declare_parameter("front_corridor_half_angle", 0.55)  # radians, BASE frame
         self.declare_parameter("stop_distance", 0.40)
-        self.declare_parameter("ftg_kp_steer", 1.6)
+        self.declare_parameter("ftg_kp_steer", 1.8) #1.6 WORKED GOOD
         self.declare_parameter("ftg_max_speed", 0.25)
         self.declare_parameter("ftg_min_speed", 0.05)
         self.declare_parameter("ftg_smooth_window", 7)
-        self.declare_parameter("score_w_clearance", 2.0) # 2.0 WORKED REAL GOOD
+        self.declare_parameter("score_w_clearance", 3.0) # 2.0 WORKED REAL GOOD 2.5 ALSO WORKED
         self.declare_parameter("score_w_align", 1.0)
 
         # Mode persistence
@@ -113,14 +113,14 @@ class PurePursuitFTGController(Node):
         self.declare_parameter("map_unknown_is_occupied", True)
         self.declare_parameter("map_gap_ray_len", 0.9)     # meters
         self.declare_parameter("map_gap_samples", 12)      # samples along ray
-        self.declare_parameter("score_w_map_open", 1.2)    # added to FTG score
+        self.declare_parameter("score_w_map_open", 2.0)    # added to FTG score 1.2 WORKED/OG
         self.declare_parameter("map_gap_top_k", 25)        # only compute map score for top-K laser candidates
 
         # -------------------------
         # NEW: Passing mode (side clearance latch)
         # -------------------------
         self.declare_parameter("pass_clear_dist", 0.32)          # m; side must be farther than this
-        self.declare_parameter("pass_clear_frames", 10)          # consecutive control cycles
+        self.declare_parameter("pass_clear_frames", 20)          # consecutive control cycles 10 WORKED
         self.declare_parameter("side_wedge_front_deg", 70.0)     # degrees
         self.declare_parameter("side_wedge_back_deg", 140.0)     # degrees
         self.declare_parameter("side_consider_max_range", 1.0)   # m; ignore far returns for pass-clear check
@@ -128,8 +128,8 @@ class PurePursuitFTGController(Node):
         # -------------------------
         # NEW: Mandatory commit range (no side flip)
         # -------------------------
-        self.declare_parameter("commit_distance", 0.75)          # m; when dynamic obstacle is this close, lock side 0.60 WORKEDD
-        self.declare_parameter("commit_angle_weight", 0.92)       # prefer staying near the committed angle (reduces wobble) 0.8 WORKEDD
+        self.declare_parameter("commit_distance", 0.8)          # m; when dynamic obstacle is this close, lock side 0.60 WORKEDD 0.75 WORKED RECENT
+        self.declare_parameter("commit_angle_weight", 0.96)       # prefer staying near the committed angle (reduces wobble) 0.8 WORKEDD 0.92 WORKED RECENT
 
         # Debug visualization controls
         self.declare_parameter("publish_debug_markers", True)
