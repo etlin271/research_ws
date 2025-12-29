@@ -99,7 +99,7 @@ class PurePursuitFTGController(Node):
         self.declare_parameter("ftg_max_speed", 0.25)
         self.declare_parameter("ftg_min_speed", 0.05)
         self.declare_parameter("ftg_smooth_window", 7)
-        self.declare_parameter("score_w_clearance", 3.0) # 2.0 WORKED REAL GOOD 2.5 ALSO WORKED
+        self.declare_parameter("score_w_clearance", 3.3) # 2.0 WORKED REAL GOOD 2.5 ALSO WORKED
         self.declare_parameter("score_w_align", 1.0)
 
         # Mode persistence
@@ -129,7 +129,7 @@ class PurePursuitFTGController(Node):
         # NEW: Mandatory commit range (no side flip)
         # -------------------------
         self.declare_parameter("commit_distance", 0.8)          # m; when dynamic obstacle is this close, lock side 0.60 WORKEDD 0.75 WORKED RECENT
-        self.declare_parameter("commit_angle_weight", 0.96)       # prefer staying near the committed angle (reduces wobble) 0.8 WORKEDD 0.92 WORKED RECENT
+        self.declare_parameter("commit_angle_weight", 0.99)       # prefer staying near the committed angle (reduces wobble) 0.8 WORKEDD 0.92 WORKED RECENT
 
         # Debug visualization controls
         self.declare_parameter("publish_debug_markers", True)
