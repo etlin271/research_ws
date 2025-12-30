@@ -9,7 +9,7 @@ def generate_launch_description():
     config_dir = get_package_share_directory('config')
 
     map_path = LaunchConfiguration('map_path', 
-                                    default=os.path.join(config_dir, 'maps', 'new_maps', 'new_trial_four_map_second_save.yaml'))
+                                    default=os.path.join(config_dir, 'maps', 'new_maps', 'new_trial_five_map_second_save.yaml'))
     amcl_params_path = LaunchConfiguration('amcl_path', 
                                     default=os.path.join(config_dir, 'amcl', 'amcl_params.yaml'))
 
