@@ -50,6 +50,6 @@ def generate_launch_description():
     return LaunchDescription([
         astar_planner_node,
         pure_pursuit_node,
-        # apf_controller,
-        fgm_controller
+        apf_controller,
+        # fgm_controller
     ])
