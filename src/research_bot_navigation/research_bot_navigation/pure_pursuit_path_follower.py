@@ -53,7 +53,7 @@ class PurePursuitFollowerNode(Node):
         self.path = []
         self.lookahead_distance = 0.5
         self.linear_speed = 0.25
-        self.max_angular_speed = 1.0
+        self.max_angular_speed = 1.5
         
         self.timer = self.create_timer(0.1, self.pure_pursuit_callback)
         self.get_logger().info(f'Pure Pursuit Follower Node started, following {path_topic}, publishing to {cmd_vel_topic}')

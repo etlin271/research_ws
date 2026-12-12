@@ -11,11 +11,11 @@ class APFController(Node):
         super().__init__('apf_controller')
 
         # === PARAMETERS ===
-        self.declare_parameter('max_linear_speed', 0.35)
-        self.declare_parameter('max_angular_speed', 1.2)
-        self.declare_parameter('attraction_gain', 2.5)
-        self.declare_parameter('repulsion_gain', 0.4)
-        self.declare_parameter('repulsion_distance', 0.8)
+        self.declare_parameter('max_linear_speed', 0.2)
+        self.declare_parameter('max_angular_speed', 1.5)  #0.9
+        self.declare_parameter('attraction_gain', 0.2) # 0.1
+        self.declare_parameter('repulsion_gain', 1.2) # 0.6
+        self.declare_parameter('repulsion_distance', 0.35) # 0.8
         self.declare_parameter('safety_margin', 0.15)
         self.declare_parameter('min_speed_factor', 0.2)
 

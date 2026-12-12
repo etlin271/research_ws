@@ -7,9 +7,17 @@ from ament_index_python.packages import get_package_share_directory
 
 def generate_launch_description():
     # A* Path Planner
-    astar_planner_node = Node(
+    old_improved_astar_planner_node = Node(
         package='research_bot_navigation',
         executable='improved_astar_with_metrics_path_planner',
+        parameters=[
+            {'use_sim_time': False}
+        ]
+    )
+
+    new_improved_astar_planner_node = Node(
+        package='research_bot_navigation',
+        executable='new_improved_astar_with_metrics',
         parameters=[
             {'use_sim_time': False}
         ]
@@ -46,10 +54,22 @@ def generate_launch_description():
         ]
     )
 
+    pure_pursuit_ftg_controller = Node(
+        package='research_bot_navigation',
+        executable='pure_pursuit_ftg_controller',
+        name='pure_pursuit_ftg_controller',
+        parameters=[
+            {'use_sim_time': False}
+        ]
+    )
+
 
     return LaunchDescription([
-        astar_planner_node,
-        pure_pursuit_node,
-        apf_controller,
+        new_improved_astar_planner_node,
+        pure_pursuit_ftg_controller,
+        # fair setup (classical A* + pure pursuit + APF):
+        # astar_planner_node,
+        # pure_pursuit_node,
+        # apf_controller,
         # fgm_controller
     ])
