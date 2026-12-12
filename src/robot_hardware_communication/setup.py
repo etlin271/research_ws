@@ -14,7 +14,7 @@ setup(
     install_requires=['setuptools'],
     zip_safe=True,
     maintainer='ethan-lin',
-    maintainer_email='ethan;in799@gmail.com',
+    maintainer_email='151883467+etlin271@users.noreply.github.com',
     description='TODO: Package description',
     license='TODO: License declaration',
     tests_require=['pytest'],

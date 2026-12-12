@@ -4,7 +4,7 @@
   <name>config</name>
   <version>0.0.0</version>
   <description>TODO: Package description</description>
-  <maintainer email="ethan-lin@todo.todo">ethan-lin</maintainer>
+  <maintainer email="151883467+etlin271@users.noreply.github.com">ethan-lin</maintainer>
   <license>TODO: License declaration</license>
 
   <buildtool_depend>ament_cmake</buildtool_depend>

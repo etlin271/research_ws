@@ -9,11 +9,7 @@ def generate_launch_description():
     # Replace this with your actual absolute path to the map
     config_dir = get_package_share_directory('config')
 
-    #absolute_map_path = "/home/pi/robot_ws/src/maps/my_house_map_save.yaml" #for when on the pi 
-    #absolute_amcl_params_path = "/home/pi/robot_ws/src/config/amcl/amcl_params.yaml" #for when on the pi
 
-    # absolute_map_path = "/home/ethan-lin/research_ws/src/maps/my_house_map_save.yaml" #for when on the dev machine
-    # absolute_amcl_params_path = "/home/ethan-lin/research_ws/src/config/amcl/amcl_params.yaml" #for when on the dev machine
 
     map_path = LaunchConfiguration('map_path', 
                                     default=os.path.join(config_dir, 'maps', 'trial_one_map_save.yaml'))
